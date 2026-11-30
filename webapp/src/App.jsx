@@ -11,12 +11,14 @@ import Orders from './screens/Orders.jsx'
 import Admin from './screens/Admin.jsx'
 import AdminEdit from './screens/AdminEdit.jsx'
 import AdminBanners from './screens/AdminBanners.jsx'
+import AdminContacts from './screens/AdminContacts.jsx'
+import Menu from './screens/Menu.jsx'
 import Splash from './Splash.jsx'
 
 const Ctx = createContext(null)
 export const useApp = () => useContext(Ctx)
 
-const SCREENS = { catalog: Catalog, product: Product, cart: Cart, done: Done, orders: Orders, register: Register, admin: Admin, adminEdit: AdminEdit, adminBanners: AdminBanners }
+const SCREENS = { catalog: Catalog, product: Product, cart: Cart, done: Done, orders: Orders, register: Register, admin: Admin, adminEdit: AdminEdit, adminBanners: AdminBanners, adminContacts: AdminContacts, menu: Menu }
 
 function loadCart() {
   try {
@@ -31,6 +33,7 @@ export default function App() {
   const [lang, setLangState] = useState(() => localStorage.getItem('lang') || telegramLang())
   const [products, setProducts] = useState([])
   const [banners, setBanners] = useState([])
+  const [contacts, setContacts] = useState(null)
   const [error, setError] = useState(null)
   const [stack, setStack] = useState([{ name: 'catalog' }])
   const [cart, setCart] = useState(loadCart)
@@ -43,10 +46,16 @@ export default function App() {
   const load = useCallback(async () => {
     setError(null)
     try {
-      const [meData, list, bannerList] = await Promise.all([api.me(), api.products(), api.banners().catch(() => [])])
+      const [meData, list, bannerList, contactsData] = await Promise.all([
+        api.me(),
+        api.products(),
+        api.banners().catch(() => []),
+        api.contacts().catch(() => null),
+      ])
       setMe(meData)
       setProducts(list)
       setBanners(bannerList)
+      setContacts(contactsData)
       if (meData.client?.lang) setLangState(meData.client.lang)
       if (!meData.registered) setStack([{ name: 'register', params: { first: true } }])
     } catch (e) {
@@ -137,7 +146,7 @@ export default function App() {
   }, [current])
 
   const value = {
-    t, lang, setLang, me, setMe, products, setProducts, banners, reload: load,
+    t, lang, setLang, me, setMe, products, setProducts, banners, contacts, setContacts, reload: load,
     cartLines, setQty, addOne, clearCart, go, back, reset, canGoBack: stack.length > 1,
   }
 

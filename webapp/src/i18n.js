@@ -15,6 +15,12 @@ export const packKey = (p) => `${p.type}:${fmtKg(p.kg)}`
 export const packLabel = (t, p) => `${t.packType[p.type] || p.type} ${fmtKg(p.kg)} ${t.kg}`
 
 const uz = {
+  menu: 'Menyu',
+  myProfile: 'Mening profilim',
+  about: 'Kompaniya haqida',
+  language: 'Til',
+  socials: 'Ijtimoiy tarmoqlarimiz',
+  manage: 'Boshqaruv: mahsulotlar, bannerlar, kontaktlar',
   welcome: 'Xush kelibsiz',
   search: 'Mahsulot qidirish',
   products: 'Mahsulotlar',
@@ -84,6 +90,12 @@ const uz = {
 }
 
 const ru = {
+  menu: 'Меню',
+  myProfile: 'Мой профиль',
+  about: 'О компании',
+  language: 'Язык',
+  socials: 'Наши соцсети',
+  manage: 'Управление: товары, баннеры, контакты',
   welcome: 'Добро пожаловать',
   search: 'Поиск товара',
   products: 'Товары',
@@ -153,6 +165,12 @@ const ru = {
 }
 
 const tr = {
+  menu: 'Menü',
+  myProfile: 'Profilim',
+  about: 'Hakkımızda',
+  language: 'Dil',
+  socials: 'Sosyal medya hesaplarımız',
+  manage: 'Yönetim: ürünler, bannerlar, iletişim',
   welcome: 'Hoş geldiniz',
   search: 'Ürün ara',
   products: 'Ürünler',

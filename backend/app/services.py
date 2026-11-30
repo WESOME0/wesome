@@ -7,8 +7,8 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .models import Client, Order, OrderItem, Product, fmt_kg, normalize_packages, pack_key
-from .schemas import OrderIn
+from .models import Client, Order, OrderItem, Product, Setting, fmt_kg, normalize_packages, pack_key
+from .schemas import ContactsIO, OrderIn
 from .texts import STATUS_RU, pack_label_ru
 
 DELIVERY_RU = {"yandex": "доставка через Яндекс", "own": "заберёт на своей машине"}
@@ -124,3 +124,21 @@ def order_text(order: Order, history: dict[int, tuple[Decimal, str]]) -> str:
     if order.manager_name:
         lines += ["", f"Менеджер: <b>{escape(order.manager_name)}</b>"]
     return "\n".join(lines)
+
+
+DEFAULT_CONTACTS = ContactsIO(instagram="https://www.instagram.com/yildiz_chemicals/")
+
+
+async def get_contacts(session: AsyncSession) -> ContactsIO:
+    row = await session.get(Setting, "contacts")
+    return ContactsIO(**row.value) if row else DEFAULT_CONTACTS
+
+
+async def save_contacts(session: AsyncSession, data: ContactsIO) -> ContactsIO:
+    row = await session.get(Setting, "contacts")
+    if row is None:
+        session.add(Setting(key="contacts", value=data.model_dump()))
+    else:
+        row.value = data.model_dump()
+    await session.commit()
+    return data

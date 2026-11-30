@@ -20,7 +20,11 @@ export default function Admin() {
 
   return (
     <div className="page">
-      <Header title="Товары" right={<button className="btn-soft" onClick={() => go('adminBanners')}><Icon name="image" size={16} /> Баннеры</button>} />
+      <Header title="Товары" />
+      <div className="grid-2">
+        <button className="btn-soft" onClick={() => go('adminBanners')}><Icon name="image" size={16} /> Баннеры</button>
+        <button className="btn-soft" onClick={() => go('adminContacts')}><Icon name="phone" size={16} /> Контакты</button>
+      </div>
       {error && <p className="error-text">{error}</p>}
       {!items && !error && <div className="spinner" />}
       <div className="list">

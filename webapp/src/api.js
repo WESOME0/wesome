@@ -34,6 +34,8 @@ export const api = {
   updateBanner: (id, data) => request('PUT', `/api/admin/banners/${id}`, data),
   deleteBanner: (id) => request('DELETE', `/api/admin/banners/${id}`),
   moveBanner: (id, direction) => request('POST', `/api/admin/banners/${id}/move`, { direction }),
+  contacts: () => request('GET', '/api/contacts'),
+  saveContacts: (data) => request('PUT', '/api/admin/contacts', data),
   upload: (file) => {
     const fd = new FormData()
     fd.append('file', file)

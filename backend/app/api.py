@@ -13,6 +13,7 @@ from .models import LEGACY_PACKAGES, Banner, Client, Order, Product, normalize_p
 from .schemas import (
     BannerIn,
     BannerOut,
+    ContactsIO,
     MoveIn,
     ClientOut,
     LangIn,
@@ -24,7 +25,7 @@ from .schemas import (
     ProductOut,
     RegisterIn,
 )
-from .services import create_order
+from .services import create_order, get_contacts, save_contacts
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
@@ -292,3 +293,16 @@ async def move_banner(
         b.sort = i + 1
     await session.commit()
     return [banner_out(b) for b in rows]
+
+
+# ---------- Контакты ----------
+
+
+@router.get("/contacts", response_model=ContactsIO)
+async def contacts(_: TgUser = Depends(current_user), session: AsyncSession = Depends(get_session)):
+    return await get_contacts(session)
+
+
+@router.put("/admin/contacts", response_model=ContactsIO)
+async def update_contacts(data: ContactsIO, _: TgUser = Depends(owner_user), session: AsyncSession = Depends(get_session)):
+    return await save_contacts(session, data)

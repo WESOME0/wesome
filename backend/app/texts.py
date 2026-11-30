@@ -33,6 +33,12 @@ CLIENT = {
         "tr": "Merhaba! <b>Yildiz Chemicals</b> botuna hoş geldiniz.\n\nKataloğu açın, ürünleri seçin ve sipariş gönderin — temsilcimiz sizinle iletişime geçecek.",
     },
     "open": {"uz": "📦 Katalogni ochish", "ru": "📦 Открыть каталог", "tr": "📦 Kataloğu aç"},
+    "contacts": {"uz": "📞 Biz bilan bog‘lanish", "ru": "📞 Наши контакты", "tr": "📞 Bize ulaşın"},
+    "no_contacts": {
+        "uz": "Kontaktlar hali qo‘shilmagan.",
+        "ru": "Контакты пока не добавлены.",
+        "tr": "İletişim bilgileri henüz eklenmedi.",
+    },
     "menu": {"uz": "Katalog", "ru": "Каталог", "tr": "Katalog"},
     "received": {
         "uz": "✅ Buyurtma №{id} qabul qilindi.\nMenejer ish vaqtida siz bilan bog‘lanadi va narx, mavjudlik hamda jo‘natish muddatini aniqlaydi.",

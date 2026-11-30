@@ -19,7 +19,7 @@ from sqlalchemy import select
 from ..config import settings
 from ..db import SessionLocal
 from ..models import Client, Order, OrderStatus
-from ..services import fmt_usd, last_prices
+from ..services import fmt_usd, get_contacts, last_prices
 from ..models import fmt_kg
 from ..texts import client_text, pack_label_ru
 from .notify import notify_client, refresh_order_message
@@ -44,6 +44,26 @@ async def start(message: Message) -> None:
             inline_keyboard=[[InlineKeyboardButton(text=client_text("open", lang), web_app=WebAppInfo(url=settings.webapp_url))]]
         )
     await message.answer(client_text("start", lang), reply_markup=markup)
+
+
+@router.message(Command("contacts"))
+async def contacts(message: Message) -> None:
+    async with SessionLocal() as session:
+        client = await session.scalar(select(Client).where(Client.tg_id == message.from_user.id))
+        data = await get_contacts(session)
+    lang = client.lang if client else guess_lang(message.from_user.language_code)
+    lines = [f"<b>{client_text('contacts', lang)}</b>", ""]
+    for p in data.phones:
+        lines.append(f"{escape(p.label)}: {escape(p.number)}" if p.label else escape(p.number))
+    if data.address:
+        lines.append(f"📍 {escape(data.address)}")
+    socials = [(data.instagram, "Instagram"), (data.telegram, "Telegram"), (data.facebook, "Facebook")]
+    links = [f'<a href="{escape(url)}">{name}</a>' for url, name in socials if url]
+    if links:
+        lines.append("🌐 " + " · ".join(links))
+    if len(lines) == 2:
+        lines.append(client_text("no_contacts", lang))
+    await message.answer("\n".join(lines), disable_web_page_preview=True)
 
 
 @router.message(Command("id"))

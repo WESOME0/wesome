@@ -148,3 +148,51 @@ class BannerOut(BaseModel):
 
 class MoveIn(BaseModel):
     direction: Literal[-1, 1]
+
+
+class PhoneIO(BaseModel):
+    label: str = Field(default="", max_length=60)
+    number: str = Field(min_length=5, max_length=30)
+
+
+def _social(v: str, base: str) -> str:
+    """Ссылка или @имя -> полная https-ссылка."""
+    v = (v or "").strip()
+    if not v:
+        return ""
+    if v.startswith("http://"):
+        v = "https://" + v[7:]
+    if not v.startswith("https://"):
+        v = base + v.lstrip("@").strip("/")
+    return v
+
+
+class ContactsIO(BaseModel):
+    phones: list[PhoneIO] = Field(default_factory=list, max_length=6)
+    instagram: str = Field(default="", max_length=200)
+    telegram: str = Field(default="", max_length=200)
+    facebook: str = Field(default="", max_length=200)
+    address: str = Field(default="", max_length=300)
+    # Текст «О компании» на трёх языках
+    about: dict[str, str] = Field(default_factory=dict)
+
+    @field_validator("instagram")
+    @classmethod
+    def _insta(cls, v: str) -> str:
+        v = _social(v, "https://www.instagram.com/")
+        return v + "/" if v and "instagram.com/" in v and not v.endswith("/") else v
+
+    @field_validator("telegram")
+    @classmethod
+    def _tg(cls, v: str) -> str:
+        return _social(v, "https://t.me/")
+
+    @field_validator("facebook")
+    @classmethod
+    def _fb(cls, v: str) -> str:
+        return _social(v, "https://www.facebook.com/")
+
+    @field_validator("about")
+    @classmethod
+    def _about(cls, v: dict[str, str]) -> dict[str, str]:
+        return {k: (v.get(k) or "").strip()[:2000] for k in LANGS}

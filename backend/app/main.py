@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager, suppress
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-from aiogram.types import MenuButtonWebApp, WebAppInfo
+from aiogram.types import BotCommand, MenuButtonWebApp, WebAppInfo
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -22,6 +22,10 @@ log = logging.getLogger("app")
 async def run_bot(bot: Bot) -> None:
     dp = Dispatcher()
     dp.include_router(bot_router)
+    with suppress(Exception):
+        await bot.set_my_commands(
+            [BotCommand(command="start", description="Каталог / Katalog"), BotCommand(command="contacts", description="Контакты / Kontaktlar")]
+        )
     if settings.webapp_url:
         with suppress(Exception):
             await bot.set_chat_menu_button(

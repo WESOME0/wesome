@@ -59,3 +59,14 @@ export function requestPhone() {
     })
   })
 }
+
+// Открыть внешнюю ссылку из мини-приложения (t.me — внутри Telegram, остальное — в браузере)
+export function openLink(url) {
+  try {
+    if (url.startsWith('https://t.me/') && tg?.openTelegramLink) return tg.openTelegramLink(url)
+    if (tg?.openLink) return tg.openLink(url)
+  } catch {
+    /* старые клиенты */
+  }
+  window.open(url, '_blank', 'noopener')
+}

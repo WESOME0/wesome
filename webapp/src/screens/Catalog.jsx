@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../App.jsx'
-import { CATEGORIES, LANGS, packLabel } from '../i18n.js'
+import { CATEGORIES, packLabel } from '../i18n.js'
 import { Badge, BottomBar, Icon, ProductThumb } from '../ui.jsx'
 
 export default function Catalog() {
-  const { t, lang, setLang, me, products, cartLines, addOne, go } = useApp()
+  const { t, me, products, cartLines, addOne, go } = useApp()
   const [cat, setCat] = useState('all')
   const [query, setQuery] = useState('')
 
@@ -24,23 +24,9 @@ export default function Catalog() {
     <div className="page">
       <div className="top-row">
         <img className="top-logo" src="/yildiz-logo.webp" alt="Yildiz Chemicals" />
-        <div className="top-actions">
-          {me.is_owner && (
-            <button className="icon-btn" onClick={() => go('admin')} aria-label="Каталог (владелец)">
-              <Icon name="gear" size={20} />
-            </button>
-          )}
-          <button className="icon-btn" onClick={() => go('orders')} aria-label={t.myOrders}>
-            <Icon name="list" size={20} />
-          </button>
-          <div className="lang-switch" role="group" aria-label="Language">
-            {LANGS.map((l) => (
-              <button key={l.id} aria-pressed={lang === l.id} onClick={() => setLang(l.id)}>
-                {l.short}
-              </button>
-            ))}
-          </div>
-        </div>
+        <button className="menu-btn" onClick={() => go('menu')} aria-label={t.menu}>
+          <Icon name="menu" size={22} />
+        </button>
       </div>
 
       <div className="hello-row">
