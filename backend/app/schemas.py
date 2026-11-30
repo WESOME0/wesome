@@ -130,3 +130,21 @@ class OrderOut(BaseModel):
     comment: str
     created_at: str
     items: list[OrderItemOut]
+
+
+class BannerIn(BaseModel):
+    image_url: str = Field(min_length=1, max_length=300)
+    product_id: int | None = None
+    is_active: bool = True
+
+
+class BannerOut(BaseModel):
+    id: int
+    image_url: str
+    product_id: int | None
+    is_active: bool
+    sort: int
+
+
+class MoveIn(BaseModel):
+    direction: Literal[-1, 1]

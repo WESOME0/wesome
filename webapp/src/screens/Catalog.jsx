@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../App.jsx'
 import { CATEGORIES, LANGS, packLabel } from '../i18n.js'
 import { Badge, BottomBar, Icon, ProductThumb } from '../ui.jsx'
@@ -50,6 +50,8 @@ export default function Catalog() {
         </div>
         <img className="partner-logo" src="/raicon-logo.png" alt="Raicon Dyes | Chemicals" />
       </div>
+
+      <BannerCarousel />
 
       <label className="search">
         <Icon name="search" size={20} />
@@ -149,5 +151,70 @@ export function CartBar() {
         <span className="pill">{t.positions(cartLines.length)}</span>
       </button>
     </BottomBar>
+  )
+}
+
+// Лента баннеров: листается сама, можно пролистать пальцем, нажатие открывает привязанный товар
+function BannerCarousel() {
+  const { banners, products, go } = useApp()
+  const ref = useRef(null)
+  const [idx, setIdx] = useState(0)
+  const idxRef = useRef(0)
+  const pausedUntil = useRef(0)
+  const n = banners.length
+
+  const step = () => {
+    const el = ref.current
+    const first = el?.children[0]
+    return first ? first.offsetWidth + 10 : 1
+  }
+
+  useEffect(() => {
+    if (n < 2) return undefined
+    const id = setInterval(() => {
+      if (Date.now() < pausedUntil.current || !ref.current) return
+      const next = (idxRef.current + 1) % n
+      ref.current.scrollTo({ left: next * step(), behavior: 'smooth' })
+    }, 3500)
+    return () => clearInterval(id)
+  }, [n])
+
+  if (!n) return null
+
+  const onScroll = () => {
+    const i = Math.round(ref.current.scrollLeft / step())
+    idxRef.current = i
+    setIdx(i)
+  }
+  const pause = () => {
+    pausedUntil.current = Date.now() + 6000
+  }
+
+  return (
+    <div className="banners">
+      <div className="banner-track hscroll" ref={ref} onScroll={onScroll} onTouchStart={pause} onMouseDown={pause}>
+        {banners.map((b) => {
+          const linked = b.product_id && products.some((p) => p.id === b.product_id)
+          return (
+            <button
+              key={b.id}
+              className="banner"
+              onClick={() => linked && go('product', { id: b.product_id })}
+              style={{ cursor: linked ? 'pointer' : 'default' }}
+              tabIndex={linked ? 0 : -1}
+            >
+              <img src={b.image_url} alt="" draggable="false" />
+            </button>
+          )
+        })}
+      </div>
+      {n > 1 && (
+        <div className="banner-dots" aria-hidden="true">
+          {banners.map((b, i) => (
+            <span key={b.id} className={i === idx ? 'on' : ''} />
+          ))}
+        </div>
+      )}
+    </div>
   )
 }

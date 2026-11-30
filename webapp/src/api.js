@@ -28,6 +28,12 @@ export const api = {
   adminProducts: () => request('GET', '/api/admin/products'),
   createProduct: (data) => request('POST', '/api/admin/products', data),
   updateProduct: (id, data) => request('PUT', `/api/admin/products/${id}`, data),
+  banners: () => request('GET', '/api/banners'),
+  adminBanners: () => request('GET', '/api/admin/banners'),
+  createBanner: (data) => request('POST', '/api/admin/banners', data),
+  updateBanner: (id, data) => request('PUT', `/api/admin/banners/${id}`, data),
+  deleteBanner: (id) => request('DELETE', `/api/admin/banners/${id}`),
+  moveBanner: (id, direction) => request('POST', `/api/admin/banners/${id}/move`, { direction }),
   upload: (file) => {
     const fd = new FormData()
     fd.append('file', file)

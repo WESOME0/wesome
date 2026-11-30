@@ -138,3 +138,17 @@ class OrderItem(Base):
     @property
     def total_kg(self) -> float:
         return round(float(self.package_kg) * self.qty, 3)
+
+
+class Banner(Base):
+    """Рекламный баннер наверху каталога. Какие показывать и в каком порядке, решает владелец."""
+
+    __tablename__ = "banners"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    image_url: Mapped[str] = mapped_column(String(300))
+    # Если задан, нажатие на баннер открывает этот товар
+    product_id: Mapped[int | None] = mapped_column(ForeignKey("products.id", ondelete="SET NULL"))
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    sort: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

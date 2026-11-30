@@ -3,14 +3,17 @@ import uuid
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .auth import TgUser, current_user, owner_user
 from .config import settings
 from .db import get_session
-from .models import LEGACY_PACKAGES, Client, Order, Product, normalize_packages
+from .models import LEGACY_PACKAGES, Banner, Client, Order, Product, normalize_packages
 from .schemas import (
+    BannerIn,
+    BannerOut,
+    MoveIn,
     ClientOut,
     LangIn,
     MeOut,
@@ -216,3 +219,76 @@ async def upload(file: UploadFile = File(...), _: TgUser = Depends(owner_user)):
     media.mkdir(parents=True, exist_ok=True)
     (media / name).write_bytes(content)
     return {"url": f"/media/{name}"}
+
+
+# ---------- Баннеры ----------
+
+
+def banner_out(b: Banner) -> BannerOut:
+    return BannerOut(id=b.id, image_url=b.image_url, product_id=b.product_id, is_active=b.is_active, sort=b.sort)
+
+
+@router.get("/banners", response_model=list[BannerOut])
+async def banners(_: TgUser = Depends(current_user), session: AsyncSession = Depends(get_session)):
+    rows = await session.scalars(select(Banner).where(Banner.is_active).order_by(Banner.sort, Banner.id))
+    return [banner_out(b) for b in rows]
+
+
+@router.get("/admin/banners", response_model=list[BannerOut])
+async def admin_banners(_: TgUser = Depends(owner_user), session: AsyncSession = Depends(get_session)):
+    rows = await session.scalars(select(Banner).order_by(Banner.sort, Banner.id))
+    return [banner_out(b) for b in rows]
+
+
+async def _check_product(session: AsyncSession, product_id: int | None) -> None:
+    if product_id is not None and await session.get(Product, product_id) is None:
+        raise HTTPException(422, "Товар для баннера не найден")
+
+
+@router.post("/admin/banners", response_model=BannerOut)
+async def create_banner(data: BannerIn, _: TgUser = Depends(owner_user), session: AsyncSession = Depends(get_session)):
+    await _check_product(session, data.product_id)
+    last = await session.scalar(select(func.max(Banner.sort)))
+    b = Banner(image_url=data.image_url, product_id=data.product_id, is_active=data.is_active, sort=(last or 0) + 1)
+    session.add(b)
+    await session.commit()
+    return banner_out(b)
+
+
+@router.put("/admin/banners/{banner_id}", response_model=BannerOut)
+async def update_banner(
+    banner_id: int, data: BannerIn, _: TgUser = Depends(owner_user), session: AsyncSession = Depends(get_session)
+):
+    b = await session.get(Banner, banner_id)
+    if b is None:
+        raise HTTPException(404, "Баннер не найден")
+    await _check_product(session, data.product_id)
+    b.image_url, b.product_id, b.is_active = data.image_url, data.product_id, data.is_active
+    await session.commit()
+    return banner_out(b)
+
+
+@router.delete("/admin/banners/{banner_id}")
+async def delete_banner(banner_id: int, _: TgUser = Depends(owner_user), session: AsyncSession = Depends(get_session)):
+    b = await session.get(Banner, banner_id)
+    if b is not None:
+        await session.delete(b)
+        await session.commit()
+    return {"ok": True}
+
+
+@router.post("/admin/banners/{banner_id}/move", response_model=list[BannerOut])
+async def move_banner(
+    banner_id: int, data: MoveIn, _: TgUser = Depends(owner_user), session: AsyncSession = Depends(get_session)
+):
+    rows = list(await session.scalars(select(Banner).order_by(Banner.sort, Banner.id)))
+    idx = next((i for i, b in enumerate(rows) if b.id == banner_id), None)
+    if idx is None:
+        raise HTTPException(404, "Баннер не найден")
+    j = idx + data.direction
+    if 0 <= j < len(rows):
+        rows[idx], rows[j] = rows[j], rows[idx]
+    for i, b in enumerate(rows):
+        b.sort = i + 1
+    await session.commit()
+    return [banner_out(b) for b in rows]

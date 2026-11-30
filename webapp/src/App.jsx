@@ -10,12 +10,13 @@ import Done from './screens/Done.jsx'
 import Orders from './screens/Orders.jsx'
 import Admin from './screens/Admin.jsx'
 import AdminEdit from './screens/AdminEdit.jsx'
+import AdminBanners from './screens/AdminBanners.jsx'
 import Splash from './Splash.jsx'
 
 const Ctx = createContext(null)
 export const useApp = () => useContext(Ctx)
 
-const SCREENS = { catalog: Catalog, product: Product, cart: Cart, done: Done, orders: Orders, register: Register, admin: Admin, adminEdit: AdminEdit }
+const SCREENS = { catalog: Catalog, product: Product, cart: Cart, done: Done, orders: Orders, register: Register, admin: Admin, adminEdit: AdminEdit, adminBanners: AdminBanners }
 
 function loadCart() {
   try {
@@ -29,6 +30,7 @@ export default function App() {
   const [me, setMe] = useState(null)
   const [lang, setLangState] = useState(() => localStorage.getItem('lang') || telegramLang())
   const [products, setProducts] = useState([])
+  const [banners, setBanners] = useState([])
   const [error, setError] = useState(null)
   const [stack, setStack] = useState([{ name: 'catalog' }])
   const [cart, setCart] = useState(loadCart)
@@ -41,9 +43,10 @@ export default function App() {
   const load = useCallback(async () => {
     setError(null)
     try {
-      const [meData, list] = await Promise.all([api.me(), api.products()])
+      const [meData, list, bannerList] = await Promise.all([api.me(), api.products(), api.banners().catch(() => [])])
       setMe(meData)
       setProducts(list)
+      setBanners(bannerList)
       if (meData.client?.lang) setLangState(meData.client.lang)
       if (!meData.registered) setStack([{ name: 'register', params: { first: true } }])
     } catch (e) {
@@ -134,7 +137,7 @@ export default function App() {
   }, [current])
 
   const value = {
-    t, lang, setLang, me, setMe, products, setProducts, reload: load,
+    t, lang, setLang, me, setMe, products, setProducts, banners, reload: load,
     cartLines, setQty, addOne, clearCart, go, back, reset, canGoBack: stack.length > 1,
   }
 
