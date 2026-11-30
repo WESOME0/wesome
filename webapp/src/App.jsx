@@ -1,0 +1,140 @@
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { api } from './api.js'
+import { TEXTS } from './i18n.js'
+import { authHeader, haptic, setBackButton, telegramLang } from './tg.js'
+import Register from './screens/Register.jsx'
+import Catalog from './screens/Catalog.jsx'
+import Product from './screens/Product.jsx'
+import Cart from './screens/Cart.jsx'
+import Done from './screens/Done.jsx'
+import Orders from './screens/Orders.jsx'
+import Admin from './screens/Admin.jsx'
+import AdminEdit from './screens/AdminEdit.jsx'
+
+const Ctx = createContext(null)
+export const useApp = () => useContext(Ctx)
+
+const SCREENS = { catalog: Catalog, product: Product, cart: Cart, done: Done, orders: Orders, register: Register, admin: Admin, adminEdit: AdminEdit }
+
+function loadCart() {
+  try {
+    return JSON.parse(localStorage.getItem('cart') || '{}')
+  } catch {
+    return {}
+  }
+}
+
+export default function App() {
+  const [me, setMe] = useState(null)
+  const [lang, setLangState] = useState(() => localStorage.getItem('lang') || telegramLang())
+  const [products, setProducts] = useState([])
+  const [error, setError] = useState(null)
+  const [stack, setStack] = useState([{ name: 'catalog' }])
+  const [cart, setCart] = useState(loadCart)
+
+  const t = TEXTS[lang] || TEXTS.ru
+
+  const load = useCallback(async () => {
+    setError(null)
+    try {
+      const [meData, list] = await Promise.all([api.me(), api.products()])
+      setMe(meData)
+      setProducts(list)
+      if (meData.client?.lang) setLangState(meData.client.lang)
+      if (!meData.registered) setStack([{ name: 'register', params: { first: true } }])
+    } catch (e) {
+      setError(e.message)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!authHeader()) setError('no-telegram')
+    else load()
+  }, [load])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('cart', JSON.stringify(cart))
+    } catch {
+      /* приватный режим */
+    }
+  }, [cart])
+
+  const setLang = useCallback(
+    (l) => {
+      setLangState(l)
+      localStorage.setItem('lang', l)
+      if (me?.registered) api.setLang(l).catch(() => {})
+    },
+    [me],
+  )
+
+  const go = useCallback((name, params) => setStack((s) => [...s, { name, params }]), [])
+  const back = useCallback(() => setStack((s) => (s.length > 1 ? s.slice(0, -1) : s)), [])
+  const reset = useCallback((name, params) => setStack([{ name, params }]), [])
+
+  const productsById = useMemo(() => Object.fromEntries(products.map((p) => [p.id, p])), [products])
+
+  // Корзина: ключ "id:фасовка" -> количество. Убираем позиции, которых больше нет в каталоге.
+  const cartLines = useMemo(
+    () =>
+      Object.entries(cart)
+        .map(([key, qty]) => {
+          const [id, pack] = key.split(':')
+          const product = productsById[id]
+          return product && product.packages.includes(pack) && qty > 0 ? { key, product, pack, qty } : null
+        })
+        .filter(Boolean),
+    [cart, productsById],
+  )
+
+  const setQty = useCallback((productId, pack, qty) => {
+    setCart((c) => {
+      const next = { ...c }
+      const key = `${productId}:${pack}`
+      if (qty > 0) next[key] = qty
+      else delete next[key]
+      return next
+    })
+  }, [])
+
+  const addOne = useCallback((product, pack = product.packages[0]) => {
+    haptic()
+    setCart((c) => ({ ...c, [`${product.id}:${pack}`]: (c[`${product.id}:${pack}`] || 0) + 1 }))
+  }, [])
+
+  const clearCart = useCallback(() => setCart({}), [])
+
+  const current = stack[stack.length - 1]
+  useEffect(() => setBackButton(stack.length > 1 ? back : null), [stack, back])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [current])
+
+  const value = {
+    t, lang, setLang, me, setMe, products, setProducts, reload: load,
+    cartLines, setQty, addOne, clearCart, go, back, reset, canGoBack: stack.length > 1,
+  }
+
+  if (error) {
+    return (
+      <div className="center-screen">
+        <img src="/yildiz.webp" alt="Yildiz Chemicals" className="error-logo" />
+        <p>{error === 'no-telegram' ? t.openInTelegram : `${t.error}: ${error}`}</p>
+        {error !== 'no-telegram' && (
+          <button className="btn btn-primary" onClick={load}>
+            {t.retry}
+          </button>
+        )}
+      </div>
+    )
+  }
+  if (!me) return <div className="center-screen"><div className="spinner" /></div>
+
+  const Screen = SCREENS[current.name] || Catalog
+  return (
+    <Ctx.Provider value={value}>
+      <Screen {...(current.params || {})} />
+    </Ctx.Provider>
+  )
+}

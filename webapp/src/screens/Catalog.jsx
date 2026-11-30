@@ -1,0 +1,157 @@
+import React, { useMemo, useState } from 'react'
+import { useApp } from '../App.jsx'
+import { CATEGORIES, LANGS } from '../i18n.js'
+import { Badge, BottomBar, Icon, ProductThumb } from '../ui.jsx'
+
+export default function Catalog() {
+  const { t, lang, setLang, me, products, cartLines, addOne, go } = useApp()
+  const [cat, setCat] = useState('all')
+  const [query, setQuery] = useState('')
+
+  const qtyById = useMemo(() => {
+    const m = {}
+    for (const l of cartLines) m[l.product.id] = (m[l.product.id] || 0) + l.qty
+    return m
+  }, [cartLines])
+
+  const q = query.trim().toLowerCase()
+  const list = products.filter((p) => (cat === 'all' || p.category === cat) && (!q || p.name.toLowerCase().includes(q)))
+  const newItems = products.filter((p) => p.is_new)
+  const saleItems = products.filter((p) => p.sale_percent)
+  const usedCats = CATEGORIES.filter((c) => products.some((p) => p.category === c))
+
+  return (
+    <div className="page">
+      <div className="top-row">
+        <div className="hello">
+          <span className="muted small">{t.welcome}</span>
+          <span className="hello-name">{me.client?.company}</span>
+        </div>
+        <div className="top-actions">
+          {me.is_owner && (
+            <button className="icon-btn" onClick={() => go('admin')} aria-label="Каталог (владелец)">
+              <Icon name="gear" size={20} />
+            </button>
+          )}
+          <button className="icon-btn" onClick={() => go('orders')} aria-label={t.myOrders}>
+            <Icon name="list" size={20} />
+          </button>
+          <div className="lang-switch" role="group" aria-label="Language">
+            {LANGS.map((l) => (
+              <button key={l.id} aria-pressed={lang === l.id} onClick={() => setLang(l.id)}>
+                {l.short}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="brand-card">
+        <div className="brand-main">
+          <img src="/yildiz.webp" alt="Yildiz Chemicals" />
+        </div>
+        <div className="brand-second">
+          <img src="/raicon.png" alt="Raicon Dyes | Chemicals" />
+        </div>
+      </div>
+
+      <label className="search">
+        <Icon name="search" size={20} />
+        <input type="search" placeholder={t.search} aria-label={t.search} value={query} onChange={(e) => setQuery(e.target.value)} />
+      </label>
+
+      {!q && (
+        <>
+          <Shelf title={t.newT} icon="★" kind="new" items={newItems} />
+          <Shelf title={t.saleT} icon="%" kind="sale" items={saleItems} />
+        </>
+      )}
+
+      <div className="chips hscroll">
+        {['all', ...usedCats].map((c) => (
+          <button key={c} className="chip" aria-pressed={cat === c} onClick={() => setCat(c)}>
+            {c === 'all' ? t.all : t.cat[c]}
+          </button>
+        ))}
+      </div>
+
+      <div className="section-head">
+        <span className="section-title">{t.products}</span>
+        <span className="muted small strong">{t.priceNote}</span>
+      </div>
+
+      <div className="list">
+        {list.length === 0 && <p className="muted center">{t.nothingFound}</p>}
+        {list.map((p) => {
+          const qty = qtyById[p.id] || 0
+          return (
+            <div key={p.id} className="row-card">
+              <button className="row-main" onClick={() => go('product', { id: p.id })}>
+                <ProductThumb product={p} />
+                <span className="row-text">
+                  <span className="row-name">{p.name}</span>
+                  <span className="muted small">
+                    {t.kind[p.category]} · {p.packages.map((k) => t.pack[k]).join(', ')}
+                  </span>
+                  <Badge product={p} />
+                </span>
+              </button>
+              <button
+                className={`add-btn ${qty ? 'add-btn-on' : ''}`}
+                onClick={() => addOne(p)}
+                aria-label={`${t.add}: ${p.name}`}
+              >
+                {qty ? qty : <Icon name="plus" size={20} stroke={2.4} />}
+              </button>
+            </div>
+          )
+        })}
+      </div>
+
+      <CartBar />
+    </div>
+  )
+}
+
+function Shelf({ title, icon, kind, items }) {
+  const { go, t } = useApp()
+  if (!items.length) return null
+  return (
+    <div className="shelf">
+      <div className="shelf-head">
+        <span className={`shelf-icon shelf-icon-${kind}`}>{icon}</span>
+        <span className="section-title">{title}</span>
+      </div>
+      <div className="hscroll shelf-row">
+        {items.map((p) => (
+          <button key={p.id} className="tile" onClick={() => go('product', { id: p.id })}>
+            <span className="tile-top" style={{ background: p.photo_url ? undefined : p.swatch || '#E6EAFB' }}>
+              {p.photo_url ? <img src={p.photo_url} alt="" /> : !p.swatch && <Icon name="flask" size={34} stroke={1.8} />}
+              <span className="tile-badge"><Badge product={p} /></span>
+            </span>
+            <span className="tile-text">
+              <span className="tile-name">{p.name}</span>
+              <span className="muted small">{t.kind[p.category]}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function CartBar() {
+  const { t, cartLines, go } = useApp()
+  if (!cartLines.length) return null
+  return (
+    <BottomBar>
+      <button className="btn btn-primary btn-cart" onClick={() => go('cart')}>
+        <span className="btn-cart-left">
+          <Icon name="clipboard" size={22} />
+          {t.cart}
+        </span>
+        <span className="pill">{t.positions(cartLines.length)}</span>
+      </button>
+    </BottomBar>
+  )
+}

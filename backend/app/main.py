@@ -1,0 +1,77 @@
+import asyncio
+import logging
+from contextlib import asynccontextmanager, suppress
+
+from aiogram import Bot, Dispatcher
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
+from aiogram.types import MenuButtonWebApp, WebAppInfo
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from .api import router as api_router
+from .bot.handlers import router as bot_router
+from .config import settings
+from .db import init_db
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+log = logging.getLogger("app")
+
+
+async def run_bot(bot: Bot) -> None:
+    dp = Dispatcher()
+    dp.include_router(bot_router)
+    if settings.webapp_url:
+        with suppress(Exception):
+            await bot.set_chat_menu_button(
+                menu_button=MenuButtonWebApp(text="Каталог", web_app=WebAppInfo(url=settings.webapp_url))
+            )
+    await dp.start_polling(bot, handle_signals=False)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await init_db()
+    settings.media_dir.mkdir(parents=True, exist_ok=True)
+
+    task = None
+    app.state.bot = None
+    if settings.bot_token and not settings.disable_bot:
+        bot = Bot(settings.bot_token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+        app.state.bot = bot
+        task = asyncio.create_task(run_bot(bot))
+    else:
+        log.warning("Бот не запущен: нет BOT_TOKEN или DISABLE_BOT=true")
+
+    yield
+
+    if task:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+        await app.state.bot.session.close()
+
+
+app = FastAPI(title="Yildiz Chemicals Orders", lifespan=lifespan)
+app.include_router(api_router)
+
+settings.media_dir.mkdir(parents=True, exist_ok=True)
+app.mount("/media", StaticFiles(directory=settings.media_dir), name="media")
+
+
+@app.get("/health")
+async def health():
+    return {"ok": True}
+
+
+# Собранный фронтенд (webapp/dist): отдаём файлы, а все остальные пути ведём на index.html
+if settings.static_dir.exists():
+    app.mount("/assets", StaticFiles(directory=settings.static_dir / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    async def spa(path: str):
+        file = (settings.static_dir / path).resolve()
+        if path and file.is_file() and settings.static_dir.resolve() in file.parents:
+            return FileResponse(file)
+        return FileResponse(settings.static_dir / "index.html")

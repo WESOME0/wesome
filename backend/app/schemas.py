@@ -1,0 +1,125 @@
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator
+
+from .models import CATEGORIES, LANGS, PACKAGES
+
+Lang = Literal["uz", "ru", "tr"]
+
+
+class RegisterIn(BaseModel):
+    company: str = Field(min_length=1, max_length=200)
+    contact_name: str = Field(min_length=1, max_length=200)
+    phone: str = Field(min_length=5, max_length=40)
+    city: str = Field(default="", max_length=100)
+    lang: Lang = "ru"
+
+
+class LangIn(BaseModel):
+    lang: Lang
+
+
+class ClientOut(BaseModel):
+    company: str
+    contact_name: str
+    phone: str
+    city: str
+    lang: str
+
+
+class MeOut(BaseModel):
+    registered: bool
+    is_owner: bool
+    client: ClientOut | None = None
+
+
+class ProductOut(BaseModel):
+    id: int
+    name: str
+    category: str
+    description: dict[str, str]
+    swatch: str | None
+    photo_url: str | None
+    tds_url: str | None
+    msds_url: str | None
+    packages: list[str]
+    is_new: bool
+    sale_percent: int | None
+    is_active: bool
+
+
+class ProductIn(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+    category: str
+    description: dict[str, str] = Field(default_factory=dict)
+    swatch: str | None = None
+    photo_url: str | None = None
+    tds_url: str | None = None
+    msds_url: str | None = None
+    packages: list[str] = Field(min_length=1)
+    is_new: bool = False
+    sale_percent: int | None = Field(default=None, ge=1, le=99)
+    is_active: bool = True
+
+    @field_validator("category")
+    @classmethod
+    def _cat(cls, v: str) -> str:
+        if v not in CATEGORIES:
+            raise ValueError(f"категория должна быть одной из {CATEGORIES}")
+        return v
+
+    @field_validator("packages")
+    @classmethod
+    def _packs(cls, v: list[str]) -> list[str]:
+        bad = [p for p in v if p not in PACKAGES]
+        if bad:
+            raise ValueError(f"неизвестные фасовки: {bad}")
+        return list(dict.fromkeys(v))
+
+    @field_validator("swatch")
+    @classmethod
+    def _swatch(cls, v: str | None) -> str | None:
+        if v in (None, ""):
+            return None
+        if len(v) != 7 or not v.startswith("#"):
+            raise ValueError("цвет в формате #RRGGBB")
+        int(v[1:], 16)
+        return v.upper()
+
+    @field_validator("description")
+    @classmethod
+    def _desc(cls, v: dict[str, str]) -> dict[str, str]:
+        return {k: (v.get(k) or "").strip() for k in LANGS}
+
+
+class OrderItemIn(BaseModel):
+    product_id: int
+    package: str
+    qty: int = Field(ge=1, le=100000)
+
+
+class OrderIn(BaseModel):
+    items: list[OrderItemIn] = Field(min_length=1, max_length=100)
+    delivery: Literal["yandex", "own"]
+    address: str = Field(default="", max_length=300)
+    vehicle: str = Field(default="", max_length=200)
+    comment: str = Field(default="", max_length=2000)
+
+
+class OrderItemOut(BaseModel):
+    product_id: int | None
+    product_name: str
+    package: str
+    qty: int
+    total_kg: int
+
+
+class OrderOut(BaseModel):
+    id: int
+    status: str
+    delivery: str
+    address: str
+    vehicle: str
+    comment: str
+    created_at: str
+    items: list[OrderItemOut]

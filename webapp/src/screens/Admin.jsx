@@ -1,0 +1,48 @@
+import React, { useEffect, useState } from 'react'
+import { useApp } from '../App.jsx'
+import { api } from '../api.js'
+import { TEXTS } from '../i18n.js'
+import { Badge, BottomBar, Header, Icon, ProductThumb } from '../ui.jsx'
+
+// Экран владельца всегда на русском
+const ru = TEXTS.ru
+
+export default function Admin() {
+  const { go, me } = useApp()
+  const [items, setItems] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    api.adminProducts().then(setItems).catch((e) => setError(e.message))
+  }, [])
+
+  if (!me.is_owner) return null
+
+  return (
+    <div className="page">
+      <Header title="Товары" right={<span className="owner-pill"><Icon name="lock" size={14} stroke={2.2} />Владелец</span>} />
+      {error && <p className="error-text">{error}</p>}
+      {!items && !error && <div className="spinner" />}
+      <div className="list">
+        {items?.map((p) => (
+          <button key={p.id} className={`row-card row-main ${p.is_active ? '' : 'inactive'}`} onClick={() => go('adminEdit', { product: p })}>
+            <ProductThumb product={p} />
+            <span className="row-text">
+              <span className="row-name">{p.name}</span>
+              <span className="muted small">
+                {ru.cat[p.category]} · {p.packages.map((k) => ru.pack[k]).join(', ')}
+                {!p.is_active && ' · скрыт'}
+              </span>
+              <Badge product={p} />
+            </span>
+          </button>
+        ))}
+      </div>
+      <BottomBar>
+        <button className="btn btn-primary" onClick={() => go('adminEdit', {})}>
+          <Icon name="plus" size={20} stroke={2.4} /> Новый товар
+        </button>
+      </BottomBar>
+    </div>
+  )
+}
