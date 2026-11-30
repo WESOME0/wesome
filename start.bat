@@ -54,15 +54,16 @@ findstr /b "BOT_TOKEN=" backend\.env >nul || (
   set /p TOKEN="Вставьте токен бота от @BotFather и нажмите Enter: "
   call echo BOT_TOKEN=%%TOKEN%%>> backend\.env
 )
+powershell -NoProfile -Command "$c = @(Get-Content 'backend\.env' | Where-Object { -not ($_ -match '^(OWNER_ID|MANAGERS_CHAT_ID)=' -and $_ -notmatch '^(OWNER_ID|MANAGERS_CHAT_ID)=-?[0-9]+$') }); Set-Content -Path 'backend\.env' -Value $c -Encoding ascii"
 findstr /b "OWNER_ID=" backend\.env >nul || (
   echo.
-  echo Ваш Telegram ID: после запуска напишите боту /id. Если пока не знаете, просто нажмите Enter.
+  echo Ваш Telegram ID ^(только цифры, не @имя^): после запуска напишите боту /id. Если пока не знаете, нажмите Enter.
   set /p OWNER="OWNER_ID: "
   call :addline OWNER_ID %%OWNER%%
 )
 findstr /b "MANAGERS_CHAT_ID=" backend\.env >nul || (
   echo.
-  echo ID группы менеджеров: напишите /id в группе ^(число с минусом^). Если пока не знаете, нажмите Enter.
+  echo ID группы менеджеров ^(число с минусом, не ссылка^): напишите /id в группе. Если пока не знаете, нажмите Enter.
   set /p GROUP="MANAGERS_CHAT_ID: "
   call :addline MANAGERS_CHAT_ID %%GROUP%%
 )
@@ -99,7 +100,12 @@ pause
 goto :eof
 
 :addline
-if not "%~2"=="" echo %1=%2>> backend\.env
+if "%~2"=="" goto :eof
+echo %~2| findstr /r "^-*[0-9][0-9]*$" >nul || (
+  echo Это не число, пропускаю. Узнайте ID командой /id.
+  goto :eof
+)
+echo %1=%~2>> backend\.env
 goto :eof
 
 :fail
