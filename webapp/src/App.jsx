@@ -10,6 +10,7 @@ import Done from './screens/Done.jsx'
 import Orders from './screens/Orders.jsx'
 import Admin from './screens/Admin.jsx'
 import AdminEdit from './screens/AdminEdit.jsx'
+import Splash from './Splash.jsx'
 
 const Ctx = createContext(null)
 export const useApp = () => useContext(Ctx)
@@ -31,6 +32,9 @@ export default function App() {
   const [error, setError] = useState(null)
   const [stack, setStack] = useState([{ name: 'catalog' }])
   const [cart, setCart] = useState(loadCart)
+  // Заставка: один раз за открытие приложения, не меньше 2,2 с и пока грузятся данные
+  const [splash, setSplash] = useState(() => (sessionStorage.getItem('splashShown') ? 'off' : 'on'))
+  const [minTimePassed, setMinTimePassed] = useState(false)
 
   const t = TEXTS[lang] || TEXTS.ru
 
@@ -105,6 +109,22 @@ export default function App() {
 
   const clearCart = useCallback(() => setCart({}), [])
 
+  useEffect(() => {
+    const id = setTimeout(() => setMinTimePassed(true), 2200)
+    return () => clearTimeout(id)
+  }, [])
+  useEffect(() => {
+    if (splash === 'on' && minTimePassed && (me || error)) {
+      setSplash('leaving')
+      sessionStorage.setItem('splashShown', '1')
+    }
+  }, [splash, minTimePassed, me, error])
+  useEffect(() => {
+    if (splash !== 'leaving') return undefined
+    const id = setTimeout(() => setSplash('off'), 400)
+    return () => clearTimeout(id)
+  }, [splash])
+
   const current = stack[stack.length - 1]
   useEffect(() => setBackButton(stack.length > 1 ? back : null), [stack, back])
   useEffect(() => {
@@ -116,10 +136,14 @@ export default function App() {
     cartLines, setQty, addOne, clearCart, go, back, reset, canGoBack: stack.length > 1,
   }
 
+  const splashEl = splash !== 'off' ? <Splash leaving={splash === 'leaving'} /> : null
+
   if (error) {
     return (
+      <>
+      {splashEl}
       <div className="center-screen">
-        <img src="/yildiz.webp" alt="Yildiz Chemicals" className="error-logo" />
+        <img src="/yildiz-logo.webp" alt="Yildiz Chemicals" className="error-logo" />
         <p>{error === 'no-telegram' ? t.openInTelegram : `${t.error}: ${error}`}</p>
         {error !== 'no-telegram' && (
           <button className="btn btn-primary" onClick={load}>
@@ -127,13 +151,15 @@ export default function App() {
           </button>
         )}
       </div>
+      </>
     )
   }
-  if (!me) return <div className="center-screen"><div className="spinner" /></div>
+  if (!me) return splashEl || <div className="center-screen"><div className="spinner" /></div>
 
   const Screen = SCREENS[current.name] || Catalog
   return (
     <Ctx.Provider value={value}>
+      {splashEl}
       <Screen {...(current.params || {})} />
     </Ctx.Provider>
   )

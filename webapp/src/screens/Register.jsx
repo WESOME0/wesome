@@ -49,7 +49,7 @@ export default function Register({ first }) {
     <form className="page page-flush" onSubmit={submit}>
       {first && (
         <div className="reg-hero">
-          <img src="/yildiz.webp" alt="Yildiz Chemicals" />
+          <img src="/yildiz-logo.webp" alt="Yildiz Chemicals" />
         </div>
       )}
       <div className={`page-body ${first ? 'reg-body' : ''}`}>

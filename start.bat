@@ -30,14 +30,14 @@ if "%NEED_RESTART%"=="1" (
   exit /b
 )
 
-rem ---- 2. Сборка мини-приложения (только первый раз) ----
-if not exist webapp\dist\index.html (
-  echo Собираю мини-приложение, это займёт 1-2 минуты...
-  pushd webapp
+rem ---- 2. Сборка мини-приложения (при каждом запуске, чтобы подхватить обновления) ----
+echo Собираю мини-приложение...
+pushd webapp
+if not exist node_modules (
   call npm install --no-audit --no-fund || goto :fail
-  call npm run build || goto :fail
-  popd
 )
+call npm run build || goto :fail
+popd
 
 rem ---- 3. Python-окружение (только первый раз) ----
 if not exist backend\.venv\installed.txt (

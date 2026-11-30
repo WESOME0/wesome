@@ -23,10 +23,7 @@ export default function Catalog() {
   return (
     <div className="page">
       <div className="top-row">
-        <div className="hello">
-          <span className="muted small">{t.welcome}</span>
-          <span className="hello-name">{me.client?.company}</span>
-        </div>
+        <img className="top-logo" src="/yildiz-logo.webp" alt="Yildiz Chemicals" />
         <div className="top-actions">
           {me.is_owner && (
             <button className="icon-btn" onClick={() => go('admin')} aria-label="Каталог (владелец)">
@@ -46,13 +43,12 @@ export default function Catalog() {
         </div>
       </div>
 
-      <div className="brand-card">
-        <div className="brand-main">
-          <img src="/yildiz.webp" alt="Yildiz Chemicals" />
+      <div className="hello-row">
+        <div className="hello">
+          <span className="muted small strong">{t.welcome}</span>
+          <span className="hello-name">{me.client?.company}</span>
         </div>
-        <div className="brand-second">
-          <img src="/raicon.png" alt="Raicon Dyes | Chemicals" />
-        </div>
+        <img className="partner-logo" src="/raicon-logo.png" alt="Raicon Dyes | Chemicals" />
       </div>
 
       <label className="search">
