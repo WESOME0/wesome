@@ -67,13 +67,24 @@ findstr /b "MANAGERS_CHAT_ID=" backend\.env >nul || (
   call :addline MANAGERS_CHAT_ID %%GROUP%%
 )
 
+rem ---- 4b. Проверка токена ----
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$t = (Get-Content 'backend\.env' | Where-Object { $_ -match '^BOT_TOKEN=' } | Select-Object -First 1) -replace '^BOT_TOKEN=',''; $t = $t.Trim(); try { $r = Invoke-RestMethod ('https://api.telegram.org/bot' + $t + '/getMe') -TimeoutSec 20; Write-Host ('Токен верный, бот: @' + $r.result.username); exit 0 } catch { if ($_.Exception.Response -and [int]$_.Exception.Response.StatusCode -eq 401 -or $t -notmatch '^[0-9]+:[A-Za-z0-9_-]+$') { exit 2 } else { Write-Host 'Не удалось проверить токен (нет связи с Telegram?), пробую запустить.'; exit 0 } }"
+if errorlevel 2 (
+  echo.
+  echo ТОКЕН НЕВЕРНЫЙ. Скопируйте токен в @BotFather ещё раз ^(/mybots - бот - API Token^).
+  powershell -NoProfile -Command "Set-Content -Path 'backend\.env' -Value @(Get-Content 'backend\.env' | Where-Object { $_ -notmatch '^BOT_TOKEN=' }) -Encoding ascii"
+  echo Запустите start.bat снова и вставьте токен.
+  pause
+  exit /b
+)
+
 rem ---- 5. Временный HTTPS-адрес для мини-приложения ----
 taskkill /im cloudflared.exe /f >nul 2>nul
 del tunnel.log >nul 2>nul
 echo.
 echo Получаю HTTPS-адрес для мини-приложения...
-start "tunnel" /min cloudflared tunnel --no-autoupdate --url http://localhost:8000 --logfile "%~dp0tunnel.log"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$u=$null; for($i=0; $i -lt 60 -and -not $u; $i++){ Start-Sleep 1; if(Test-Path 'tunnel.log'){ $m = Select-String -Path 'tunnel.log' -Pattern 'https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1; if($m){ $u = $m.Matches[0].Value } } }; if(-not $u){ Write-Host 'Не удалось получить адрес. Каталог в боте не откроется, но бот будет работать.'; exit 0 }; $f='backend\.env'; $c=@(Get-Content $f | Where-Object { $_ -notmatch '^WEBAPP_URL=' }); $c += ('WEBAPP_URL=' + $u); Set-Content -Path $f -Value $c -Encoding ascii; Write-Host ('Адрес мини-приложения: ' + $u)"
+start "tunnel" /min cloudflared tunnel --no-autoupdate --metrics 127.0.0.1:45678 --url http://localhost:8000 --logfile "%~dp0tunnel.log"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$u=$null; for($i=0; $i -lt 60 -and -not $u; $i++){ Start-Sleep 1; try { $q = Invoke-RestMethod 'http://127.0.0.1:45678/quicktunnel' -TimeoutSec 2; if($q.hostname){ $u = 'https://' + $q.hostname } } catch {}; if(-not $u -and (Test-Path 'tunnel.log')){ $txt = Get-Content 'tunnel.log' -Raw -ErrorAction SilentlyContinue; if($txt -match 'https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com'){ $u = $Matches[0] } } }; if(-not $u){ Write-Host 'Не удалось получить адрес. Каталог в боте не откроется, но бот будет работать.'; exit 0 }; $f='backend\.env'; $c=@(Get-Content $f | Where-Object { $_ -notmatch '^WEBAPP_URL=' }); $c += ('WEBAPP_URL=' + $u); Set-Content -Path $f -Value $c -Encoding ascii; Write-Host ('Адрес мини-приложения: ' + $u)"
 
 rem ---- 6. Запуск ----
 echo.
@@ -82,6 +93,9 @@ echo Остановить: Ctrl+C или закрыть окно.
 echo.
 cd backend
 .venv\Scripts\python -m uvicorn app.main:app --port 8000
+echo.
+echo Бот остановился. Если выше есть ошибка, сделайте скриншот этого окна и пришлите в чат.
+pause
 goto :eof
 
 :addline
