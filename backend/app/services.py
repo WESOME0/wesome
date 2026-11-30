@@ -7,9 +7,9 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .models import PACKAGES, Client, Order, OrderItem, Product
+from .models import Client, Order, OrderItem, Product, fmt_kg, normalize_packages, pack_key
 from .schemas import OrderIn
-from .texts import PACKAGE_RU, STATUS_RU
+from .texts import STATUS_RU, pack_label_ru
 
 DELIVERY_RU = {"yandex": "доставка через Яндекс", "own": "заберёт на своей машине"}
 LANG_NAME = {"uz": "узбекский", "ru": "русский", "tr": "турецкий"}
@@ -36,14 +36,16 @@ async def create_order(session: AsyncSession, client: Client, data: OrderIn) -> 
         product = products.get(item.product_id)
         if product is None:
             raise HTTPException(422, f"Товар {item.product_id} недоступен")
-        if item.package not in product.packages:
+        packs = {pack_key(p["type"], p["kg"]): p for p in normalize_packages(product.packages)}
+        pack = packs.get(item.package)
+        if pack is None:
             raise HTTPException(422, f"Фасовка {item.package} недоступна для {product.name}")
         order.items.append(
             OrderItem(
                 product_id=product.id,
                 product_name=product.name,
-                package=item.package,
-                package_kg=PACKAGES[item.package],
+                package=pack["type"],
+                package_kg=pack["kg"],
                 qty=item.qty,
             )
         )
@@ -96,10 +98,10 @@ def order_text(order: Order, history: dict[int, tuple[Decimal, str]]) -> str:
     total = Decimal(0)
     has_all_prices = True
     for i in order.items:
-        pack = PACKAGE_RU.get(i.package, i.package)
-        lines.append(f"• {escape(i.product_name)}: {i.qty} × {pack} ({i.total_kg} кг)")
+        pack = pack_label_ru(i.package, i.package_kg)
+        lines.append(f"• {escape(i.product_name)}: {i.qty} × {pack} ({fmt_kg(i.total_kg)} кг)")
         if i.price_usd is not None:
-            sum_ = i.price_usd * i.total_kg
+            sum_ = i.price_usd * Decimal(str(i.total_kg))
             total += sum_
             lines.append(f"   цена: {fmt_usd(i.price_usd)}/кг = <b>{fmt_usd(sum_)}</b>")
         else:

@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-from .models import CATEGORIES, LANGS, PACKAGES
+from .models import CATEGORIES, LANGS, pack_key
 
 Lang = Literal["uz", "ru", "tr"]
 
@@ -33,6 +33,11 @@ class MeOut(BaseModel):
     client: ClientOut | None = None
 
 
+class PackageIn(BaseModel):
+    type: Literal["bag", "can", "box", "drum", "bigbag", "ibc"]
+    kg: float = Field(gt=0, le=100000)
+
+
 class ProductOut(BaseModel):
     id: int
     name: str
@@ -42,7 +47,7 @@ class ProductOut(BaseModel):
     photo_url: str | None
     tds_url: str | None
     msds_url: str | None
-    packages: list[str]
+    packages: list[dict]
     is_new: bool
     sale_percent: int | None
     is_active: bool
@@ -56,7 +61,7 @@ class ProductIn(BaseModel):
     photo_url: str | None = None
     tds_url: str | None = None
     msds_url: str | None = None
-    packages: list[str] = Field(min_length=1)
+    packages: list[PackageIn] = Field(min_length=1)
     is_new: bool = False
     sale_percent: int | None = Field(default=None, ge=1, le=99)
     is_active: bool = True
@@ -70,11 +75,11 @@ class ProductIn(BaseModel):
 
     @field_validator("packages")
     @classmethod
-    def _packs(cls, v: list[str]) -> list[str]:
-        bad = [p for p in v if p not in PACKAGES]
-        if bad:
-            raise ValueError(f"неизвестные фасовки: {bad}")
-        return list(dict.fromkeys(v))
+    def _packs(cls, v: list[PackageIn]) -> list[PackageIn]:
+        unique: dict[str, PackageIn] = {}
+        for p in v:
+            unique.setdefault(pack_key(p.type, p.kg), p)
+        return list(unique.values())
 
     @field_validator("swatch")
     @classmethod
@@ -94,6 +99,7 @@ class ProductIn(BaseModel):
 
 class OrderItemIn(BaseModel):
     product_id: int
+    # Ключ фасовки: "drum:220"
     package: str
     qty: int = Field(ge=1, le=100000)
 
@@ -110,8 +116,9 @@ class OrderItemOut(BaseModel):
     product_id: int | None
     product_name: str
     package: str
+    package_kg: float
     qty: int
-    total_kg: int
+    total_kg: float
 
 
 class OrderOut(BaseModel):

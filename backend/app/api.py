@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from .auth import TgUser, current_user, owner_user
 from .config import settings
 from .db import get_session
-from .models import Client, Order, Product
+from .models import LEGACY_PACKAGES, Client, Order, Product, normalize_packages
 from .schemas import (
     ClientOut,
     LangIn,
@@ -45,7 +45,7 @@ def product_out(p: Product) -> ProductOut:
         photo_url=p.photo_url,
         tds_url=p.tds_url,
         msds_url=p.msds_url,
-        packages=p.packages,
+        packages=normalize_packages(p.packages),
         is_new=p.is_new,
         sale_percent=p.sale_percent,
         is_active=p.is_active,
@@ -145,7 +145,12 @@ def order_out(o: Order) -> OrderOut:
         created_at=o.created_at.isoformat(),
         items=[
             OrderItemOut(
-                product_id=i.product_id, product_name=i.product_name, package=i.package, qty=i.qty, total_kg=i.total_kg
+                product_id=i.product_id,
+                product_name=i.product_name,
+                package=LEGACY_PACKAGES[i.package][0] if i.package in LEGACY_PACKAGES else i.package,
+                package_kg=i.package_kg,
+                qty=i.qty,
+                total_kg=i.total_kg,
             )
             for i in o.items
         ],
@@ -171,7 +176,7 @@ def apply_product(p: Product, data: ProductIn) -> None:
     p.photo_url = data.photo_url
     p.tds_url = data.tds_url
     p.msds_url = data.msds_url
-    p.packages = data.packages
+    p.packages = [pk.model_dump() for pk in data.packages]
     p.is_new = data.is_new
     p.sale_percent = data.sale_percent
     p.is_active = data.is_active

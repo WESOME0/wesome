@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { api } from './api.js'
-import { TEXTS } from './i18n.js'
+import { TEXTS, packKey } from './i18n.js'
 import { authHeader, haptic, setBackButton, telegramLang } from './tg.js'
 import Register from './screens/Register.jsx'
 import Catalog from './screens/Catalog.jsx'
@@ -79,23 +79,24 @@ export default function App() {
 
   const productsById = useMemo(() => Object.fromEntries(products.map((p) => [p.id, p])), [products])
 
-  // Корзина: ключ "id:фасовка" -> количество. Убираем позиции, которых больше нет в каталоге.
+  // Корзина: ключ "id|тип:вес" -> количество. Убираем позиции, которых больше нет в каталоге.
   const cartLines = useMemo(
     () =>
       Object.entries(cart)
         .map(([key, qty]) => {
-          const [id, pack] = key.split(':')
+          const [id, pk] = key.split('|')
           const product = productsById[id]
-          return product && product.packages.includes(pack) && qty > 0 ? { key, product, pack, qty } : null
+          const pack = product?.packages.find((p) => packKey(p) === pk)
+          return pack && qty > 0 ? { key, product, pack, packKey: pk, qty } : null
         })
         .filter(Boolean),
     [cart, productsById],
   )
 
-  const setQty = useCallback((productId, pack, qty) => {
+  const setQty = useCallback((productId, pk, qty) => {
     setCart((c) => {
       const next = { ...c }
-      const key = `${productId}:${pack}`
+      const key = `${productId}|${pk}`
       if (qty > 0) next[key] = qty
       else delete next[key]
       return next
@@ -104,7 +105,8 @@ export default function App() {
 
   const addOne = useCallback((product, pack = product.packages[0]) => {
     haptic()
-    setCart((c) => ({ ...c, [`${product.id}:${pack}`]: (c[`${product.id}:${pack}`] || 0) + 1 }))
+    const key = `${product.id}|${packKey(pack)}`
+    setCart((c) => ({ ...c, [key]: (c[key] || 0) + 1 }))
   }, [])
 
   const clearCart = useCallback(() => setCart({}), [])

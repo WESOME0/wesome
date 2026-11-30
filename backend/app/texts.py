@@ -1,13 +1,21 @@
 """Тексты бота. Клиентам пишем на их языке, в группе менеджеров по-русски."""
 
-PACKAGE_RU = {
-    "bag25": "мешок 25 кг",
-    "can30": "канистра 30 кг",
-    "box50": "коробка 50 кг",
-    "drum120": "бочка 120 кг",
-    "bigbag500": "биг-бэг 500 кг",
-    "ibc1000": "IBC 1000 кг",
+from .models import LEGACY_PACKAGES, fmt_kg
+
+PACK_TYPE_RU = {
+    "bag": "мешок",
+    "can": "канистра",
+    "box": "коробка",
+    "drum": "бочка",
+    "bigbag": "биг-бэг",
+    "ibc": "IBC",
 }
+
+
+def pack_label_ru(package: str, kg: float) -> str:
+    type_ = LEGACY_PACKAGES[package][0] if package in LEGACY_PACKAGES else package
+    return f"{PACK_TYPE_RU.get(type_, type_)} {fmt_kg(kg)} кг"
+
 
 STATUS_RU = {
     "new": "🆕 Новая",

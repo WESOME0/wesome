@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useApp } from '../App.jsx'
 import { api } from '../api.js'
+import { fmtKg, packKey, packLabel } from '../i18n.js'
 import { Header } from '../ui.jsx'
 
 export default function Orders() {
@@ -16,7 +17,8 @@ export default function Orders() {
   const repeat = (order) => {
     for (const i of order.items) {
       const p = products.find((x) => x.id === i.product_id)
-      if (p && p.packages.includes(i.package)) setQty(p.id, i.package, i.qty)
+      const key = packKey({ type: i.package, kg: i.package_kg })
+      if (p && p.packages.some((x) => packKey(x) === key)) setQty(p.id, key, i.qty)
     }
     go('cart')
   }
@@ -39,7 +41,7 @@ export default function Orders() {
           <ul className="order-items">
             {o.items.map((i, idx) => (
               <li key={idx}>
-                {i.product_name} — {i.qty} × {t.pack[i.package]} ({i.total_kg} {t.kg})
+                {i.product_name} — {i.qty} × {packLabel(t, { type: i.package, kg: i.package_kg })} ({fmtKg(i.total_kg)} {t.kg})
               </li>
             ))}
           </ul>

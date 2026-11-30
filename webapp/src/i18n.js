@@ -6,7 +6,13 @@ export const LANGS = [
 ]
 
 export const CATEGORIES = ['reactive', 'disperse', 'acid', 'chem']
-export const PACKAGES = { bag25: 25, can30: 30, box50: 50, drum120: 120, bigbag500: 500, ibc1000: 1000 }
+export const PACK_TYPES = ['bag', 'can', 'box', 'drum', 'bigbag', 'ibc']
+
+// Вес как на сервере: 25 -> "25", 22.5 -> "22.5"
+export const fmtKg = (kg) => String(Number(kg))
+// Ключ фасовки: "drum:220"
+export const packKey = (p) => `${p.type}:${fmtKg(p.kg)}`
+export const packLabel = (t, p) => `${t.packType[p.type] || p.type} ${fmtKg(p.kg)} ${t.kg}`
 
 const uz = {
   welcome: 'Xush kelibsiz',
@@ -22,7 +28,7 @@ const uz = {
   all: 'Barchasi',
   cat: { reactive: 'Reaktiv bo‘yoqlar', disperse: 'Dispers bo‘yoqlar', acid: 'Kislotali bo‘yoqlar', chem: 'Kimyoviy moddalar' },
   kind: { reactive: 'Reaktiv bo‘yoq', disperse: 'Dispers bo‘yoq', acid: 'Kislotali bo‘yoq', chem: 'Kimyoviy modda' },
-  pack: { bag25: 'qop 25 kg', can30: 'kanistr 30 kg', box50: 'quti 50 kg', drum120: 'bochka 120 kg', bigbag500: 'big-beg 500 kg', ibc1000: 'IBC 1000 kg' },
+  packType: { bag: 'qop', can: 'kanistr', box: 'quti', drum: 'bochka', bigbag: 'big-beg', ibc: 'IBC' },
   nothingFound: 'Hech narsa topilmadi',
 
   regTitle: 'Ro‘yxatdan o‘tish',
@@ -91,7 +97,7 @@ const ru = {
   all: 'Все',
   cat: { reactive: 'Реактивные', disperse: 'Дисперсные', acid: 'Кислотные', chem: 'Химикаты' },
   kind: { reactive: 'Реактивный краситель', disperse: 'Дисперсный краситель', acid: 'Кислотный краситель', chem: 'Химикат' },
-  pack: { bag25: 'мешок 25 кг', can30: 'канистра 30 кг', box50: 'коробка 50 кг', drum120: 'бочка 120 кг', bigbag500: 'биг-бэг 500 кг', ibc1000: 'IBC 1000 кг' },
+  packType: { bag: 'мешок', can: 'канистра', box: 'коробка', drum: 'бочка', bigbag: 'биг-бэг', ibc: 'IBC' },
   nothingFound: 'Ничего не найдено',
 
   regTitle: 'Регистрация',
@@ -160,7 +166,7 @@ const tr = {
   all: 'Tümü',
   cat: { reactive: 'Reaktif boyalar', disperse: 'Dispers boyalar', acid: 'Asit boyalar', chem: 'Kimyasallar' },
   kind: { reactive: 'Reaktif boya', disperse: 'Dispers boya', acid: 'Asit boya', chem: 'Kimyasal' },
-  pack: { bag25: 'çuval 25 kg', can30: 'bidon 30 kg', box50: 'koli 50 kg', drum120: 'varil 120 kg', bigbag500: 'big bag 500 kg', ibc1000: 'IBC 1000 kg' },
+  packType: { bag: 'çuval', can: 'bidon', box: 'koli', drum: 'varil', bigbag: 'big bag', ibc: 'IBC' },
   nothingFound: 'Sonuç bulunamadı',
 
   regTitle: 'Kayıt',

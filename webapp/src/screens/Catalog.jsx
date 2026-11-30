@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { useApp } from '../App.jsx'
-import { CATEGORIES, LANGS } from '../i18n.js'
+import { CATEGORIES, LANGS, packLabel } from '../i18n.js'
 import { Badge, BottomBar, Icon, ProductThumb } from '../ui.jsx'
 
 export default function Catalog() {
@@ -87,7 +87,7 @@ export default function Catalog() {
                 <span className="row-text">
                   <span className="row-name">{p.name}</span>
                   <span className="muted small">
-                    {t.kind[p.category]} · {p.packages.map((k) => t.pack[k]).join(', ')}
+                    {t.kind[p.category]} · {p.packages.map((k) => packLabel(t, k)).join(', ')}
                   </span>
                   <Badge product={p} />
                 </span>

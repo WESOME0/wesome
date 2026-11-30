@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useApp } from '../App.jsx'
 import { api } from '../api.js'
-import { PACKAGES } from '../i18n.js'
+import { fmtKg, packLabel } from '../i18n.js'
 import { BottomBar, Header, Icon, ProductThumb } from '../ui.jsx'
 import { haptic } from '../tg.js'
 
@@ -42,7 +42,7 @@ export default function Cart() {
     setError('')
     try {
       const order = await api.createOrder({
-        items: cartLines.map((l) => ({ product_id: l.product.id, package: l.pack, qty: l.qty })),
+        items: cartLines.map((l) => ({ product_id: l.product.id, package: l.packKey, qty: l.qty })),
         delivery,
         address,
         vehicle,
@@ -72,15 +72,15 @@ export default function Cart() {
             <span className="row-text">
               <span className="row-name">{l.product.name}</span>
               <span className="muted small strong">
-                {t.pack[l.pack]} · {l.qty * PACKAGES[l.pack]} {t.kg}
+                {packLabel(t, l.pack)} · {fmtKg(+(l.qty * l.pack.kg).toFixed(3))} {t.kg}
               </span>
             </span>
             <span className="mini-stepper">
-              <button onClick={() => setQty(l.product.id, l.pack, l.qty - 1)} aria-label={l.qty === 1 ? t.remove : '−'}>
+              <button onClick={() => setQty(l.product.id, l.packKey, l.qty - 1)} aria-label={l.qty === 1 ? t.remove : '−'}>
                 <Icon name={l.qty === 1 ? 'trash' : 'minus'} size={16} stroke={2.2} />
               </button>
               <span>{l.qty}</span>
-              <button onClick={() => setQty(l.product.id, l.pack, l.qty + 1)} aria-label="+">
+              <button onClick={() => setQty(l.product.id, l.packKey, l.qty + 1)} aria-label="+">
                 <Icon name="plus" size={16} stroke={2.2} />
               </button>
             </span>

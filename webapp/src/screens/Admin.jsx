@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useApp } from '../App.jsx'
 import { api } from '../api.js'
-import { TEXTS } from '../i18n.js'
+import { TEXTS, packLabel } from '../i18n.js'
 import { Badge, BottomBar, Header, Icon, ProductThumb } from '../ui.jsx'
 
 // Экран владельца всегда на русском
@@ -30,7 +30,7 @@ export default function Admin() {
             <span className="row-text">
               <span className="row-name">{p.name}</span>
               <span className="muted small">
-                {ru.cat[p.category]} · {p.packages.map((k) => ru.pack[k]).join(', ')}
+                {ru.cat[p.category]} · {p.packages.map((k) => packLabel(ru, k)).join(', ')}
                 {!p.is_active && ' · скрыт'}
               </span>
               <Badge product={p} />

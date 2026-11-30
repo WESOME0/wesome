@@ -20,7 +20,8 @@ from ..config import settings
 from ..db import SessionLocal
 from ..models import Client, Order, OrderStatus
 from ..services import fmt_usd, last_prices
-from ..texts import PACKAGE_RU, client_text
+from ..models import fmt_kg
+from ..texts import client_text, pack_label_ru
 from .notify import notify_client, refresh_order_message
 
 router = Router()
@@ -122,7 +123,7 @@ async def ask_price(message: Message, order: Order, idx: int, history: dict) -> 
     current = f"\nСейчас: {fmt_usd(item.price_usd)}/кг" if item.price_usd is not None else ""
     await message.answer(
         f"Заявка №{order.id}, позиция {idx + 1}/{len(order.items)}:\n"
-        f"<b>{escape(item.product_name)}</b>, {item.qty} × {PACKAGE_RU.get(item.package, item.package)} ({item.total_kg} кг)"
+        f"<b>{escape(item.product_name)}</b>, {item.qty} × {pack_label_ru(item.package, item.package_kg)} ({fmt_kg(item.total_kg)} кг)"
         f"{current}{hint}\n\n"
         "Цена в <b>$ за кг</b>? Ответьте числом, «-» чтобы пропустить, /stop чтобы закончить.",
         reply_markup=ForceReply(selective=True, input_field_placeholder="например 4.5"),

@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { useApp } from '../App.jsx'
 import { api } from '../api.js'
-import { CATEGORIES, LANGS, PACKAGES, TEXTS } from '../i18n.js'
+import { CATEGORIES, LANGS, PACK_TYPES, TEXTS } from '../i18n.js'
 import { BottomBar, Header, Icon, ProductThumb } from '../ui.jsx'
 
 const ru = TEXTS.ru
@@ -14,7 +14,7 @@ const EMPTY = {
   photo_url: null,
   tds_url: null,
   msds_url: null,
-  packages: ['bag25'],
+  packages: [{ type: 'bag', kg: 25 }],
   is_new: true,
   sale_percent: null,
   is_active: true,
@@ -30,8 +30,11 @@ export default function AdminEdit({ product }) {
 
   const set = (patch) => setForm((f) => ({ ...f, ...patch }))
 
-  const togglePack = (k) =>
-    set({ packages: form.packages.includes(k) ? form.packages.filter((x) => x !== k) : [...form.packages, k] })
+  // Фасовки: вид тары + вес вручную
+  const setPack = (i, patch) => set({ packages: form.packages.map((p, j) => (j === i ? { ...p, ...patch } : p)) })
+  const removePack = (i) => set({ packages: form.packages.filter((_, j) => j !== i) })
+  const addPack = () => set({ packages: [...form.packages, { type: 'drum', kg: '' }] })
+  const parseKg = (v) => parseFloat(String(v).replace(',', '.'))
 
   const upload = async (file, field) => {
     if (!file) return
@@ -46,7 +49,9 @@ export default function AdminEdit({ product }) {
 
   const save = async () => {
     if (!form.name.trim()) return setError('Введите название')
-    if (!form.packages.length) return setError('Выберите хотя бы одну фасовку')
+    if (!form.packages.length) return setError('Добавьте хотя бы одну фасовку')
+    const packages = form.packages.map((p) => ({ type: p.type, kg: parseKg(p.kg) }))
+    if (packages.some((p) => !(p.kg > 0))) return setError('Укажите вес каждой фасовки в кг')
     setBusy(true)
     setError('')
     const payload = {
@@ -57,7 +62,7 @@ export default function AdminEdit({ product }) {
       photo_url: form.photo_url,
       tds_url: form.tds_url,
       msds_url: form.msds_url,
-      packages: form.packages,
+      packages,
       is_new: form.is_new,
       sale_percent: form.sale_percent || null,
       is_active: form.is_active,
@@ -131,12 +136,32 @@ export default function AdminEdit({ product }) {
 
       <div className="field">
         Фасовки
-        <div className="wrap-8">
-          {Object.keys(PACKAGES).map((k) => (
-            <button key={k} className="option-chip" aria-pressed={form.packages.includes(k)} onClick={() => togglePack(k)}>
-              {ru.pack[k]}
-            </button>
+        <span className="muted normal">Выберите тару и впишите вес одной упаковки</span>
+        <div className="stack-8">
+          {form.packages.map((pk, i) => (
+            <div key={i} className="pack-row">
+              <select className="input pack-type" value={pk.type} onChange={(e) => setPack(i, { type: e.target.value })} aria-label="Тара">
+                {PACK_TYPES.map((tp) => (
+                  <option key={tp} value={tp}>{ru.packType[tp]}</option>
+                ))}
+              </select>
+              <input
+                className="input pack-kg"
+                inputMode="decimal"
+                placeholder="вес"
+                value={pk.kg}
+                onChange={(e) => setPack(i, { kg: e.target.value.replace(/[^0-9.,]/g, '') })}
+                aria-label="Вес, кг"
+              />
+              <span className="pack-unit">кг</span>
+              <button className="icon-btn" onClick={() => removePack(i)} aria-label="Убрать фасовку">
+                <Icon name="trash" size={18} />
+              </button>
+            </div>
           ))}
+          <button className="dashed-btn" onClick={addPack}>
+            <Icon name="plus" size={18} stroke={2.4} /> Добавить фасовку
+          </button>
         </div>
       </div>
 

@@ -13,7 +13,7 @@ PRODUCT = {
     "category": "reactive",
     "description": {"ru": "Красный", "uz": "Qizil", "tr": "Kırmızı"},
     "swatch": "#c4142b",
-    "packages": ["bag25", "box50"],
+    "packages": [{"type": "bag", "kg": 25}, {"type": "box", "kg": 30}, {"type": "bag", "kg": 25}],
     "is_new": True,
 }
 
@@ -24,11 +24,12 @@ def test_only_owner_can_add_products(client):
     assert r.status_code == 200, r.text
     p = r.json()
     assert p["swatch"] == "#C4142B"
+    assert p["packages"] == [{"type": "bag", "kg": 25.0}, {"type": "box", "kg": 30.0}]  # дубль убран
     assert p["description"]["tr"] == "Kırmızı"
 
 
 def test_bad_package_rejected(client):
-    r = client.post("/api/admin/products", json={**PRODUCT, "packages": ["barrel"]}, headers=OWNER)
+    r = client.post("/api/admin/products", json={**PRODUCT, "packages": [{"type": "barrel", "kg": 10}]}, headers=OWNER)
     assert r.status_code == 422
 
 
@@ -38,7 +39,7 @@ def test_me_shows_owner(client):
 
 
 def test_order_requires_registration(client):
-    r = client.post("/api/orders", json={"items": [{"product_id": 1, "package": "bag25", "qty": 1}], "delivery": "own"}, headers=CLIENT)
+    r = client.post("/api/orders", json={"items": [{"product_id": 1, "package": "bag:25", "qty": 1}], "delivery": "own"}, headers=CLIENT)
     assert r.status_code == 403
 
 
@@ -53,15 +54,15 @@ def test_full_order_flow_with_price_history(client):
     product_id = client.get("/api/products", headers=CLIENT).json()[0]["id"]
 
     # Яндекс без адреса — ошибка
-    bad = {"items": [{"product_id": product_id, "package": "bag25", "qty": 8}], "delivery": "yandex"}
+    bad = {"items": [{"product_id": product_id, "package": "bag:25", "qty": 8}], "delivery": "yandex"}
     assert client.post("/api/orders", json=bad, headers=CLIENT).status_code == 422
     # Фасовка, которой нет у товара — ошибка
-    bad2 = {"items": [{"product_id": product_id, "package": "ibc1000", "qty": 1}], "delivery": "own"}
+    bad2 = {"items": [{"product_id": product_id, "package": "ibc:1000", "qty": 1}], "delivery": "own"}
     assert client.post("/api/orders", json=bad2, headers=CLIENT).status_code == 422
 
     first = client.post(
         "/api/orders",
-        json={"items": [{"product_id": product_id, "package": "bag25", "qty": 8}], "delivery": "yandex", "address": "Chilonzor 12"},
+        json={"items": [{"product_id": product_id, "package": "bag:25", "qty": 8}], "delivery": "yandex", "address": "Chilonzor 12"},
         headers=CLIENT,
     ).json()
     assert first["items"][0]["total_kg"] == 200
@@ -77,7 +78,7 @@ def test_full_order_flow_with_price_history(client):
 
     second = client.post(
         "/api/orders",
-        json={"items": [{"product_id": product_id, "package": "box50", "qty": 2}], "delivery": "own", "vehicle": "01A123BC"},
+        json={"items": [{"product_id": product_id, "package": "box:30", "qty": 2}], "delivery": "own", "vehicle": "01A123BC"},
         headers=CLIENT,
     ).json()
 
@@ -91,6 +92,15 @@ def test_full_order_flow_with_price_history(client):
     assert "в прошлый раз: 4.50 $/кг (12.11.26)" in text
     assert "заберёт на своей машине" in text
     assert "01A123BC" in text
+    assert "2 × коробка 30 кг (60 кг)" in text
 
     orders = client.get("/api/orders", headers=CLIENT).json()
     assert [o["id"] for o in orders] == [second["id"], first["id"]]
+
+
+def test_legacy_packages_still_work():
+    from app.models import normalize_packages
+    assert normalize_packages(["bag25", {"type": "drum", "kg": 220}, "unknown"]) == [
+        {"type": "bag", "kg": 25.0},
+        {"type": "drum", "kg": 220.0},
+    ]

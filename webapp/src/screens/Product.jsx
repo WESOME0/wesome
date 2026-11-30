@@ -1,28 +1,29 @@
 import React, { useState } from 'react'
 import { useApp } from '../App.jsx'
-import { PACKAGES } from '../i18n.js'
+import { fmtKg, packKey, packLabel } from '../i18n.js'
 import { Badge, BottomBar, Icon } from '../ui.jsx'
 import { haptic } from '../tg.js'
 
 export default function Product({ id }) {
   const { t, lang, products, cartLines, setQty, back } = useApp()
   const p = products.find((x) => x.id === id)
-  const [pack, setPack] = useState(p?.packages[0])
-  const inCart = cartLines.find((l) => l.product.id === id && l.pack === pack)
+  const [pk, setPk] = useState(p?.packages[0] ? packKey(p.packages[0]) : null)
+  const pack = p?.packages.find((x) => packKey(x) === pk) || p?.packages[0]
+  const inCart = cartLines.find((l) => l.product.id === id && l.packKey === pk)
   const [qty, setLocalQty] = useState(inCart?.qty || 1)
 
   if (!p) return null
   const description = p.description[lang] || p.description.ru || ''
 
   const pick = (k) => {
-    setPack(k)
-    const line = cartLines.find((l) => l.product.id === id && l.pack === k)
+    setPk(k)
+    const line = cartLines.find((l) => l.product.id === id && l.packKey === k)
     setLocalQty(line?.qty || 1)
   }
 
   const save = () => {
     haptic('medium')
-    setQty(p.id, pack, qty)
+    setQty(p.id, packKey(pack), qty)
     back()
   }
 
@@ -61,9 +62,9 @@ export default function Product({ id }) {
         <div className="stack-10">
           <span className="section-title-sm">{t.packaging}</span>
           <div className="wrap-8" role="group" aria-label={t.packaging}>
-            {p.packages.map((k) => (
-              <button key={k} className="option-chip" aria-pressed={pack === k} onClick={() => pick(k)}>
-                {t.pack[k]}
+            {p.packages.map((x) => (
+              <button key={packKey(x)} className="option-chip" aria-pressed={packKey(pack) === packKey(x)} onClick={() => pick(packKey(x))}>
+                {packLabel(t, x)}
               </button>
             ))}
           </div>
@@ -73,7 +74,7 @@ export default function Product({ id }) {
           <span className="stack-2">
             <span className="section-title-sm">{t.quantity}</span>
             <span className="muted small strong">
-              {t.total}: {qty * PACKAGES[pack]} {t.kg}
+              {t.total}: {fmtKg(+(qty * pack.kg).toFixed(3))} {t.kg}
             </span>
           </span>
           <span className="stepper">
@@ -101,7 +102,7 @@ export default function Product({ id }) {
 
       <BottomBar>
         <button className="btn btn-primary" onClick={save}>
-          {t.addToCart(qty, t.pack[pack])}
+          {t.addToCart(qty, packLabel(t, pack))}
         </button>
       </BottomBar>
     </div>

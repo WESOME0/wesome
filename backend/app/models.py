@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from decimal import Decimal
 
-from sqlalchemy import JSON, BigInteger, Boolean, DateTime, ForeignKey, Integer, Numeric, String, Text
+from sqlalchemy import JSON, BigInteger, Boolean, DateTime, Float, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -11,15 +11,41 @@ def utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
-# Фасовки: ключ -> вес в кг. Названия на трёх языках лежат в texts.py и во фронтенде.
-PACKAGES: dict[str, int] = {
-    "bag25": 25,
-    "can30": 30,
-    "box50": 50,
-    "drum120": 120,
-    "bigbag500": 500,
-    "ibc1000": 1000,
+# Виды тары. Вес каждой фасовки владелец вписывает вручную: {"type": "drum", "kg": 220}
+PACK_TYPES = ("bag", "can", "box", "drum", "bigbag", "ibc")
+
+# Старый формат ("bag25") переводим в новый, чтобы уже добавленные товары не сломались
+LEGACY_PACKAGES: dict[str, tuple[str, float]] = {
+    "bag25": ("bag", 25), "can30": ("can", 30), "box50": ("box", 50),
+    "drum120": ("drum", 120), "bigbag500": ("bigbag", 500), "ibc1000": ("ibc", 1000),
 }
+
+
+def fmt_kg(kg: float) -> str:
+    return f"{float(kg):g}"
+
+
+def pack_key(type_: str, kg: float) -> str:
+    """Идентификатор фасовки в заявке: "drum:220"."""
+    return f"{type_}:{fmt_kg(kg)}"
+
+
+def normalize_packages(raw) -> list[dict]:
+    out: list[dict] = []
+    seen: set[str] = set()
+    for p in raw or []:
+        if isinstance(p, str) and p in LEGACY_PACKAGES:
+            t, kg = LEGACY_PACKAGES[p]
+        elif isinstance(p, dict) and p.get("type") in PACK_TYPES and p.get("kg"):
+            t, kg = p["type"], p["kg"]
+        else:
+            continue
+        key = pack_key(t, kg)
+        if key not in seen:
+            seen.add(key)
+            out.append({"type": t, "kg": float(kg)})
+    return out
+
 
 CATEGORIES = ("reactive", "disperse", "acid", "chem")
 LANGS = ("uz", "ru", "tr")
@@ -62,7 +88,7 @@ class Product(Base):
     photo_url: Mapped[str | None] = mapped_column(String(300))
     tds_url: Mapped[str | None] = mapped_column(String(300))
     msds_url: Mapped[str | None] = mapped_column(String(300))
-    packages: Mapped[list[str]] = mapped_column(JSON, default=list)
+    packages: Mapped[list] = mapped_column(JSON, default=list)
     is_new: Mapped[bool] = mapped_column(Boolean, default=False)
     sale_percent: Mapped[int | None] = mapped_column(Integer)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
@@ -99,8 +125,9 @@ class OrderItem(Base):
     product_id: Mapped[int | None] = mapped_column(ForeignKey("products.id"), index=True)
     # Название копируется, чтобы заявка не менялась при переименовании товара
     product_name: Mapped[str] = mapped_column(String(200))
+    # Вид тары ("drum") и вес одной упаковки в кг
     package: Mapped[str] = mapped_column(String(20))
-    package_kg: Mapped[int] = mapped_column(Integer)
+    package_kg: Mapped[float] = mapped_column(Float)
     qty: Mapped[int] = mapped_column(Integer)
     # Цена в USD за кг, вносит менеджер после согласования
     price_usd: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
@@ -109,5 +136,5 @@ class OrderItem(Base):
     order: Mapped[Order] = relationship(back_populates="items")
 
     @property
-    def total_kg(self) -> int:
-        return self.package_kg * self.qty
+    def total_kg(self) -> float:
+        return round(float(self.package_kg) * self.qty, 3)
