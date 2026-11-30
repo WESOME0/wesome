@@ -1,6 +1,12 @@
 @echo off
 chcp 65001 >nul
-cd /d "%~dp0"
+rem Запускаемся из временной копии: так автообновление может заменить и сам start.bat
+if /i not "%~1"=="__run" (
+  copy /y "%~f0" "%TEMP%\yildiz-start.bat" >nul
+  "%TEMP%\yildiz-start.bat" __run "%~dp0."
+  exit /b
+)
+cd /d "%~2"
 title Yildiz Chemicals bot
 echo.
 echo ===== Yildiz Chemicals: запуск бота и мини-приложения =====
@@ -18,6 +24,11 @@ node --version >nul 2>nul || (
   winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements
   set NEED_RESTART=1
 )
+git --version >nul 2>nul || (
+  echo Устанавливаю Git ^(нужен для автообновления^)...
+  winget install -e --id Git.Git --accept-source-agreements --accept-package-agreements
+  set NEED_RESTART=1
+)
 where cloudflared >nul 2>nul || (
   echo Устанавливаю Cloudflare Tunnel...
   winget install -e --id Cloudflare.cloudflared --accept-source-agreements --accept-package-agreements
@@ -30,22 +41,31 @@ if "%NEED_RESTART%"=="1" (
   exit /b
 )
 
+rem ---- 1b. Автообновление с GitHub ----
+if not exist .git (
+  git init -q
+  git remote add origin https://github.com/wesome0/wesome.git
+)
+echo Проверяю обновления...
+git fetch -q origin claude/clever-meitner-z6d9fb && git reset -q --hard FETCH_HEAD && (
+  echo Установлена последняя версия.
+) || (
+  echo Не удалось проверить обновления, запускаю текущую версию.
+)
+
 rem ---- 2. Сборка мини-приложения (при каждом запуске, чтобы подхватить обновления) ----
 echo Собираю мини-приложение...
 pushd webapp
-if not exist node_modules (
-  call npm install --no-audit --no-fund || goto :fail
-)
+call npm install --no-audit --no-fund --loglevel=error || goto :fail
 call npm run build || goto :fail
 popd
 
 rem ---- 3. Python-окружение (только первый раз) ----
-if not exist backend\.venv\installed.txt (
+if not exist backend\.venv\Scripts\python.exe (
   echo Устанавливаю библиотеки Python...
   python -m venv backend\.venv || goto :fail
-  backend\.venv\Scripts\python -m pip install -q -r backend\requirements.txt || goto :fail
-  echo ok> backend\.venv\installed.txt
 )
+backend\.venv\Scripts\python -m pip install -q --disable-pip-version-check -r backend\requirements.txt || goto :fail
 
 rem ---- 4. Настройки ----
 if not exist backend\.env type nul > backend\.env
