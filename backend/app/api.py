@@ -47,6 +47,7 @@ def product_out(p: Product) -> ProductOut:
         description={"uz": p.description_uz, "ru": p.description_ru, "tr": p.description_tr},
         swatch=p.swatch,
         photo_url=p.photo_url,
+        photos=p.photos or ([p.photo_url] if p.photo_url else []),
         tds_url=p.tds_url,
         msds_url=p.msds_url,
         packages=normalize_packages(p.packages),
@@ -177,7 +178,9 @@ def apply_product(p: Product, data: ProductIn) -> None:
     p.description_ru = data.description["ru"]
     p.description_tr = data.description["tr"]
     p.swatch = data.swatch
-    p.photo_url = data.photo_url
+    photos = [u for u in dict.fromkeys(data.photos) if u] or ([data.photo_url] if data.photo_url else [])
+    p.photos = photos
+    p.photo_url = photos[0] if photos else None
     p.tds_url = data.tds_url
     p.msds_url = data.msds_url
     p.packages = [pk.model_dump() for pk in data.packages]

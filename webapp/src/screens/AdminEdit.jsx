@@ -12,6 +12,7 @@ const EMPTY = {
   description: { uz: '', ru: '', tr: '' },
   swatch: '#3346D3',
   photo_url: null,
+  photos: [],
   tds_url: null,
   msds_url: null,
   packages: [{ type: 'bag', kg: 25 }],
@@ -22,7 +23,9 @@ const EMPTY = {
 
 export default function AdminEdit({ product }) {
   const { back, reload } = useApp()
-  const [form, setForm] = useState(() => (product ? { ...EMPTY, ...product } : EMPTY))
+  const [form, setForm] = useState(() =>
+    product ? { ...EMPTY, ...product, photos: product.photos?.length ? product.photos : product.photo_url ? [product.photo_url] : [] } : EMPTY,
+  )
   const [descLang, setDescLang] = useState('ru')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -47,6 +50,21 @@ export default function AdminEdit({ product }) {
     }
   }
 
+  // Галерея: до 6 фото, первое — главное (оно же в каталоге)
+  const photos = form.photos || []
+  const addPhoto = async (file) => {
+    if (!file) return
+    setError('')
+    try {
+      const { url } = await api.upload(file)
+      setForm((f) => ({ ...f, photos: [...(f.photos || []), url].slice(0, 6) }))
+    } catch (e) {
+      setError(e.message)
+    }
+  }
+  const removePhoto = (i) => set({ photos: photos.filter((_, j) => j !== i) })
+  const makeMain = (i) => set({ photos: [photos[i], ...photos.filter((_, j) => j !== i)] })
+
   const save = async () => {
     if (!form.name.trim()) return setError('Введите название')
     if (!form.packages.length) return setError('Добавьте хотя бы одну фасовку')
@@ -58,8 +76,9 @@ export default function AdminEdit({ product }) {
       name: form.name,
       category: form.category,
       description: form.description,
-      swatch: isDye && !form.photo_url ? form.swatch : null,
-      photo_url: form.photo_url,
+      swatch: isDye && !photos.length ? form.swatch : null,
+      photos,
+      photo_url: photos[0] || null,
       tds_url: form.tds_url,
       msds_url: form.msds_url,
       packages,
@@ -83,20 +102,35 @@ export default function AdminEdit({ product }) {
     <div className="page">
       <Header title={product?.id ? 'Редактировать' : 'Новый товар'} />
 
-      <div className="photo-row">
-        <ProductThumb product={{ ...form, swatch: isDye ? form.swatch : null }} size={96} radius={18} />
-        <div className="stack-8 grow">
-          <FilePick label={form.photo_url ? 'Заменить фото' : 'Загрузить фото'} accept="image/*" onFile={(f) => upload(f, 'photo_url')} icon="image" />
-          {form.photo_url && (
-            <button className="link-btn left" onClick={() => set({ photo_url: null })}>Убрать фото</button>
-          )}
-          {isDye && !form.photo_url && (
-            <label className="color-pick">
-              <input type="color" value={form.swatch || '#3346D3'} onChange={(e) => set({ swatch: e.target.value.toUpperCase() })} />
-              Цвет оттенка {form.swatch}
-            </label>
+      <div className="field">
+        Фото товара
+        <span className="muted normal">До 6 фото с разных сторон. Первое — главное, его видно в каталоге.</span>
+        <div className="photo-grid">
+          {photos.map((u, i) => (
+            <div key={u} className="photo-cell">
+              <img src={u} alt="" />
+              {i === 0 ? (
+                <span className="photo-main">Главное</span>
+              ) : (
+                <button className="photo-make-main" onClick={() => makeMain(i)} aria-label="Сделать главным">★ Главным</button>
+              )}
+              <button className="photo-del" onClick={() => removePhoto(i)} aria-label="Убрать фото">
+                <Icon name="close" size={14} stroke={2.6} />
+              </button>
+            </div>
+          ))}
+          {photos.length < 6 && (
+            <div className="photo-cell photo-add">
+              <FilePick label="Фото" accept="image/*" onFile={addPhoto} icon="plus" />
+            </div>
           )}
         </div>
+        {isDye && !photos.length && (
+          <label className="color-pick">
+            <input type="color" value={form.swatch || '#3346D3'} onChange={(e) => set({ swatch: e.target.value.toUpperCase() })} />
+            Или цвет оттенка {form.swatch}
+          </label>
+        )}
       </div>
 
       <label className="field">

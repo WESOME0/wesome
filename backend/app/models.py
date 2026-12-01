@@ -85,7 +85,9 @@ class Product(Base):
     description_tr: Mapped[str] = mapped_column(Text, default="")
     # Цвет оттенка для красителей (#RRGGBB); у химикатов пусто
     swatch: Mapped[str | None] = mapped_column(String(7))
-    photo_url: Mapped[str | None] = mapped_column(String(300))
+    photo_url: Mapped[str | None] = mapped_column(String(300))  # главное фото (первое из photos)
+    # Все фото товара (галерея), до 6 штук
+    photos: Mapped[list | None] = mapped_column(JSON, default=list)
     tds_url: Mapped[str | None] = mapped_column(String(300))
     msds_url: Mapped[str | None] = mapped_column(String(300))
     packages: Mapped[list] = mapped_column(JSON, default=list)

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { useApp } from '../App.jsx'
 import { fmtKg, packKey, packLabel } from '../i18n.js'
 import { Badge, BottomBar, Icon } from '../ui.jsx'
@@ -13,6 +13,7 @@ export default function Product({ id }) {
   const [qty, setLocalQty] = useState(inCart?.qty || 1)
 
   if (!p) return null
+  const photos = p.photos?.length ? p.photos : p.photo_url ? [p.photo_url] : []
   const description = p.description[lang] || p.description.ru || ''
 
   const pick = (k) => {
@@ -29,8 +30,14 @@ export default function Product({ id }) {
 
   return (
     <div className="page page-flush">
-      <div className="hero" style={{ background: p.photo_url ? '#E6EAFB' : p.swatch || '#E6EAFB' }}>
-        {p.photo_url ? <img src={p.photo_url} alt="" /> : !p.swatch && <Icon name="flask" size={72} stroke={1.4} className="hero-icon" />}
+      <div className="hero" style={{ background: photos.length ? '#E6EAFB' : p.swatch || '#E6EAFB' }}>
+        {photos.length > 1 ? (
+          <Gallery photos={photos} />
+        ) : photos.length ? (
+          <img src={photos[0]} alt="" />
+        ) : (
+          !p.swatch && <Icon name="flask" size={72} stroke={1.4} className="hero-icon" />
+        )}
         <button className="icon-btn hero-back" onClick={back} aria-label="Назад">
           <Icon name="back" size={20} stroke={2.2} />
         </button>
@@ -106,5 +113,29 @@ export default function Product({ id }) {
         </button>
       </BottomBar>
     </div>
+  )
+}
+
+// Фото товара с разных сторон: листаются пальцем, точки внизу
+function Gallery({ photos }) {
+  const ref = useRef(null)
+  const [idx, setIdx] = useState(0)
+  const onScroll = () => {
+    const el = ref.current
+    setIdx(Math.round(el.scrollLeft / el.clientWidth))
+  }
+  return (
+    <>
+      <div className="gallery" ref={ref} onScroll={onScroll}>
+        {photos.map((u) => (
+          <img key={u} src={u} alt="" draggable="false" />
+        ))}
+      </div>
+      <div className="gallery-dots" aria-hidden="true">
+        {photos.map((u, i) => (
+          <span key={u} className={i === idx ? 'on' : ''} />
+        ))}
+      </div>
+    </>
   )
 }

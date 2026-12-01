@@ -45,6 +45,7 @@ class ProductOut(BaseModel):
     description: dict[str, str]
     swatch: str | None
     photo_url: str | None
+    photos: list[str]
     tds_url: str | None
     msds_url: str | None
     packages: list[dict]
@@ -59,6 +60,7 @@ class ProductIn(BaseModel):
     description: dict[str, str] = Field(default_factory=dict)
     swatch: str | None = None
     photo_url: str | None = None
+    photos: list[str] = Field(default_factory=list, max_length=6)
     tds_url: str | None = None
     msds_url: str | None = None
     packages: list[PackageIn] = Field(min_length=1)

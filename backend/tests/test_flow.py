@@ -104,3 +104,13 @@ def test_legacy_packages_still_work():
         {"type": "bag", "kg": 25.0},
         {"type": "drum", "kg": 220.0},
     ]
+
+
+def test_product_gallery(client):
+    data = {**PRODUCT, "name": "Gallery", "photos": ["/media/a.png", "/media/b.png", "/media/a.png"]}
+    p = client.post("/api/admin/products", json=data, headers=OWNER).json()
+    assert p["photos"] == ["/media/a.png", "/media/b.png"]
+    assert p["photo_url"] == "/media/a.png"
+    # старый формат: только photo_url
+    p2 = client.post("/api/admin/products", json={**PRODUCT, "name": "Old", "photo_url": "/media/c.png"}, headers=OWNER).json()
+    assert p2["photos"] == ["/media/c.png"]
