@@ -14,6 +14,14 @@ ask() { local v; read -r -p "$1: " v </dev/tty; printf '%s' "$v"; }
 
 [ "$(id -u)" = 0 ] || { echo "Запустите от root (sudo)"; exit 1; }
 
+# На маленьких серверах (меньше 2 ГБ памяти) сборка может не поместиться в память — добавляем подкачку 2 ГБ
+MEM_MB=$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)
+if [ "$MEM_MB" -lt 1900 ] && ! swapon --show | grep -q .; then
+  say "Памяти ${MEM_MB} МБ — включаю файл подкачки 2 ГБ"
+  fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile
+  grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
 say "1/6 Устанавливаю Docker и git"
 if ! command -v docker >/dev/null; then
   apt-get update -qq && apt-get install -y -qq ca-certificates curl git >/dev/null
