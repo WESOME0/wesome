@@ -50,7 +50,11 @@ say "4/6 Настройки"
 ENV="$DIR/.env"
 if [ ! -f "$ENV" ]; then
   echo "Токен и ID вводятся здесь, на сервере. В чат их не присылайте."
-  BOT_TOKEN=$(ask "Токен бота от @BotFather")
+  while true; do
+    BOT_TOKEN=$(ask "Токен бота от @BotFather" | tr -d '[:space:]')
+    if curl -fsS "https://api.telegram.org/bot${BOT_TOKEN}/getMe" >/dev/null 2>&1; then echo "Токен верный."; break; fi
+    echo "Токен неверный или вставился не полностью. Скопируйте его в @BotFather ещё раз."
+  done
   OWNER_ID=$(ask "Ваш Telegram ID (только цифры)")
   MANAGERS=$(ask "ID группы менеджеров (число с минусом)")
   HOST=$(ask "Адрес бота [bot.yildizchemicals.com]"); HOST=${HOST:-bot.yildizchemicals.com}
