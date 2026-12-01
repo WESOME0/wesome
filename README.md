@@ -42,28 +42,23 @@ webapp/    React + Vite: мини-приложение
 4. Запустите `start.bat`. В первый раз откроется браузер: войдите в Cloudflare, выберите домен, **Authorize**.
    Скрипт сам создаст туннель `yildiz-bot` и DNS-запись; адрес `https://bot.ваш-домен.uz` больше не меняется.
 
-## Запуск на сервере
+## Запуск на сервере (рекомендуется)
 
-Нужно: VPS с Docker и домен (Telegram открывает мини-приложение только по HTTPS).
+Нужно: сервер Ubuntu 22/24 (например Hetzner CX22) и домен в Cloudflare.
 
-1. **Создайте бота** в [@BotFather](https://t.me/BotFather) командой `/newbot` и сохраните токен.
-2. **Создайте группу менеджеров** в Telegram и добавьте туда бота. Сделайте бота администратором группы,
-   чтобы он видел ответы менеджеров с ценами.
-3. На сервере:
-   ```bash
-   git clone <репозиторий> && cd wesome
-   cp .env.example .env
-   nano .env            # BOT_TOKEN, DOMAIN, WEBAPP_URL=https://<домен>
-   docker compose up -d --build
-   ```
-4. **Узнайте ID**: напишите боту в личку `/id`, это ваш `OWNER_ID`. Напишите `/id` в группе менеджеров,
-   это `MANAGERS_CHAT_ID`. Впишите оба в `.env` и перезапустите: `docker compose up -d`.
-5. В @BotFather: `/mybots` → бот → Bot Settings → Configure Mini App → Enable Mini App → укажите `WEBAPP_URL`.
-   Кнопка «Каталог» рядом с полем ввода появится автоматически.
-6. Откройте бота, нажмите «Каталог», зарегистрируйтесь. В правом верхнем углу появится шестерёнка:
-   там добавляются товары.
+```bash
+curl -fsSL https://raw.githubusercontent.com/wesome0/wesome/claude/clever-meitner-z6d9fb/deploy/install.sh | sudo bash
+```
 
-Данные (база и загруженные фото/PDF) лежат в папке `data/` на сервере, её стоит регулярно копировать.
+Скрипт ставит Docker и Cloudflare Tunnel, скачивает бота в `/opt/yildiz`, спрашивает токен бота и ID,
+подключает адрес (по умолчанию `https://bot.yildizchemicals.com`) и запускает бота. Порты наружу открывать не нужно.
+
+- Обновить бота: `bash /opt/yildiz/deploy/install.sh`
+- Логи: `docker compose -f /opt/yildiz/docker-compose.yml logs -f app`
+- Данные (база и фото): `/opt/yildiz/data` — именно эту папку стоит копировать в бэкап.
+
+Перенос данных с компьютера: содержимое `backend\data` (файл `app.db` и папка `media`) скопировать в `/opt/yildiz/data/`
+и перезапустить: `docker compose -f /opt/yildiz/docker-compose.yml restart app`.
 
 ## Работа менеджеров в группе
 

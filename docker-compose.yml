@@ -3,12 +3,17 @@ services:
     build: .
     restart: unless-stopped
     env_file: .env
+    ports:
+      # Только для самого сервера: наружу бот выводит туннель Cloudflare (deploy/install.sh)
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./data:/app/data   # база и загруженные фото/PDF
 
-  # HTTPS-сертификат выпускается автоматически для домена из DOMAIN в .env
+  # Вариант без Cloudflare Tunnel: HTTPS через Caddy (нужны открытые порты 80/443 и A-запись домена на IP сервера).
+  # Запуск: docker compose --profile caddy up -d
   caddy:
     image: caddy:2.8
+    profiles: ["caddy"]
     restart: unless-stopped
     ports:
       - "80:80"
