@@ -53,6 +53,12 @@ git fetch -q origin claude/clever-meitner-z6d9fb && git reset -q --hard FETCH_HE
   echo Не удалось проверить обновления, запускаю текущую версию.
 )
 
+rem Если обновился сам start.bat — запускаем уже новую версию
+fc /b "%~f0" start.bat >nul 2>nul || (
+  echo Скрипт обновился, перезапускаю новую версию...
+  "%CD%\start.bat"
+)
+
 rem ---- 2. Сборка мини-приложения (при каждом запуске, чтобы подхватить обновления) ----
 echo Собираю мини-приложение...
 pushd webapp
@@ -101,6 +107,8 @@ if errorlevel 2 (
 
 rem ---- 5. HTTPS-адрес для мини-приложения ----
 taskkill /im cloudflared.exe /f >nul 2>nul
+rem Закрыть предыдущий запуск бота, если он ещё держит порт 8000
+for /f "tokens=5" %%p in ('netstat -ano ^| findstr /r /c:":8000 .*LISTENING"') do taskkill /pid %%p /f >nul 2>nul
 del tunnel.log >nul 2>nul
 rem Если в backend\.env указан PUBLIC_HOSTNAME (ваш домен в Cloudflare) — постоянный адрес
 set "PUBLIC_HOST="
