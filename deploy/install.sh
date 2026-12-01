@@ -81,7 +81,7 @@ tunnel: $TID
 credentials-file: /etc/cloudflared/$TID.json
 ingress:
   - hostname: $HOST
-    service: http://localhost:8000
+    service: http://127.0.0.1:8000
   - service: http_status:404
 CONF
 if ! systemctl list-unit-files | grep -q '^cloudflared.service'; then cloudflared service install; fi
@@ -93,7 +93,7 @@ docker compose up -d --build app
 
 OK=0
 for i in $(seq 1 30); do
-  if curl -fsS http://localhost:8000/health >/dev/null 2>&1; then OK=1; break; fi
+  if curl -fsS http://127.0.0.1:8000/health >/dev/null 2>&1; then OK=1; break; fi
   sleep 2
 done
 if [ "$OK" = 1 ]; then
