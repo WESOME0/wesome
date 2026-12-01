@@ -109,7 +109,7 @@ function Shelf({ title, icon, kind, items }) {
       <div className="hscroll shelf-row">
         {items.map((p) => (
           <button key={p.id} className="tile" onClick={() => go('product', { id: p.id })}>
-            <span className="tile-top" style={{ background: p.photo_url ? undefined : p.swatch || '#E6EAFB' }}>
+            <span className="tile-top" style={{ background: p.swatch && !p.photo_url ? p.swatch : '#E6EAFB' }}>
               {p.photo_url ? <img src={p.photo_url} alt="" /> : !p.swatch && <Icon name="flask" size={34} stroke={1.8} />}
               <span className="tile-badge"><Badge product={p} /></span>
             </span>

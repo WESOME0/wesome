@@ -101,7 +101,7 @@ p { margin: 0; }
   box-shadow: var(--shadow); display: flex; flex-direction: column; text-align: left;
 }
 .tile-top { height: 84px; width: 100%; position: relative; display: flex; align-items: center; justify-content: center; color: var(--accent); }
-.tile-top img { width: 100%; height: 100%; object-fit: cover; }
+.tile-top img { width: 100%; height: 100%; object-fit: contain; padding: 6px; box-sizing: border-box; }
 .tile-badge { position: absolute; top: 8px; left: 8px; }
 .tile-text { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; width: 100%; }
 .tile-name { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -127,7 +127,8 @@ p { margin: 0; }
 .row-card.inactive { opacity: 0.55; }
 .row-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; align-items: flex-start; flex: 1; }
 .row-name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.thumb { flex-shrink: 0; object-fit: cover; }
+.thumb { flex-shrink: 0; object-fit: contain; background: var(--accent-soft); padding: 3px; box-sizing: border-box; }
+.thumb-swatch, .thumb-chem { padding: 0; }
 .thumb-swatch { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
 .thumb-chem { background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
 .add-btn {
@@ -167,7 +168,7 @@ p { margin: 0; }
 
 /* Карточка товара */
 .hero { height: 220px; position: relative; display: flex; align-items: center; justify-content: center; color: var(--accent); }
-.hero img { width: 100%; height: 100%; object-fit: cover; }
+.hero img { width: 100%; height: 100%; object-fit: contain; padding: 16px 16px 8px; box-sizing: border-box; }
 .hero-back { position: absolute; top: 16px; left: 16px; background: rgba(255, 255, 255, 0.92); }
 .doc-btn {
   height: 48px; border-radius: 12px; background: var(--surface); display: flex; align-items: center; justify-content: center; gap: 8px;
