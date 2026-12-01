@@ -91,8 +91,12 @@ say "6/6 Собираю и запускаю бота (первый раз 2–4 
 cd "$DIR"
 docker compose up -d --build app
 
-sleep 5
-if curl -fsS http://localhost:8000/health >/dev/null; then
+OK=0
+for i in $(seq 1 30); do
+  if curl -fsS http://localhost:8000/health >/dev/null 2>&1; then OK=1; break; fi
+  sleep 2
+done
+if [ "$OK" = 1 ]; then
   say "Готово! Бот работает: https://$HOST"
   echo "Обновить бота позже:  bash $DIR/deploy/install.sh"
   echo "Логи бота:            docker compose -f $DIR/docker-compose.yml logs -f app"
