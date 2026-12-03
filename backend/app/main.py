@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .api import router as api_router
 from .bot.handlers import router as bot_router
-from .config import settings
+from .config import settings, webapp_link
 from .catalog_import import import_raizol
 from .db import init_db
 
@@ -30,7 +30,7 @@ async def run_bot(bot: Bot) -> None:
     if settings.webapp_url:
         with suppress(Exception):
             await bot.set_chat_menu_button(
-                menu_button=MenuButtonWebApp(text="Каталог", web_app=WebAppInfo(url=settings.webapp_url))
+                menu_button=MenuButtonWebApp(text="Каталог", web_app=WebAppInfo(url=webapp_link()))
             )
     await dp.start_polling(bot, handle_signals=False)
 

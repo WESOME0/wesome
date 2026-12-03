@@ -16,7 +16,7 @@ from aiogram.types import (
 )
 from sqlalchemy import select
 
-from ..config import settings
+from ..config import settings, webapp_link
 from ..db import SessionLocal
 from ..models import Client, Order, OrderStatus
 from ..services import fmt_usd, get_contacts, last_prices
@@ -41,7 +41,7 @@ async def start(message: Message) -> None:
     markup = None
     if settings.webapp_url:
         markup = InlineKeyboardMarkup(
-            inline_keyboard=[[InlineKeyboardButton(text=client_text("open", lang), web_app=WebAppInfo(url=settings.webapp_url))]]
+            inline_keyboard=[[InlineKeyboardButton(text=client_text("open", lang), web_app=WebAppInfo(url=webapp_link()))]]
         )
     await message.answer(client_text("start", lang), reply_markup=markup)
 

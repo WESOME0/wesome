@@ -29,3 +29,18 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+
+def webapp_link() -> str:
+    """Адрес мини-приложения с версией сборки: после обновления Telegram открывает новую версию, а не старую из кэша."""
+    url = settings.webapp_url
+    if not url:
+        return url
+    import hashlib
+
+    index = settings.static_dir / "index.html"
+    if not index.is_file():
+        return url
+    v = hashlib.md5(index.read_bytes()).hexdigest()[:8]
+    return f"{url}{'&' if '?' in url else '?'}v={v}"
+
