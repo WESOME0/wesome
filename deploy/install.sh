@@ -88,7 +88,7 @@ ingress:
     service: http://127.0.0.1:8000
   - service: http_status:404
 CONF
-if ! systemctl list-unit-files | grep -q '^cloudflared.service'; then cloudflared service install; fi
+if [ ! -f /etc/systemd/system/cloudflared.service ] && ! systemctl list-unit-files | grep -q '^cloudflared.service'; then cloudflared service install; fi
 systemctl restart cloudflared
 
 say "6/6 Собираю и запускаю бота (первый раз 2–4 минуты)"
