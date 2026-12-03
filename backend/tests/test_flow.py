@@ -114,3 +114,15 @@ def test_product_gallery(client):
     # старый формат: только photo_url
     p2 = client.post("/api/admin/products", json={**PRODUCT, "name": "Old", "photo_url": "/media/c.png"}, headers=OWNER).json()
     assert p2["photos"] == ["/media/c.png"]
+
+
+def test_owner_deletes_product(client):
+    from .conftest import OWNER
+
+    body = {"name": "Delete Me", "category": "chem", "description": {"uz": "", "ru": "", "tr": ""},
+            "packages": [{"type": "drum", "kg": 200}], "photos": []}
+    pid = client.post("/api/admin/products", json=body, headers=OWNER).json()["id"]
+    assert client.delete(f"/api/admin/products/{pid}", headers=CLIENT).status_code == 403
+    assert client.delete(f"/api/admin/products/{pid}", headers=OWNER).json() == {"ok": True}
+    assert all(p["id"] != pid for p in client.get("/api/admin/products", headers=OWNER).json())
+    assert client.delete(f"/api/admin/products/{pid}", headers=OWNER).status_code == 404

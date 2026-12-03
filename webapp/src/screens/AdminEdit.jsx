@@ -98,6 +98,21 @@ export default function AdminEdit({ product }) {
     }
   }
 
+  const remove = async () => {
+    if (!window.confirm(`Удалить «${product.name}» насовсем? Вернуть будет нельзя. Чтобы просто убрать из каталога, выключите «Показывать в каталоге».`)) return
+    setBusy(true)
+    setError('')
+    try {
+      await api.deleteProduct(product.id)
+      await reload()
+      back()
+    } catch (e) {
+      setError(e.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <div className="page">
       <Header title={product?.id ? 'Редактировать' : 'Новый товар'} />
@@ -225,6 +240,12 @@ export default function AdminEdit({ product }) {
           <FilePick label={form.msds_url ? 'MSDS ✓' : 'MSDS (PDF)'} accept="application/pdf" onFile={(f) => upload(f, 'msds_url')} icon="upload" />
         </div>
       </div>
+
+      {product?.id && (
+        <button className="btn btn-danger" onClick={remove} disabled={busy}>
+          Удалить товар
+        </button>
+      )}
 
       {error && <p className="error-text">{error}</p>}
 

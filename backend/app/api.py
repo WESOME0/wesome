@@ -3,13 +3,13 @@ import uuid
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .auth import TgUser, current_user, owner_user
 from .config import settings
 from .db import get_session
-from .models import LEGACY_PACKAGES, Banner, Client, Order, Product, normalize_packages
+from .models import LEGACY_PACKAGES, Banner, Client, Order, OrderItem, Product, normalize_packages
 from .schemas import (
     BannerIn,
     BannerOut,
@@ -208,6 +208,19 @@ async def update_product(
     apply_product(p, data)
     await session.commit()
     return product_out(p)
+
+
+@router.delete("/admin/products/{product_id}")
+async def delete_product(product_id: int, _: TgUser = Depends(owner_user), session: AsyncSession = Depends(get_session)):
+    """Удаляет товар насовсем. Старые заявки остаются: в них сохранено название товара."""
+    p = await session.get(Product, product_id)
+    if p is None:
+        raise HTTPException(404, "Товар не найден")
+    await session.execute(update(OrderItem).where(OrderItem.product_id == product_id).values(product_id=None))
+    await session.execute(update(Banner).where(Banner.product_id == product_id).values(product_id=None))
+    await session.delete(p)
+    await session.commit()
+    return {"ok": True}
 
 
 @router.post("/admin/upload")
