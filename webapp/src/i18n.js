@@ -32,8 +32,8 @@ const uz = {
   saleT: 'Chegirmalar',
   badgeNew: 'Yangi',
   all: 'Barchasi',
-  cat: { reactive: 'Reaktiv bo‘yoqlar', disperse: 'Dispers bo‘yoqlar', acid: 'Kislotali bo‘yoqlar', chem: 'Kimyoviy moddalar' },
-  kind: { reactive: 'Reaktiv bo‘yoq', disperse: 'Dispers bo‘yoq', acid: 'Kislotali bo‘yoq', chem: 'Kimyoviy modda' },
+  cat: { reactive: 'Tekstil bo‘yoqlari', disperse: 'Poliester bo‘yoqlari', acid: 'Kislotali bo‘yoqlar', chem: 'Kimyoviy moddalar' },
+  kind: { reactive: 'Tekstil bo‘yog‘i', disperse: 'Poliester bo‘yog‘i', acid: 'Kislotali bo‘yoq', chem: 'Kimyoviy modda' },
   packType: { bag: 'qop', can: 'kanistr', box: 'quti', drum: 'bochka', bigbag: 'big-beg', ibc: 'IBC' },
   nothingFound: 'Hech narsa topilmadi',
 
@@ -107,8 +107,8 @@ const ru = {
   saleT: 'Скидки',
   badgeNew: 'Новинка',
   all: 'Все',
-  cat: { reactive: 'Реактивные', disperse: 'Дисперсные', acid: 'Кислотные', chem: 'Химикаты' },
-  kind: { reactive: 'Реактивный краситель', disperse: 'Дисперсный краситель', acid: 'Кислотный краситель', chem: 'Химикат' },
+  cat: { reactive: 'Текстильные красители', disperse: 'Краски для полиэстера', acid: 'Кислотные', chem: 'Химикаты' },
+  kind: { reactive: 'Текстильный краситель', disperse: 'Краска для полиэстера', acid: 'Кислотный краситель', chem: 'Химикат' },
   packType: { bag: 'мешок', can: 'канистра', box: 'коробка', drum: 'бочка', bigbag: 'биг-бэг', ibc: 'IBC' },
   nothingFound: 'Ничего не найдено',
 
@@ -182,8 +182,8 @@ const tr = {
   saleT: 'İndirimler',
   badgeNew: 'Yeni',
   all: 'Tümü',
-  cat: { reactive: 'Reaktif boyalar', disperse: 'Dispers boyalar', acid: 'Asit boyalar', chem: 'Kimyasallar' },
-  kind: { reactive: 'Reaktif boya', disperse: 'Dispers boya', acid: 'Asit boya', chem: 'Kimyasal' },
+  cat: { reactive: 'Tekstil boyaları', disperse: 'Polyester boyaları', acid: 'Asit boyalar', chem: 'Kimyasallar' },
+  kind: { reactive: 'Tekstil boyası', disperse: 'Polyester boyası', acid: 'Asit boya', chem: 'Kimyasal' },
   packType: { bag: 'çuval', can: 'bidon', box: 'koli', drum: 'varil', bigbag: 'big bag', ibc: 'IBC' },
   nothingFound: 'Sonuç bulunamadı',
 
