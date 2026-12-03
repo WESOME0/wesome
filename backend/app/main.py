@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from .api import router as api_router
 from .bot.handlers import router as bot_router
 from .config import settings, webapp_link
-from .catalog_import import import_raizol
+from .catalog_import import import_all
 from .db import init_db
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -41,9 +41,9 @@ async def lifespan(app: FastAPI):
     settings.media_dir.mkdir(parents=True, exist_ok=True)
     try:
         if settings.import_catalog:
-            await import_raizol()
+            await import_all()
     except Exception:
-        log.exception("Не удалось загрузить красители RAIZOL")
+        log.exception("Не удалось загрузить красители")
 
     task = None
     app.state.bot = None

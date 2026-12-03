@@ -1,4 +1,4 @@
-"""Разовая загрузка активных красителей RAIZOL в каталог.
+"""Разовая загрузка красителей в каталог: активные RAIZOL и полиэфирные (дисперсные) RAIPERS.
 
 Запускается сама при старте сервера, один раз: после загрузки в папке data появляется
 метка, и повторно товары не добавляются. Дальше владелец меняет или удаляет их в админке бота,
@@ -18,8 +18,10 @@ from .models import Product
 
 log = logging.getLogger(__name__)
 
-PHOTOS = Path(__file__).parent / "catalog" / "raizol"
+CATALOG = Path(__file__).parent / "catalog"
+PHOTOS = CATALOG / "raizol"
 MARKER = "raizol_reactive_v1.imported"
+MARKER_RAIPERS = "raipers_disperse_v1.imported"
 BOX25 = {"type": "box", "kg": 25}
 
 # оттенок: (ru, uz, tr)
@@ -38,6 +40,11 @@ SHADES = {
     "golden": ("золотисто-жёлтый", "tilla sariq", "altın sarısı"),
     "orange": ("оранжевый", "to‘q sariq", "turuncu"),
     "brick": ("тёмно-оранжевый, кирпичный", "to‘q zarg‘aldoq, g‘isht", "koyu turuncu, kiremit"),
+    "yellow_brown": ("жёлто-коричневый, оранжевый", "sariq-jigarrang, to‘q sariq", "sarı-kahve, turuncu"),
+    "bright_yellow": ("ярко-жёлтый", "yorqin sariq", "parlak sarı"),
+    "red": ("красный", "qizil", "kırmızı"),
+    "pink_red": ("ярко-розовый красный", "yorqin pushti-qizil", "parlak pembe-kırmızı"),
+    "bright_turq": ("ярко-голубой (бирюзовый)", "yorqin havorang (feruza)", "parlak açık mavi (turkuaz)"),
 }
 
 # название, файл фото, цвет образца, оттенок
@@ -64,6 +71,29 @@ DYES = [
 ]
 
 
+# Полиэфирные (дисперсные) красители RAIPERS
+RAIPERS = [
+    ("RAIPERS YELLOW C-5G", "raipers-yellow-c-5g", "#FFF800", "bright_yellow"),
+    ("RAIPERS YELLOW BROWN 2RFS", "raipers-yellow-brown-2rfs", "#E3710B", "yellow_brown"),
+    ("RAIPERS RED P-2G", "raipers-red-p-2g", "#AD0B3C", "red"),
+    ("RAIPERS RED FB", "raipers-red-fb", "#E40F67", "pink_red"),
+    ("RAIPERS RED 3BS", "raipers-red-3bs", "#B1073D", "red"),
+    ("RAIPERS BRILL BLUE BG", "raipers-brill-blue-bg", "#1181D9", "bright_turq"),
+    ("RAIPERS BLUE RSE", "raipers-blue-rse", "#07208D", "bright_blue"),
+    ("RAIPERS NAVY BLUE CERN", "raipers-navy-blue-cern", "#1E2551", "navy"),
+    ("RAIPERS BLACK CERN", "raipers-black-cern", "#16171B", "black"),
+]
+
+
+def descriptions_disperse(shade: str) -> dict[str, str]:
+    ru, uz, tr = SHADES[shade]
+    return dict(
+        description_ru=f"Дисперсный краситель для полиэфира и его смесей.\nОттенок: {ru}.\nУпаковка: коробка 25 кг.",
+        description_uz=f"Poliester va uning aralashmalari uchun dispers bo‘yoq.\nRangi: {uz}.\nQadoq: 25 kg quti.",
+        description_tr=f"Polyester ve karışımları için dispers boya.\nRenk: {tr}.\nAmbalaj: 25 kg koli.",
+    )
+
+
 def descriptions(shade: str) -> dict[str, str]:
     ru, uz, tr = SHADES[shade]
     return dict(
@@ -74,35 +104,48 @@ def descriptions(shade: str) -> dict[str, str]:
 
 
 async def import_raizol(force: bool = False) -> int:
-    marker = settings.media_dir.parent / MARKER
+    return await _import(DYES, PHOTOS, MARKER, "reactive", descriptions, force)
+
+
+async def import_raipers(force: bool = False) -> int:
+    return await _import(RAIPERS, CATALOG / "raipers", MARKER_RAIPERS, "disperse", descriptions_disperse, force)
+
+
+async def import_all() -> None:
+    await import_raizol()
+    await import_raipers()
+
+
+async def _import(dyes, photos_dir: Path, marker_name: str, category: str, describe, force: bool) -> int:
+    marker = settings.media_dir.parent / marker_name
     if marker.exists() and not force:
         return 0
     settings.media_dir.mkdir(parents=True, exist_ok=True)
     added = 0
     async with SessionLocal() as session:
         existing = set(await session.scalars(select(Product.name)))
-        for name, photo, swatch, shade in DYES:
+        for name, photo, swatch, shade in dyes:
             if name in existing:
                 continue
-            src = PHOTOS / f"{photo}.webp"
+            src = photos_dir / f"{photo}.webp"
             url = None
             if src.exists():
                 shutil.copyfile(src, settings.media_dir / src.name)
                 url = f"/media/{src.name}"
             session.add(Product(
-                name=name, category="reactive", swatch=swatch, packages=[BOX25],
-                photo_url=url, photos=[url] if url else [], **descriptions(shade),
+                name=name, category=category, swatch=swatch, packages=[BOX25],
+                photo_url=url, photos=[url] if url else [], **describe(shade),
             ))
             added += 1
         await session.commit()
     marker.write_text(f"added {added}\n")
-    log.info("Красители RAIZOL: добавлено %s", added)
+    log.info("Красители %s: добавлено %s", marker_name.split("_")[0].upper(), added)
     return added
 
 
 async def main() -> None:
     await init_db()
-    print(f"Добавлено товаров: {await import_raizol(force=True)}")
+    print(f"Добавлено товаров: {await import_raizol(force=True) + await import_raipers(force=True)}")
 
 
 if __name__ == "__main__":
