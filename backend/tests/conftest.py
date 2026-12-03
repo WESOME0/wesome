@@ -10,6 +10,7 @@ os.environ.update(
     STATIC_DIR=f"{_tmp}/no-static",
     DEV_MODE="true",
     DISABLE_BOT="true",
+    IMPORT_CATALOG="false",
     OWNER_ID="1000",
     BOT_TOKEN="123456:TEST",
 )

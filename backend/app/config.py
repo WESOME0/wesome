@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     dev_mode: bool = False
     # Не запускать бота (для тестов и локальной вёрстки)
     disable_bot: bool = False
+    # Один раз при старте добавить в каталог красители RAIZOL (app/catalog_import.py)
+    import_catalog: bool = True
 
 
 settings = Settings()
