@@ -115,7 +115,14 @@ export default function AdminEdit({ product }) {
 
   return (
     <div className="page">
-      <Header title={product?.id ? 'Редактировать' : 'Новый товар'} />
+      <Header
+        title={product?.id ? 'Редактировать' : 'Новый товар'}
+        right={product?.id && (
+          <button className="icon-btn icon-btn-danger" onClick={remove} disabled={busy} aria-label="Удалить товар">
+            <Icon name="trash" size={20} />
+          </button>
+        )}
+      />
 
       <div className="field">
         Фото товара

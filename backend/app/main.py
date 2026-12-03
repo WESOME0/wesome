@@ -84,4 +84,5 @@ if settings.static_dir.exists():
         file = (settings.static_dir / path).resolve()
         if path and file.is_file() and settings.static_dir.resolve() in file.parents:
             return FileResponse(file)
-        return FileResponse(settings.static_dir / "index.html")
+        # index.html не кэшируем, иначе Telegram показывает старую версию после обновления
+        return FileResponse(settings.static_dir / "index.html", headers={"Cache-Control": "no-cache"})

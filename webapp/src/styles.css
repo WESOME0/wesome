@@ -339,6 +339,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .banner-admin.inactive .banner-admin-img { opacity: 0.45; }
 .banner-admin-img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
 .banner-admin-row { display: flex; gap: 8px; align-items: center; padding: 0 12px 12px; }
+.icon-btn-danger { color: #d03b3b; }
 .icon-btn:disabled { opacity: 0.35; }
 
 /* Кнопка ☰ и меню */
