@@ -1,0 +1,702 @@
+[
+ {
+  "batch": "dc1",
+  "name": "SODIUM HYDROSULPHITE 88%",
+  "category": "basic",
+  "swatch": null,
+  "photo": "sodium-hydrosulphite-88",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 50
+   }
+  ],
+  "description_ru": "Гидросульфит натрия 88%, восстановитель.\nУпаковка: бочка 50 кг.",
+  "description_uz": "Natriy gidrosulfit 88%, qaytaruvchi.\nQadoq: bochka 50 kg.",
+  "description_tr": "Sodyum hidrosülfit %88, indirgen.\nAmbalaj: varil 50 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "GLS GLISERIN",
+  "category": "basic",
+  "swatch": null,
+  "photo": "gls-gliserin",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 250
+   }
+  ],
+  "description_ru": "Глицерин.\nУпаковка: бочка 250 кг.",
+  "description_uz": "Glitserin.\nQadoq: bochka 250 kg.",
+  "description_tr": "Gliserin.\nAmbalaj: varil 250 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "OYK CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "oyk-conz",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Неионный смачиватель.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Noionogen ho‘llovchi.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Noniyonik ıslatıcı.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAICON CW 60",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raicon-cw-60",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Анионный смачиватель.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Anion ho‘llovchi.\nQadoq: bochka 120 kg.",
+  "description_tr": "Anyonik ıslatıcı.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "OR CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "or-conz",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Средство для удаления масел.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Yog‘ ketkazuvchi.\nQadoq: bochka 120 kg.",
+  "description_tr": "Yağ sökücü.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "ORG CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "org-conz",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Апельсиновое средство для удаления масел.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Apelsinli yog‘ ketkazuvchi.\nQadoq: bochka 120 kg.",
+  "description_tr": "Portakal yağ sökücü.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "SYS CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "sys-conz",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Сольвентное средство для удаления масел.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Solventli yog‘ ketkazuvchi.\nQadoq: bochka 120 kg.",
+  "description_tr": "Solventli yağ sökücü.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAISTAB PS",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raistab-ps",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Стабилизатор перекиси.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Peroksid stabilizatori.\nQadoq: bochka 120 kg.",
+  "description_tr": "Peroksit stabilizatörü.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAICELL CRK",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raicell-crk",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Средство против заломов.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Burishishga qarshi vosita.\nQadoq: bochka 120 kg.",
+  "description_tr": "Kırık önleyici.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "LIDER RKN EC1 ECO CARRIER",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "lider-rkn-ec1-eco-carrier",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Переносчик (кэрриер) для полиэфира.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Poliester uchun karrier.\nQadoq: bochka 120 kg.",
+  "description_tr": "Polyester için taşıyıcı.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "LIDER RKN PESEGA-3",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "lider-rkn-pesega-3",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Диспергатор.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Dispergator.\nQadoq: bochka 120 kg.",
+  "description_tr": "Dispergatör.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "LIDER 3100",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "lider-3100",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 150
+   },
+   {
+    "type": "ibc",
+    "kg": 1200
+   }
+  ],
+  "description_ru": "Комплексообразователь (связывает ионы жёсткости).\nУпаковка: бочка 150 кг, куб (IBC) 1200 кг.",
+  "description_uz": "Ion bog‘lovchi.\nQadoq: bochka 150 kg, kub (IBC) 1200 kg.",
+  "description_tr": "İyon tutucu.\nAmbalaj: varil 150 kg, IBC tank 1200 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "LIDER IYON",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "lider-iyon",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Комплексообразователь (связывает ионы жёсткости).\nУпаковка: бочка 120 кг.",
+  "description_uz": "Ion bog‘lovchi.\nQadoq: bochka 120 kg.",
+  "description_tr": "İyon tutucu.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "LIDER DS-MAX",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "lider-ds-max",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Энзим для расшлихтовки.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Ohorni ketkazuvchi enzim.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Haşıl sökme enzimi.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "LIDER TD CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "lider-td-conz",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Энзим для биополировки (против ворса).\nУпаковка: канистра 30 кг.",
+  "description_uz": "Tukka qarshi enzim (biopolirovka).\nQadoq: kanistr 30 kg.",
+  "description_tr": "Tüy enzimi (biyoparlatma).\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "LIDER OX-100",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "lider-ox-100",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Энзим для удаления остатков перекиси.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Peroksid qoldig‘ini ketkazuvchi enzim.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Antiperoksit enzimi.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAICON HS-5000",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raicon-hs-5000",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Гидрофильное силиконовое масло.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Gidrofil silikon moyi.\nQadoq: bochka 120 kg.",
+  "description_tr": "Hidrofil silikon yağı.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAICON SEK CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raicon-sek-conz",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Умягчитель для начёса.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Shardon uchun yumshatuvchi.\nQadoq: bochka 120 kg.",
+  "description_tr": "Şardon yumuşatıcı.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAISIL MAC 2500",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raisil-mac-2500",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Макросиликон.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Makro silikon.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Makro silikon.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAISIL MAC CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raisil-mac-conz",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Макросиликон.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Makro silikon.\nQadoq: bochka 120 kg.",
+  "description_tr": "Makro silikon.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAISIL NES 50 N",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raisil-nes-50-n",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Гидрофильный макросиликон.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Gidrofil makro silikon.\nQadoq: bochka 120 kg.",
+  "description_tr": "Hidrofil makro silikon.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAISIL MIC 70",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raisil-mic-70",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Макро- и микросиликон.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Makro va mikro silikon.\nQadoq: bochka 120 kg.",
+  "description_tr": "Makro ve mikro silikon.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAISIL PES CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raisil-pes-conz",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Силикон для полиэфира.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Poliester uchun silikon.\nQadoq: bochka 120 kg.",
+  "description_tr": "Polyester silikonu.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAICON DM-5288A",
+  "category": "printing",
+  "swatch": null,
+  "photo": "raicon-dm-5288a",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 130
+   }
+  ],
+  "description_ru": "Загуститель для печати.\nУпаковка: бочка 130 кг.",
+  "description_uz": "Bosma uchun quyuqlashtiruvchi.\nQadoq: bochka 130 kg.",
+  "description_tr": "Baskı kıvamlaştırıcı.\nAmbalaj: varil 130 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "WHITE SWE",
+  "category": "printing",
+  "swatch": null,
+  "photo": "white-swe",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Белая паста для печати по эластану.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Elastanga bosish uchun oq pasta.\nQadoq: bochka 120 kg.",
+  "description_tr": "Elastan için beyaz baskı patı.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "WHITE TBM",
+  "category": "printing",
+  "swatch": null,
+  "photo": "white-tbm",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Белая паста для печати.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Bosma uchun oq pasta.\nQadoq: bochka 120 kg.",
+  "description_tr": "Beyaz baskı patı.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "DC 400",
+  "category": "printing",
+  "swatch": null,
+  "photo": "dc-400",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Белая вытравка.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Oq ketkazish.\nQadoq: bochka 120 kg.",
+  "description_tr": "Beyaz aşındırma.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "DC 1000",
+  "category": "printing",
+  "swatch": null,
+  "photo": "dc-1000",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Цветная вытравка.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Rangli ketkazish.\nQadoq: bochka 120 kg.",
+  "description_tr": "Renkli aşındırma.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "DEKLORIN",
+  "category": "printing",
+  "swatch": null,
+  "photo": "deklorin",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Дехлоратор.\nУпаковка: бочка 25 кг.",
+  "description_uz": "Dexlorator.\nQadoq: bochka 25 kg.",
+  "description_tr": "Deklorin.\nAmbalaj: varil 25 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAICON ANTIFOAM CONZ",
+  "category": "printing",
+  "swatch": null,
+  "photo": "raicon-antifoam-conz",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 60
+   }
+  ],
+  "description_ru": "Пеногаситель.\nУпаковка: канистра 60 кг.",
+  "description_uz": "Ko‘pik so‘ndiruvchi.\nQadoq: kanistr 60 kg.",
+  "description_tr": "Köpük kesici.\nAmbalaj: bidon 60 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "RAICON ANTIFOAM",
+  "category": "printing",
+  "swatch": null,
+  "photo": "raicon-antifoam",
+  "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   }
+  ],
+  "description_ru": "Пеногаситель.\nУпаковка: бочка 120 кг.",
+  "description_uz": "Ko‘pik so‘ndiruvchi.\nQadoq: bochka 120 kg.",
+  "description_tr": "Köpük kesici.\nAmbalaj: varil 120 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "ULUFIX 100 CONZ",
+  "category": "printing",
+  "swatch": null,
+  "photo": "ulufix-100-conz",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 60
+   }
+  ],
+  "description_ru": "Фиксатор.\nУпаковка: канистра 60 кг.",
+  "description_uz": "Fiksator.\nQadoq: kanistr 60 kg.",
+  "description_tr": "Fiksatör.\nAmbalaj: bidon 60 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "LIDER FIX",
+  "category": "printing",
+  "swatch": null,
+  "photo": "lider-fix",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 60
+   }
+  ],
+  "description_ru": "Фиксатор.\nУпаковка: канистра 60 кг.",
+  "description_uz": "Fiksator.\nQadoq: kanistr 60 kg.",
+  "description_tr": "Fiksatör.\nAmbalaj: bidon 60 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT BLACK PBT",
+  "category": "printing",
+  "swatch": "#1B1C20",
+  "photo": "pigment-black-pbt",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: чёрный.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: qora.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: siyah.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT BLUE PBR5",
+  "category": "printing",
+  "swatch": "#1F57C3",
+  "photo": "pigment-blue-pbr5",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: синий.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: ko‘k.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: mavi.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT NAVY BLUE PN3",
+  "category": "printing",
+  "swatch": "#1C2856",
+  "photo": "pigment-navy-blue-pn3",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: тёмно-синий.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: to‘q ko‘k.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: lacivert.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT FUCHSIA PBL3",
+  "category": "printing",
+  "swatch": "#C8177A",
+  "photo": "pigment-fuchsia-pbl3",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: фуксия.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: fuksiya.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: fuşya.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT ORANGE PN3",
+  "category": "printing",
+  "swatch": "#EE6A12",
+  "photo": "pigment-orange-pn3",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: оранжевый.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: to‘q sariq.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: turuncu.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT RED KBG",
+  "category": "printing",
+  "swatch": "#C11A2A",
+  "photo": "pigment-red-kbg",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: красный.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: qizil.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: kırmızı.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT YELLOW PY3",
+  "category": "printing",
+  "swatch": "#F6D21A",
+  "photo": "pigment-yellow-py3",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: жёлтый.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: sariq.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: sarı.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT GOLD YELLOW",
+  "category": "printing",
+  "swatch": "#F0A814",
+  "photo": "pigment-gold-yellow",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: золотисто-жёлтый.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: tilla sariq.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: altın sarısı.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT GREEN PGE",
+  "category": "printing",
+  "swatch": "#138A4A",
+  "photo": "pigment-green-pge",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: зелёный.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: yashil.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: yeşil.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "dc1",
+  "name": "PIGMENT SCARLET KG",
+  "category": "printing",
+  "swatch": "#E2301F",
+  "photo": "pigment-scarlet-kg",
+  "packages": [
+   {
+    "type": "can",
+    "kg": 30
+   }
+  ],
+  "description_ru": "Пигмент для печати.\nОттенок: алый.\nУпаковка: канистра 30 кг.",
+  "description_uz": "Bosma uchun pigment.\nRangi: qip-qizil.\nQadoq: kanistr 30 kg.",
+  "description_tr": "Baskı pigmenti.\nRenk: al kırmızı.\nAmbalaj: bidon 30 kg."
+ }
+]

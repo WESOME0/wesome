@@ -42,3 +42,30 @@ async def _cleanup():
     async with SessionLocal() as s:
         await s.execute(delete(Product).where(Product.name.in_([d[0] for d in DYES + RAIPERS])))
         await s.commit()
+
+
+def test_chem_import_once(client):
+    import json
+
+    from app.catalog_import import import_chem
+
+    data = json.loads((CATALOG / "chem" / "items.json").read_text(encoding="utf-8"))
+    assert data and all((CATALOG / "chem" / f"{i['photo']}.webp").exists() for i in data)
+    assert asyncio.run(import_chem()) == len(data)
+    assert asyncio.run(import_chem()) == 0
+    items = {p["name"]: p for p in client.get("/api/products", headers=CLIENT).json()}
+    af = items["RAICON ANTIFOAM"]
+    assert af["category"] == "printing" and af["packages"] == [{"type": "drum", "kg": 120.0}]
+    assert "Пеногаситель" in af["description"]["ru"]
+
+    async def cleanup():
+        from sqlalchemy import delete
+
+        from app.db import SessionLocal
+        from app.models import Product
+
+        async with SessionLocal() as s:
+            await s.execute(delete(Product).where(Product.name.in_([i["name"] for i in data])))
+            await s.commit()
+
+    asyncio.run(cleanup())
