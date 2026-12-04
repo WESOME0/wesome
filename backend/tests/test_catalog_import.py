@@ -58,6 +58,14 @@ def test_chem_import_once(client):
     assert af["category"] == "printing" and af["packages"] == [{"type": "drum", "kg": 120.0}]
     assert "Пеногаситель" in af["description"]["ru"]
 
+    from app.catalog_import import attach_docs
+
+    assert asyncio.run(attach_docs()) > 0
+    items = {p["name"]: p for p in client.get("/api/products", headers=CLIENT).json()}
+    assert items["RAICON ANTIFOAM"]["tds_url"] == "/media/raicon-antifoam-tds.pdf"
+    assert items["OYK CONZ"]["msds_url"] == "/media/oyk-conz-msds.pdf"
+    assert (settings.media_dir / "oyk-conz-msds.pdf").exists()
+
     async def cleanup():
         from sqlalchemy import delete
 

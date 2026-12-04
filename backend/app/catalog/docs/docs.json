@@ -1,0 +1,55 @@
+{
+ "SODIUM HYDROSULPHITE 88%": {
+  "msds": "sodium-hydrosulphite-88-msds.pdf"
+ },
+ "OYK CONZ": {
+  "tds": "oyk-conz-tds.pdf",
+  "msds": "oyk-conz-msds.pdf"
+ },
+ "SYS CONZ": {
+  "tds": "sys-conz-tds.pdf",
+  "msds": "sys-conz-msds.pdf"
+ },
+ "LIDER RKN EC1 ECO CARRIER": {
+  "tds": "lider-rkn-ec1-eco-carrier-tds.pdf",
+  "msds": "lider-rkn-ec1-eco-carrier-msds.pdf"
+ },
+ "LIDER 3100": {
+  "tds": "lider-3100-tds.pdf",
+  "msds": "lider-3100-msds.pdf"
+ },
+ "LIDER OX-100": {
+  "tds": "lider-ox-100-tds.pdf",
+  "msds": "lider-ox-100-msds.pdf"
+ },
+ "LIDER TD CONZ": {
+  "tds": "lider-td-conz-tds.pdf",
+  "msds": "lider-td-conz-msds.pdf"
+ },
+ "RAISIL MAC CONZ": {
+  "tds": "raisil-mac-conz-tds.pdf",
+  "msds": "raisil-mac-conz-msds.pdf"
+ },
+ "RAISIL PES CONZ": {
+  "tds": "raisil-pes-conz-tds.pdf",
+  "msds": "raisil-pes-conz-msds.pdf"
+ },
+ "RAICON ANTIFOAM": {
+  "tds": "raicon-antifoam-tds.pdf"
+ },
+ "ULUFIX 100 CONZ": {
+  "tds": "ulufix-100-conz-tds.pdf",
+  "msds": "ulufix-100-conz-msds.pdf"
+ },
+ "PIGMENT BLACK PBT": {
+  "tds": "pigment-black-pbt-tds.pdf"
+ },
+ "RAICON ANTIFOAM CONZ": {
+  "tds": "raicon-antifoam-conz-tds.pdf",
+  "msds": "raicon-antifoam-conz-msds.pdf"
+ },
+ "RAICON DM-5288A": {
+  "tds": "raicon-dm-5288a-tds.pdf",
+  "msds": "raicon-dm-5288a-msds.pdf"
+ }
+}

@@ -148,10 +148,35 @@ async def import_chem(force: bool = False) -> int:
     return added
 
 
+async def attach_docs(force: bool = False) -> int:
+    """Разово прикрепляет TDS/MSDS из catalog/docs к товарам по названию (только если поле пустое)."""
+    src = CATALOG / "docs" / "docs.json"
+    marker = settings.media_dir.parent / "docs_v1.attached"
+    if not src.exists() or (marker.exists() and not force):
+        return 0
+    docs = json.loads(src.read_text(encoding="utf-8"))
+    settings.media_dir.mkdir(parents=True, exist_ok=True)
+    n = 0
+    async with SessionLocal() as session:
+        for p in await session.scalars(select(Product).where(Product.name.in_(list(docs)))):
+            for kind in ("tds", "msds"):
+                fn = docs[p.name].get(kind)
+                field = f"{kind}_url"
+                if fn and not getattr(p, field):
+                    shutil.copyfile(CATALOG / "docs" / fn, settings.media_dir / fn)
+                    setattr(p, field, f"/media/{fn}")
+                    n += 1
+        await session.commit()
+    marker.write_text(f"attached {n}\n")
+    log.info("TDS/MSDS: прикреплено файлов %s", n)
+    return n
+
+
 async def import_all() -> None:
     await import_raizol()
     await import_raipers()
     await import_chem()
+    await attach_docs()
 
 
 async def _import(dyes, photos_dir: Path, marker_name: str, category: str, describe, force: bool) -> int:
