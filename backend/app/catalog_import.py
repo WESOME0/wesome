@@ -6,6 +6,7 @@
 """
 
 import asyncio
+import json
 import logging
 import shutil
 from pathlib import Path
@@ -111,9 +112,46 @@ async def import_raipers(force: bool = False) -> int:
     return await _import(RAIPERS, CATALOG / "raipers", MARKER_RAIPERS, "disperse", descriptions_disperse, force)
 
 
+async def import_chem(force: bool = False) -> int:
+    """Химия из catalog/chem/items.json, партиями: у каждой партии своя метка."""
+    src_json = CATALOG / "chem" / "items.json"
+    if not src_json.exists():
+        return 0
+    data = json.loads(src_json.read_text(encoding="utf-8"))
+    added = 0
+    for batch in dict.fromkeys(i["batch"] for i in data):
+        marker = settings.media_dir.parent / f"chem_{batch}.imported"
+        if marker.exists() and not force:
+            continue
+        settings.media_dir.mkdir(parents=True, exist_ok=True)
+        n = 0
+        async with SessionLocal() as session:
+            existing = set(await session.scalars(select(Product.name)))
+            for it in (i for i in data if i["batch"] == batch):
+                if it["name"] in existing:
+                    continue
+                src = CATALOG / "chem" / f"{it['photo']}.webp"
+                url = None
+                if src.exists():
+                    shutil.copyfile(src, settings.media_dir / src.name)
+                    url = f"/media/{src.name}"
+                session.add(Product(
+                    name=it["name"], category=it["category"], swatch=it.get("swatch"), packages=it["packages"],
+                    photo_url=url, photos=[url] if url else [],
+                    description_ru=it["description_ru"], description_uz=it["description_uz"], description_tr=it["description_tr"],
+                ))
+                n += 1
+            await session.commit()
+        marker.write_text(f"added {n}\n")
+        log.info("Химия, партия %s: добавлено %s", batch, n)
+        added += n
+    return added
+
+
 async def import_all() -> None:
     await import_raizol()
     await import_raipers()
+    await import_chem()
 
 
 async def _import(dyes, photos_dir: Path, marker_name: str, category: str, describe, force: bool) -> int:
@@ -145,7 +183,7 @@ async def _import(dyes, photos_dir: Path, marker_name: str, category: str, descr
 
 async def main() -> None:
     await init_db()
-    print(f"Добавлено товаров: {await import_raizol(force=True) + await import_raipers(force=True)}")
+    print(f"Добавлено товаров: {await import_raizol(force=True) + await import_raipers(force=True) + await import_chem(force=True)}")
 
 
 if __name__ == "__main__":

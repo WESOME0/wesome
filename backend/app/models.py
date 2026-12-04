@@ -47,7 +47,7 @@ def normalize_packages(raw) -> list[dict]:
     return out
 
 
-CATEGORIES = ("reactive", "disperse", "acid", "chem")
+CATEGORIES = ("reactive", "disperse", "acid", "auxiliary", "printing", "basic", "chem", "lycra")
 LANGS = ("uz", "ru", "tr")
 
 
