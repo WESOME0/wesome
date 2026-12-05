@@ -698,5 +698,85 @@
   "description_ru": "Пигмент для печати.\nОттенок: алый.\nУпаковка: канистра 30 кг.",
   "description_uz": "Bosma uchun pigment.\nRangi: qip-qizil.\nQadoq: kanistr 30 kg.",
   "description_tr": "Baskı pigmenti.\nRenk: al kırmızı.\nAmbalaj: bidon 30 kg."
+ },
+ {
+  "batch": "orig1",
+  "name": "CAUSTIC SODA",
+  "category": "basic",
+  "swatch": null,
+  "photo": "caustic-soda",
+  "packages": [
+   {
+    "type": "bag",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Каустическая сода (NaOH), чешуйки 98–99%.\nУпаковка: мешок 25 кг.",
+  "description_uz": "Kaustik soda (NaOH), parcha 98–99%.\nQadoq: qop 25 kg.",
+  "description_tr": "Kostik soda (NaOH), pul %98–99.\nAmbalaj: çuval 25 kg."
+ },
+ {
+  "batch": "orig1",
+  "name": "SPANDEX D20 CREORA",
+  "category": "lycra",
+  "swatch": null,
+  "photo": "spandex-d20-creora",
+  "packages": [
+   {
+    "type": "box",
+    "kg": 41.04
+   }
+  ],
+  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 41.04 кг.",
+  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 41.04 kg.",
+  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 41.04 kg."
+ },
+ {
+  "batch": "orig1",
+  "name": "SPANDEX D30 CREORA",
+  "category": "lycra",
+  "swatch": null,
+  "photo": "spandex-d30-creora",
+  "packages": [
+   {
+    "type": "box",
+    "kg": 43.2
+   }
+  ],
+  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 43.2 кг.",
+  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 43.2 kg.",
+  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 43.2 kg."
+ },
+ {
+  "batch": "orig1",
+  "name": "SPANDEX D40 CREORA",
+  "category": "lycra",
+  "swatch": null,
+  "photo": "spandex-d40-creora",
+  "packages": [
+   {
+    "type": "box",
+    "kg": 41.04
+   }
+  ],
+  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 41.04 кг.",
+  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 41.04 kg.",
+  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 41.04 kg."
+ },
+ {
+  "batch": "orig1",
+  "name": "SPANDEX D70 CREORA",
+  "category": "lycra",
+  "swatch": null,
+  "photo": "spandex-d70-creora",
+  "packages": [
+   {
+    "type": "box",
+    "kg": 39.6
+   }
+  ],
+  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 39.6 кг.",
+  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 39.6 kg.",
+  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 39.6 kg."
  }
 ]
