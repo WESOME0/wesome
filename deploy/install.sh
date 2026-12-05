@@ -94,6 +94,7 @@ systemctl restart cloudflared
 say "6/6 Собираю и запускаю бота (первый раз 2–4 минуты)"
 cd "$DIR"
 docker compose up -d --build app
+bash "$DIR/deploy/autoupdate.sh" install  # дальше бот обновляется сам с GitHub
 
 OK=0
 for i in $(seq 1 30); do
@@ -102,7 +103,7 @@ for i in $(seq 1 30); do
 done
 if [ "$OK" = 1 ]; then
   say "Готово! Бот работает: https://$HOST"
-  echo "Обновить бота позже:  bash $DIR/deploy/install.sh"
+  echo "Обновления ставятся сами (раз в 2 минуты). Журнал: tail /var/log/yildiz-update.log"
   echo "Логи бота:            docker compose -f $DIR/docker-compose.yml logs -f app"
 else
   echo "Бот не ответил. Логи:"; docker compose logs --tail 50 app; exit 1
