@@ -32,8 +32,8 @@ const uz = {
   saleT: 'Chegirmalar',
   badgeNew: 'Yangi',
   all: 'Barchasi',
-  cat: { reactive: 'Tekstil bo‘yoqlari', disperse: 'Poliester bo‘yoqlari', acid: 'Kislotali bo‘yoqlar', auxiliary: 'Yordamchi kimyoviy moddalar', printing: 'Bosma uchun kimyo', basic: 'Asosiy kimyoviy moddalar', lycra: 'Laykra (spandeks)', chem: 'Kimyoviy moddalar' },
-  kind: { reactive: 'Tekstil bo‘yog‘i', disperse: 'Poliester bo‘yog‘i', acid: 'Kislotali bo‘yoq', auxiliary: 'Yordamchi modda', printing: 'Bosma kimyosi', basic: 'Asosiy kimyoviy modda', lycra: 'Laykra', chem: 'Kimyoviy modda' },
+  cat: { reactive: 'Tekstil bo‘yoqlari', disperse: 'Poliester bo‘yoqlari', acid: 'Kislotali bo‘yoqlar', auxiliary: 'Yordamchi kimyoviy moddalar', printing: 'Bosma uchun kimyo', basic: 'Asosiy kimyoviy moddalar', lycra: 'SPANDEX', chem: 'Kimyoviy moddalar' },
+  kind: { reactive: 'Tekstil bo‘yog‘i', disperse: 'Poliester bo‘yog‘i', acid: 'Kislotali bo‘yoq', auxiliary: 'Yordamchi modda', printing: 'Bosma kimyosi', basic: 'Asosiy kimyoviy modda', lycra: 'Spandex', chem: 'Kimyoviy modda' },
   packType: { bag: 'qop', can: 'kanistr', box: 'quti', drum: 'bochka', bigbag: 'big-beg', ibc: 'IBC' },
   nothingFound: 'Hech narsa topilmadi',
 
@@ -107,8 +107,8 @@ const ru = {
   saleT: 'Скидки',
   badgeNew: 'Новинка',
   all: 'Все',
-  cat: { reactive: 'Текстильные красители', disperse: 'Краски для полиэстера', acid: 'Кислотные', auxiliary: 'Текстильная вспомогательная химия', printing: 'Химия для печати', basic: 'Базовая химия', lycra: 'Лайкра (спандекс)', chem: 'Химикаты' },
-  kind: { reactive: 'Текстильный краситель', disperse: 'Краска для полиэстера', acid: 'Кислотный краситель', auxiliary: 'Вспомогательная химия', printing: 'Химия для печати', basic: 'Базовая химия', lycra: 'Лайкра', chem: 'Химикат' },
+  cat: { reactive: 'Текстильные красители', disperse: 'Краски для полиэстера', acid: 'Кислотные', auxiliary: 'Текстильная вспомогательная химия', printing: 'Химия для печати', basic: 'Базовая химия', lycra: 'SPANDEX', chem: 'Химикаты' },
+  kind: { reactive: 'Текстильный краситель', disperse: 'Краска для полиэстера', acid: 'Кислотный краситель', auxiliary: 'Вспомогательная химия', printing: 'Химия для печати', basic: 'Базовая химия', lycra: 'Spandex', chem: 'Химикат' },
   packType: { bag: 'мешок', can: 'канистра', box: 'коробка', drum: 'бочка', bigbag: 'биг-бэг', ibc: 'IBC' },
   nothingFound: 'Ничего не найдено',
 
@@ -182,8 +182,8 @@ const tr = {
   saleT: 'İndirimler',
   badgeNew: 'Yeni',
   all: 'Tümü',
-  cat: { reactive: 'Tekstil boyaları', disperse: 'Polyester boyaları', acid: 'Asit boyalar', auxiliary: 'Tekstil yardımcı kimyasalları', printing: 'Baskı kimyasalları', basic: 'Temel kimyasallar', lycra: 'Likra (spandeks)', chem: 'Kimyasallar' },
-  kind: { reactive: 'Tekstil boyası', disperse: 'Polyester boyası', acid: 'Asit boya', auxiliary: 'Yardımcı kimyasal', printing: 'Baskı kimyasalı', basic: 'Temel kimyasal', lycra: 'Likra', chem: 'Kimyasal' },
+  cat: { reactive: 'Tekstil boyaları', disperse: 'Polyester boyaları', acid: 'Asit boyalar', auxiliary: 'Tekstil yardımcı kimyasalları', printing: 'Baskı kimyasalları', basic: 'Temel kimyasallar', lycra: 'SPANDEX', chem: 'Kimyasallar' },
+  kind: { reactive: 'Tekstil boyası', disperse: 'Polyester boyası', acid: 'Asit boya', auxiliary: 'Yardımcı kimyasal', printing: 'Baskı kimyasalı', basic: 'Temel kimyasal', lycra: 'Spandex', chem: 'Kimyasal' },
   packType: { bag: 'çuval', can: 'bidon', box: 'koli', drum: 'varil', bigbag: 'big bag', ibc: 'IBC' },
   nothingFound: 'Sonuç bulunamadı',
 
