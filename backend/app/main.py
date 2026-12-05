@@ -8,6 +8,7 @@ from aiogram.enums import ParseMode
 from aiogram.types import BotCommand, MenuButtonWebApp, WebAppInfo
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .api import router as api_router
@@ -75,6 +76,19 @@ async def health():
     return {"ok": True}
 
 
+NO_STORE = {"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0", "Pragma": "no-cache", "Expires": "0"}
+
+
+@app.get("/api/build", include_in_schema=False)
+async def build_info():
+    """Какой бандл сейчас на сервере: мини-апп сверяет со своим и перезагружается, если устарел."""
+    import re
+
+    index = settings.static_dir / "index.html"
+    m = re.search(r"/assets/(index-[\w-]+\.js)", index.read_text()) if index.is_file() else None
+    return JSONResponse({"js": m.group(1) if m else None}, headers=NO_STORE)
+
+
 # Собранный фронтенд (webapp/dist): отдаём файлы, а все остальные пути ведём на index.html
 if settings.static_dir.exists():
     app.mount("/assets", StaticFiles(directory=settings.static_dir / "assets"), name="assets")
@@ -85,4 +99,4 @@ if settings.static_dir.exists():
         if path and file.is_file() and settings.static_dir.resolve() in file.parents:
             return FileResponse(file)
         # index.html не кэшируем, иначе Telegram показывает старую версию после обновления
-        return FileResponse(settings.static_dir / "index.html", headers={"Cache-Control": "no-cache"})
+        return FileResponse(settings.static_dir / "index.html", headers=NO_STORE)
