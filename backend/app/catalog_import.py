@@ -130,14 +130,16 @@ async def import_chem(force: bool = False) -> int:
             for it in (i for i in data if i["batch"] == batch):
                 if it["name"] in existing:
                     continue
-                src = CATALOG / "chem" / f"{it['photo']}.webp"
-                url = None
-                if src.exists():
-                    shutil.copyfile(src, settings.media_dir / src.name)
-                    url = f"/media/{src.name}"
+                urls = []
+                for fn in [it["photo"], *it.get("extra", [])]:  # главное фото + доп. ракурсы
+                    src = CATALOG / "chem" / f"{fn}.webp"
+                    if src.exists():
+                        shutil.copyfile(src, settings.media_dir / src.name)
+                        urls.append(f"/media/{src.name}")
+                url = urls[0] if urls else None
                 session.add(Product(
                     name=it["name"], category=it["category"], swatch=it.get("swatch"), packages=it["packages"],
-                    photo_url=url, photos=[url] if url else [],
+                    photo_url=url, photos=urls,
                     description_ru=it["description_ru"], description_uz=it["description_uz"], description_tr=it["description_tr"],
                 ))
                 n += 1
