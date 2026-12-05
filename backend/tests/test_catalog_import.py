@@ -88,6 +88,22 @@ def test_chem_import_once(client):
     assert items["RAICON ANTIFOAM"]["tds_url"] == "/media/raicon-antifoam-tds.pdf"
     assert items["OYK CONZ"]["msds_url"] == "/media/oyk-conz-msds.pdf"
     assert (settings.media_dir / "oyk-conz-msds.pdf").exists()
+    async def set_old_hs():
+        from app.db import SessionLocal
+        from app.models import Product
+
+        async with SessionLocal() as s:
+            p = await s.scalar(select(Product).where(Product.name == "HS-912"))
+            p.packages = [{"type": "ibc", "kg": 1000}]
+            p.photos = p.photos[:2]
+            await s.commit()
+
+    asyncio.run(set_old_hs())
+    assert asyncio.run(sync_packages(force=True)) == 1
+    items = {p["name"]: p for p in client.get("/api/products", headers=CLIENT).json()}
+    hs = items["HS-912"]
+    assert [k["kg"] for k in hs["packages"]] == [120, 1000]
+    assert hs["photos"][-1] == "/media/hs-912-drum120.webp"
     pasha = items["PASHA 60% EURO ORIGINAL"]
     assert pasha["photos"] == ["/media/pasha-60-euro-original.webp", "/media/pasha-60-euro-original-front.webp"]
     assert pasha["tds_url"] == "/media/pasha-60-euro-original-tds.pdf" and pasha["msds_url"] == "/media/pasha-60-euro-original-msds.pdf"

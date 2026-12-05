@@ -153,7 +153,9 @@ async def import_chem(force: bool = False) -> int:
 # Товары, у которых после первой загрузки поменялись фасовки: обновляем разово по метке.
 PACKAGE_SYNC = {
     "pk_v1": ("SPANDEX D20 CREORA", "SPANDEX D30 CREORA", "SPANDEX D40 CREORA"),
-    "pk_v2": ("HS-912",),  # + бочка 120 кг
+    # + бочка 120 кг и её фото для всех товаров, которые были только в кубе 1000 кг
+    "pk_v2": ("HS-912", "RAISTAB PS 40", "COTTON EGZ", "RAIWASH SG CONZ", "RAICON GRA", "HS-812",
+              "RAISIL WSN 3000", "SILICONE RS-MIX", "RAISIL MIC 60", "RAICON BINDER"),
 }
 
 
@@ -171,12 +173,28 @@ async def sync_packages(force: bool = False) -> int:
         async with SessionLocal() as session:
             for p in await session.scalars(select(Product).where(Product.name.in_(names))):
                 it = data.get(p.name)
-                if not it or p.packages == it["packages"]:
+                if not it:
                     continue
-                p.packages = it["packages"]
-                for lang in ("ru", "uz", "tr"):
-                    setattr(p, f"description_{lang}", it[f"description_{lang}"])
-                n += 1
+                changed = False
+                if p.packages != it["packages"]:
+                    p.packages = it["packages"]
+                    for lang in ("ru", "uz", "tr"):
+                        setattr(p, f"description_{lang}", it[f"description_{lang}"])
+                    changed = True
+                # новые доп. фото (например, бочка) добавляем в конец галереи
+                photos = list(p.photos or ([p.photo_url] if p.photo_url else []))
+                for fn in it.get("extra", []):
+                    src = CATALOG / "chem" / f"{fn}.webp"
+                    url = f"/media/{src.name}"
+                    if src.exists() and url not in photos:
+                        settings.media_dir.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(src, settings.media_dir / src.name)
+                        photos.append(url)
+                if photos != list(p.photos or []):
+                    p.photos = photos
+                    p.photo_url = p.photo_url or photos[0]
+                    changed = True
+                n += changed
             await session.commit()
         marker.parent.mkdir(parents=True, exist_ok=True)
         marker.write_text(f"synced {n}\n")

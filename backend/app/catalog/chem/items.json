@@ -893,17 +893,22 @@
   "swatch": null,
   "photo": "raistab-ps-40",
   "extra": [
-   "raistab-ps-40-front"
+   "raistab-ps-40-front",
+   "raistab-ps-40-drum120"
   ],
   "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
    {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Стабилизатор перекиси.\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Peroksid stabilizatori.\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Peroksit stabilizatörü.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Стабилизатор перекиси.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Peroksid stabilizatori.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Peroksit stabilizatörü.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
@@ -912,17 +917,22 @@
   "swatch": null,
   "photo": "cotton-egz",
   "extra": [
-   "cotton-egz-front"
+   "cotton-egz-front",
+   "cotton-egz-drum120"
   ],
   "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
    {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Выравниватель (эгализатор).\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Tekislovchi (egalizator).\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Egalizatör.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Выравниватель (эгализатор).\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Tekislovchi (egalizator).\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Egalizatör.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
@@ -931,17 +941,22 @@
   "swatch": null,
   "photo": "raiwash-sg-conz",
   "extra": [
-   "raiwash-sg-conz-front"
+   "raiwash-sg-conz-front",
+   "raiwash-sg-conz-drum120"
   ],
   "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
    {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Мыло для промывки после реактивного крашения.\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Reaktiv bo‘yashdan keyin yuvish sovuni.\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Reaktif yıkama sabunu.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Мыло для промывки после реактивного крашения.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Reaktiv bo‘yashdan keyin yuvish sovuni.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Reaktif yıkama sabunu.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
@@ -950,17 +965,22 @@
   "swatch": null,
   "photo": "raicon-gra",
   "extra": [
-   "raicon-gra-front"
+   "raicon-gra-front",
+   "raicon-gra-drum120"
   ],
   "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
    {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Средство для увеличения граммажа.\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Grammajni oshiruvchi.\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Gramaj artırıcı.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Средство для увеличения граммажа.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Grammajni oshiruvchi.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Gramaj artırıcı.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
@@ -969,17 +989,22 @@
   "swatch": null,
   "photo": "hs-812",
   "extra": [
-   "hs-812-front"
+   "hs-812-front",
+   "hs-812-drum120"
   ],
   "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
    {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Гидрофильное силиконовое масло.\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Gidrofil silikon moyi.\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Hidrofil silikon yağı.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Гидрофильное силиконовое масло.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Gidrofil silikon moyi.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Hidrofil silikon yağı.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
@@ -988,7 +1013,8 @@
   "swatch": null,
   "photo": "hs-912",
   "extra": [
-   "hs-912-front"
+   "hs-912-front",
+   "hs-912-drum120"
   ],
   "packages": [
    {
@@ -1011,17 +1037,22 @@
   "swatch": null,
   "photo": "raisil-wsn-3000",
   "extra": [
-   "raisil-wsn-3000-front"
+   "raisil-wsn-3000-front",
+   "raisil-wsn-3000-drum120"
   ],
   "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
    {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Гидрофильный умягчитель.\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Gidrofil yumshatuvchi.\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Hidrofil yumuşatıcı.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Гидрофильный умягчитель.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Gidrofil yumshatuvchi.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Hidrofil yumuşatıcı.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
@@ -1030,17 +1061,22 @@
   "swatch": null,
   "photo": "silicone-rs-mix",
   "extra": [
-   "silicone-rs-mix-front"
+   "silicone-rs-mix-front",
+   "silicone-rs-mix-drum120"
   ],
   "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
    {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Силиконовый умягчитель.\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Silikon yumshatuvchi.\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Silikon yumuşatıcı.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Силиконовый умягчитель.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Silikon yumshatuvchi.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Silikon yumuşatıcı.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
@@ -1068,17 +1104,22 @@
   "swatch": null,
   "photo": "raisil-mic-60",
   "extra": [
-   "raisil-mic-60-front"
+   "raisil-mic-60-front",
+   "raisil-mic-60-drum120"
   ],
   "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
    {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Микросиликон.\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Mikro silikon.\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Mikro silikon.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Микросиликон.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Mikro silikon.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Mikro silikon.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
@@ -1087,17 +1128,22 @@
   "swatch": null,
   "photo": "raicon-binder",
   "extra": [
-   "raicon-binder-front"
+   "raicon-binder-front",
+   "raicon-binder-drum120"
   ],
   "packages": [
+   {
+    "type": "drum",
+    "kg": 120
+   },
    {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Связующее (биндер) для пигментной печати.\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Pigment bosma uchun binder.\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Pigment baskı için binder.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Связующее (биндер) для пигментной печати.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Pigment bosma uchun binder.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Pigment baskı için binder.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
