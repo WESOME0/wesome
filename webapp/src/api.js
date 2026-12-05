@@ -28,6 +28,7 @@ export const api = {
   adminProducts: () => request('GET', '/api/admin/products'),
   createProduct: (data) => request('POST', '/api/admin/products', data),
   updateProduct: (id, data) => request('PUT', `/api/admin/products/${id}`, data),
+  setProductFlags: (id, data) => request('PATCH', `/api/admin/products/${id}`, data),
   deleteProduct: (id) => request('DELETE', `/api/admin/products/${id}`),
   banners: () => request('GET', '/api/banners'),
   adminBanners: () => request('GET', '/api/admin/banners'),

@@ -21,6 +21,7 @@ from .schemas import (
     OrderIn,
     OrderItemOut,
     OrderOut,
+    ProductFlags,
     ProductIn,
     ProductOut,
     RegisterIn,
@@ -206,6 +207,21 @@ async def update_product(
     if p is None:
         raise HTTPException(404, "Товар не найден")
     apply_product(p, data)
+    await session.commit()
+    return product_out(p)
+
+
+@router.patch("/admin/products/{product_id}", response_model=ProductOut)
+async def set_product_flags(
+    product_id: int, data: ProductFlags, _: TgUser = Depends(owner_user), session: AsyncSession = Depends(get_session)
+):
+    p = await session.get(Product, product_id)
+    if p is None:
+        raise HTTPException(404, "Товар не найден")
+    if data.is_new is not None:
+        p.is_new = data.is_new
+    if "sale_percent" in data.model_fields_set:
+        p.sale_percent = data.sale_percent or None
     await session.commit()
     return product_out(p)
 

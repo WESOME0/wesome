@@ -54,6 +54,12 @@ class ProductOut(BaseModel):
     is_active: bool
 
 
+class ProductFlags(BaseModel):
+    """Быстрые отметки из списка товаров: только то, что передано, меняется."""
+    is_new: bool | None = None
+    sale_percent: int | None = Field(default=None, ge=0, le=99)  # 0 — убрать скидку
+
+
 class ProductIn(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     category: str
