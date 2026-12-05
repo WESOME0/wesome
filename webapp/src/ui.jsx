@@ -81,3 +81,43 @@ export function BottomBar({ children }) {
     </>
   )
 }
+
+// Горизонтальная лента, которую можно листать мышью на компьютере:
+// колесо прокручивает вбок, зажатая кнопка мыши — перетаскивание (на телефоне работает обычный свайп).
+export function useDragScroll() {
+  const [el, setEl] = React.useState(null)
+  React.useEffect(() => {
+    if (!el) return
+    let down = false, startX = 0, startLeft = 0, moved = false
+    const onWheel = (e) => {
+      if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+      e.preventDefault()
+      el.scrollLeft += e.deltaY
+    }
+    const onDown = (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      down = true; moved = false; startX = e.clientX; startLeft = el.scrollLeft
+    }
+    const onMove = (e) => {
+      if (!down) return
+      const dx = e.clientX - startX
+      if (Math.abs(dx) > 5) moved = true
+      if (moved) el.scrollLeft = startLeft - dx
+    }
+    const onUp = () => { down = false }
+    const onClick = (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false } }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    el.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    el.addEventListener('click', onClick, true)
+    return () => {
+      el.removeEventListener('wheel', onWheel)
+      el.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      el.removeEventListener('click', onClick, true)
+    }
+  }, [el])
+  return setEl
+}

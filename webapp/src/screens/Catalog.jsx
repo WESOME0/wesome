@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../App.jsx'
 import { CATEGORIES, packLabel } from '../i18n.js'
-import { Badge, BottomBar, Icon, ProductThumb } from '../ui.jsx'
+import { Badge, BottomBar, Icon, ProductThumb, useDragScroll } from '../ui.jsx'
 
 export default function Catalog() {
   const { t, me, products, cartLines, addOne, go } = useApp()
@@ -19,6 +19,7 @@ export default function Catalog() {
   const newItems = products.filter((p) => p.is_new)
   const saleItems = products.filter((p) => p.sale_percent)
   const usedCats = CATEGORIES.filter((c) => products.some((p) => p.category === c))
+  const chipsRef = useDragScroll()
 
   return (
     <div className="page">
@@ -51,7 +52,7 @@ export default function Catalog() {
         </>
       )}
 
-      <div className="chips hscroll">
+      <div className="chips hscroll" ref={chipsRef}>
         {['all', ...usedCats].map((c) => (
           <button key={c} className="chip" aria-pressed={cat === c} onClick={() => setCat(c)}>
             {c === 'all' ? t.all : t.cat[c]}
@@ -99,6 +100,7 @@ export default function Catalog() {
 
 function Shelf({ title, icon, kind, items }) {
   const { go, t } = useApp()
+  const rowRef = useDragScroll()
   if (!items.length) return null
   return (
     <div className="shelf">
@@ -106,7 +108,7 @@ function Shelf({ title, icon, kind, items }) {
         <span className={`shelf-icon shelf-icon-${kind}`}>{icon}</span>
         <span className="section-title">{title}</span>
       </div>
-      <div className="hscroll shelf-row">
+      <div className="hscroll shelf-row" ref={rowRef}>
         {items.map((p) => (
           <button key={p.id} className="tile" onClick={() => go('product', { id: p.id })}>
             <span className="tile-top" style={{ background: p.swatch && !p.photo_url ? p.swatch : '#E6EAFB' }}>
