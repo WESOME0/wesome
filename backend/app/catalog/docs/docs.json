@@ -51,5 +51,41 @@
  "RAICON DM-5288A": {
   "tds": "raicon-dm-5288a-tds.pdf",
   "msds": "raicon-dm-5288a-msds.pdf"
+ },
+ "PASHA 60% EURO ORIGINAL": {
+  "tds": "pasha-60-euro-original-tds.pdf",
+  "msds": "pasha-60-euro-original-msds.pdf"
+ },
+ "PASHA 50% EURO ORIGINAL": {
+  "tds": "pasha-50-euro-original-tds.pdf",
+  "msds": "pasha-50-euro-original-msds.pdf"
+ },
+ "TP CONZ (TAMPON ASIT FULL)": {
+  "tds": "tp-conz-tampon-asit-full-tds.pdf",
+  "msds": "tp-conz-tampon-asit-full-msds.pdf"
+ },
+ "LIDER ASIT": {
+  "tds": "lider-asit-tds.pdf",
+  "msds": "lider-asit-msds.pdf"
+ },
+ "HS-812": {
+  "tds": "hs-812-tds.pdf",
+  "msds": "hs-812-msds.pdf"
+ },
+ "RAISIL MIC 60": {
+  "tds": "raisil-mic-60-tds.pdf",
+  "msds": "raisil-mic-60-msds.pdf"
+ },
+ "RAISIL WSN 3000": {
+  "tds": "raisil-wsn-3000-tds.pdf",
+  "msds": "raisil-wsn-3000-msds.pdf"
+ },
+ "TD 5241 (777)": {
+  "tds": "td-5241-777-tds.pdf",
+  "msds": "td-5241-777-msds.pdf"
+ },
+ "RAICON DEEP TEX": {
+  "tds": "raicon-deep-tex-tds.pdf",
+  "msds": "raicon-deep-tex-msds.pdf"
  }
 }

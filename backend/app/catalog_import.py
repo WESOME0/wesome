@@ -184,7 +184,7 @@ async def sync_packages(force: bool = False) -> int:
 async def attach_docs(force: bool = False) -> int:
     """Разово прикрепляет TDS/MSDS из catalog/docs к товарам по названию (только если поле пустое)."""
     src = CATALOG / "docs" / "docs.json"
-    marker = settings.media_dir.parent / "docs_v1.attached"
+    marker = settings.media_dir.parent / "docs_v2.attached"  # v2: документы для кубов IBC
     if not src.exists() or (marker.exists() and not force):
         return 0
     docs = json.loads(src.read_text(encoding="utf-8"))

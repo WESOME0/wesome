@@ -88,6 +88,9 @@ def test_chem_import_once(client):
     assert items["RAICON ANTIFOAM"]["tds_url"] == "/media/raicon-antifoam-tds.pdf"
     assert items["OYK CONZ"]["msds_url"] == "/media/oyk-conz-msds.pdf"
     assert (settings.media_dir / "oyk-conz-msds.pdf").exists()
+    pasha = items["PASHA 60% EURO ORIGINAL"]
+    assert pasha["photos"] == ["/media/pasha-60-euro-original.webp", "/media/pasha-60-euro-original-front.webp"]
+    assert pasha["tds_url"] == "/media/pasha-60-euro-original-tds.pdf" and pasha["msds_url"] == "/media/pasha-60-euro-original-msds.pdf"
 
     async def cleanup():
         from sqlalchemy import delete

@@ -790,5 +790,328 @@
   "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 39.6 кг.",
   "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 39.6 kg.",
   "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 39.6 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "PASHA 60% EURO ORIGINAL",
+  "category": "basic",
+  "swatch": null,
+  "photo": "pasha-60-euro-original",
+  "extra": [
+   "pasha-60-euro-original-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1200
+   }
+  ],
+  "description_ru": "Перекись водорода для отбеливания.\nУпаковка: куб (IBC) 1200 кг.",
+  "description_uz": "Oqartirish uchun vodorod peroksidi.\nQadoq: kub (IBC) 1200 kg.",
+  "description_tr": "Ağartma için hidrojen peroksit.\nAmbalaj: IBC tank 1200 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "PASHA 50% EURO ORIGINAL",
+  "category": "basic",
+  "swatch": null,
+  "photo": "pasha-50-euro-original",
+  "extra": [
+   "pasha-50-euro-original-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1200
+   }
+  ],
+  "description_ru": "Перекись водорода для отбеливания.\nУпаковка: куб (IBC) 1200 кг.",
+  "description_uz": "Oqartirish uchun vodorod peroksidi.\nQadoq: kub (IBC) 1200 kg.",
+  "description_tr": "Ağartma için hidrojen peroksit.\nAmbalaj: IBC tank 1200 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "LIDER ASIT",
+  "category": "basic",
+  "swatch": null,
+  "photo": "lider-asit",
+  "extra": [
+   "lider-asit-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1100
+   }
+  ],
+  "description_ru": "Уксусная кислота для нейтрализации.\nУпаковка: куб (IBC) 1100 кг.",
+  "description_uz": "Neytrallash uchun sirka kislotasi.\nQadoq: kub (IBC) 1100 kg.",
+  "description_tr": "Nötralizasyon için asetik asit.\nAmbalaj: IBC tank 1100 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "TAMPON ASIT",
+  "category": "basic",
+  "swatch": null,
+  "photo": "tampon-asit",
+  "extra": [
+   "tampon-asit-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1100
+   }
+  ],
+  "description_ru": "Буферная кислота для регулировки pH.\nУпаковка: куб (IBC) 1100 кг.",
+  "description_uz": "pH ni sozlash uchun bufer kislota.\nQadoq: kub (IBC) 1100 kg.",
+  "description_tr": "pH ayarı için tampon asit.\nAmbalaj: IBC tank 1100 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "TP CONZ (TAMPON ASIT FULL)",
+  "category": "basic",
+  "swatch": null,
+  "photo": "tp-conz-tampon-asit-full",
+  "extra": [
+   "tp-conz-tampon-asit-full-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1200
+   }
+  ],
+  "description_ru": "Буферная кислота для регулировки pH.\nУпаковка: куб (IBC) 1200 кг.",
+  "description_uz": "pH ni sozlash uchun bufer kislota.\nQadoq: kub (IBC) 1200 kg.",
+  "description_tr": "pH ayarı için tampon asit.\nAmbalaj: IBC tank 1200 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "RAISTAB PS 40",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raistab-ps-40",
+  "extra": [
+   "raistab-ps-40-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Стабилизатор перекиси.\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Peroksid stabilizatori.\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Peroksit stabilizatörü.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "COTTON EGZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "cotton-egz",
+  "extra": [
+   "cotton-egz-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Выравниватель (эгализатор).\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Tekislovchi (egalizator).\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Egalizatör.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "RAIWASH SG CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raiwash-sg-conz",
+  "extra": [
+   "raiwash-sg-conz-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Мыло для промывки после реактивного крашения.\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Reaktiv bo‘yashdan keyin yuvish sovuni.\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Reaktif yıkama sabunu.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "RAICON GRA",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raicon-gra",
+  "extra": [
+   "raicon-gra-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Средство для увеличения граммажа.\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Grammajni oshiruvchi.\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Gramaj artırıcı.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "HS-812",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "hs-812",
+  "extra": [
+   "hs-812-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Гидрофильное силиконовое масло.\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Gidrofil silikon moyi.\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Hidrofil silikon yağı.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "HS-912",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "hs-912",
+  "extra": [
+   "hs-912-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Гидрофильное силиконовое масло.\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Gidrofil silikon moyi.\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Hidrofil silikon yağı.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "RAISIL WSN 3000",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raisil-wsn-3000",
+  "extra": [
+   "raisil-wsn-3000-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Гидрофильный умягчитель.\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Gidrofil yumshatuvchi.\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Hidrofil yumuşatıcı.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "SILICONE RS-MIX",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "silicone-rs-mix",
+  "extra": [
+   "silicone-rs-mix-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Силиконовый умягчитель.\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Silikon yumshatuvchi.\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Silikon yumuşatıcı.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "RAICON DEEP TEX",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raicon-deep-tex",
+  "extra": [
+   "raicon-deep-tex-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 950
+   }
+  ],
+  "description_ru": "Углубитель цвета.\nУпаковка: куб (IBC) 950 кг.",
+  "description_uz": "Rangni quyuqlashtiruvchi.\nQadoq: kub (IBC) 950 kg.",
+  "description_tr": "Renk derinleştirici.\nAmbalaj: IBC tank 950 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "RAISIL MIC 60",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "raisil-mic-60",
+  "extra": [
+   "raisil-mic-60-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Микросиликон.\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Mikro silikon.\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Mikro silikon.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "RAICON BINDER",
+  "category": "printing",
+  "swatch": null,
+  "photo": "raicon-binder",
+  "extra": [
+   "raicon-binder-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1000
+   }
+  ],
+  "description_ru": "Связующее (биндер) для пигментной печати.\nУпаковка: куб (IBC) 1000 кг.",
+  "description_uz": "Pigment bosma uchun binder.\nQadoq: kub (IBC) 1000 kg.",
+  "description_tr": "Pigment baskı için binder.\nAmbalaj: IBC tank 1000 kg."
+ },
+ {
+  "batch": "ibc1",
+  "name": "TD 5241 (777)",
+  "category": "printing",
+  "swatch": null,
+  "photo": "td-5241-777",
+  "extra": [
+   "td-5241-777-front"
+  ],
+  "packages": [
+   {
+    "type": "ibc",
+    "kg": 1050
+   }
+  ],
+  "description_ru": "Акриловое связующее для печати.\nУпаковка: куб (IBC) 1050 кг.",
+  "description_uz": "Bosma uchun akril bog‘lovchi.\nQadoq: kub (IBC) 1050 kg.",
+  "description_tr": "Baskı için akrilik bağlayıcı.\nAmbalaj: IBC tank 1050 kg."
  }
 ]
