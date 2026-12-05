@@ -154,7 +154,8 @@ async def import_chem(force: bool = False) -> int:
 PACKAGE_SYNC = {
     "pk_v1": ("SPANDEX D20 CREORA", "SPANDEX D30 CREORA", "SPANDEX D40 CREORA"),
     # + бочка 120 кг и её фото для всех товаров, которые были только в кубе 1000 кг
-    "pk_v2": ("HS-912", "RAISTAB PS 40", "COTTON EGZ", "RAIWASH SG CONZ", "RAICON GRA", "HS-812",
+    # (v3: метка pk_v2 уже записана на сервере прошлой версией, где был только HS-912)
+    "pk_v3": ("HS-912", "RAISTAB PS 40", "COTTON EGZ", "RAIWASH SG CONZ", "RAICON GRA", "HS-812",
               "RAISIL WSN 3000", "SILICONE RS-MIX", "RAISIL MIC 60", "RAICON BINDER"),
 }
 
