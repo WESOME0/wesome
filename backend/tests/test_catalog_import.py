@@ -58,6 +58,29 @@ def test_chem_import_once(client):
     assert af["category"] == "printing" and af["packages"] == [{"type": "drum", "kg": 120.0}]
     assert "Пеногаситель" in af["description"]["ru"]
 
+    d30 = items["SPANDEX D30 CREORA"]
+    assert d30["category"] == "lycra" and [k["kg"] for k in d30["packages"]] == [41.04, 43.2]
+
+    # уже загруженный товар со старой фасовкой получает новую при разовом обновлении
+    from app.catalog_import import sync_packages
+
+    async def set_old():
+        from app.db import SessionLocal
+        from app.models import Product
+
+        async with SessionLocal() as s:
+            p = await s.scalar(select(Product).where(Product.name == "SPANDEX D20 CREORA"))
+            p.packages = [{"type": "box", "kg": 41.04}]
+            await s.commit()
+
+    from sqlalchemy import select
+
+    asyncio.run(set_old())
+    assert asyncio.run(sync_packages()) == 1
+    assert asyncio.run(sync_packages()) == 0
+    items = {p["name"]: p for p in client.get("/api/products", headers=CLIENT).json()}
+    assert [k["kg"] for k in items["SPANDEX D20 CREORA"]["packages"]] == [41.04, 43.2]
+
     from app.catalog_import import attach_docs
 
     assert asyncio.run(attach_docs()) > 0

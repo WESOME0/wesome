@@ -725,11 +725,15 @@
    {
     "type": "box",
     "kg": 41.04
+   },
+   {
+    "type": "box",
+    "kg": 43.2
    }
   ],
-  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 41.04 кг.",
-  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 41.04 kg.",
-  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 41.04 kg."
+  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 41.04 кг, коробка 43.2 кг.",
+  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 41.04 kg, quti 43.2 kg.",
+  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 41.04 kg, koli 43.2 kg."
  },
  {
   "batch": "orig1",
@@ -740,12 +744,16 @@
   "packages": [
    {
     "type": "box",
+    "kg": 41.04
+   },
+   {
+    "type": "box",
     "kg": 43.2
    }
   ],
-  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 43.2 кг.",
-  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 43.2 kg.",
-  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 43.2 kg."
+  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 41.04 кг, коробка 43.2 кг.",
+  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 41.04 kg, quti 43.2 kg.",
+  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 41.04 kg, koli 43.2 kg."
  },
  {
   "batch": "orig1",
@@ -757,11 +765,15 @@
    {
     "type": "box",
     "kg": 41.04
+   },
+   {
+    "type": "box",
+    "kg": 43.2
    }
   ],
-  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 41.04 кг.",
-  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 41.04 kg.",
-  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 41.04 kg."
+  "description_ru": "Спандекс (лайкра), нить Creora.\nУпаковка: коробка 41.04 кг, коробка 43.2 кг.",
+  "description_uz": "Spandeks (laykra), Creora ipi.\nQadoq: quti 41.04 kg, quti 43.2 kg.",
+  "description_tr": "Spandeks (likra), Creora iplik.\nAmbalaj: koli 41.04 kg, koli 43.2 kg."
  },
  {
   "batch": "orig1",

@@ -148,6 +148,37 @@ async def import_chem(force: bool = False) -> int:
     return added
 
 
+# Товары, у которых после первой загрузки поменялись фасовки: обновляем разово по метке.
+PACKAGE_SYNC = {"pk_v1": ("SPANDEX D20 CREORA", "SPANDEX D30 CREORA", "SPANDEX D40 CREORA")}
+
+
+async def sync_packages(force: bool = False) -> int:
+    """Разово переносит фасовки и описание из catalog/chem/items.json в уже загруженные товары."""
+    src_json = CATALOG / "chem" / "items.json"
+    if not src_json.exists():
+        return 0
+    data = {i["name"]: i for i in json.loads(src_json.read_text(encoding="utf-8"))}
+    n = 0
+    for tag, names in PACKAGE_SYNC.items():
+        marker = settings.media_dir.parent / f"chem_{tag}.synced"
+        if marker.exists() and not force:
+            continue
+        async with SessionLocal() as session:
+            for p in await session.scalars(select(Product).where(Product.name.in_(names))):
+                it = data.get(p.name)
+                if not it or p.packages == it["packages"]:
+                    continue
+                p.packages = it["packages"]
+                for lang in ("ru", "uz", "tr"):
+                    setattr(p, f"description_{lang}", it[f"description_{lang}"])
+                n += 1
+            await session.commit()
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(f"synced {n}\n")
+        log.info("Фасовки %s: обновлено товаров %s", tag, n)
+    return n
+
+
 async def attach_docs(force: bool = False) -> int:
     """Разово прикрепляет TDS/MSDS из catalog/docs к товарам по названию (только если поле пустое)."""
     src = CATALOG / "docs" / "docs.json"
@@ -176,6 +207,7 @@ async def import_all() -> None:
     await import_raizol()
     await import_raipers()
     await import_chem()
+    await sync_packages()
     await attach_docs()
 
 
