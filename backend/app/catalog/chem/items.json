@@ -1113,5 +1113,175 @@
   "description_ru": "Акриловое связующее для печати.\nУпаковка: куб (IBC) 1050 кг.",
   "description_uz": "Bosma uchun akril bog‘lovchi.\nQadoq: kub (IBC) 1050 kg.",
   "description_tr": "Baskı için akrilik bağlayıcı.\nAmbalaj: IBC tank 1050 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "RAICON OPTIC",
+  "category": "reactive",
+  "swatch": "#F4F6FA",
+  "photo": "raicon-optic",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Оптический отбеливатель.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Optik oqartiruvchi.\nQadoq: quti 25 kg.",
+  "description_tr": "Optik beyazlatıcı.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "OPTICAL BRIGHTNER",
+  "category": "reactive",
+  "swatch": "#F4F6FA",
+  "photo": "optical-brightner",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Оптический отбеливатель.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Optik oqartiruvchi.\nQadoq: quti 25 kg.",
+  "description_tr": "Optik beyazlatıcı.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "RAIZOL RED NG CONZ",
+  "category": "reactive",
+  "swatch": "#B3123E",
+  "photo": "raizol-red-ng-conz",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Активный (реактивный) краситель для хлопка, вискозы и льна.\nОттенок: красный.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Paxta, viskoza va zig‘ir uchun aktiv (reaktiv) bo‘yoq.\nRangi: qizil.\nQadoq: quti 25 kg.",
+  "description_tr": "Pamuk, viskon ve keten için reaktif boya.\nRenk: kırmızı.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "RAIZOL RED SPR-F",
+  "category": "reactive",
+  "swatch": "#B8193F",
+  "photo": "raizol-red-spr-f",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Активный (реактивный) краситель для хлопка, вискозы и льна.\nОттенок: красный.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Paxta, viskoza va zig‘ir uchun aktiv (reaktiv) bo‘yoq.\nRangi: qizil.\nQadoq: quti 25 kg.",
+  "description_tr": "Pamuk, viskon ve keten için reaktif boya.\nRenk: kırmızı.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "RAIZOL DIRECT GOLDEN YELLOW",
+  "category": "reactive",
+  "swatch": "#EFA11A",
+  "photo": "raizol-direct-golden-yellow",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Прямой краситель для хлопка и вискозы.\nОттенок: золотисто-жёлтый.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Paxta va viskoza uchun to‘g‘ridan-to‘g‘ri bo‘yoq.\nRangi: tilla sariq.\nQadoq: quti 25 kg.",
+  "description_tr": "Pamuk ve viskon için direkt boya.\nRenk: altın sarısı.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "RAIZOL BLUE 2RL",
+  "category": "reactive",
+  "swatch": "#1E3F9E",
+  "photo": "raizol-blue-2rl",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Прямой краситель для хлопка и вискозы.\nОттенок: синий.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Paxta va viskoza uchun to‘g‘ridan-to‘g‘ri bo‘yoq.\nRangi: ko‘k.\nQadoq: quti 25 kg.",
+  "description_tr": "Pamuk ve viskon için direkt boya.\nRenk: mavi.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "RAIZOL BLUE 2FBL",
+  "category": "reactive",
+  "swatch": "#1D4FB0",
+  "photo": "raizol-blue-2fbl",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Прямой краситель для хлопка и вискозы.\nОттенок: синий.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Paxta va viskoza uchun to‘g‘ridan-to‘g‘ri bo‘yoq.\nRangi: ko‘k.\nQadoq: quti 25 kg.",
+  "description_tr": "Pamuk ve viskon için direkt boya.\nRenk: mavi.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "RAIZOL ROSE FR",
+  "category": "reactive",
+  "swatch": "#E0508A",
+  "photo": "raizol-rose-fr",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Прямой краситель для хлопка и вискозы.\nОттенок: розовый.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Paxta va viskoza uchun to‘g‘ridan-to‘g‘ri bo‘yoq.\nRangi: pushti.\nQadoq: quti 25 kg.",
+  "description_tr": "Pamuk ve viskon için direkt boya.\nRenk: pembe.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "RAIZOL BURGUNDY",
+  "category": "reactive",
+  "swatch": "#6E1230",
+  "photo": "raizol-burgundy",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Прямой краситель для хлопка и вискозы.\nОттенок: бордо.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Paxta va viskoza uchun to‘g‘ridan-to‘g‘ri bo‘yoq.\nRangi: bordo.\nQadoq: quti 25 kg.",
+  "description_tr": "Pamuk ve viskon için direkt boya.\nRenk: bordo.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "dye1",
+  "name": "RAIZOL DEEP RED CTW",
+  "category": "disperse",
+  "swatch": "#8E0E26",
+  "photo": "raizol-deep-red-ctw",
+  "extra": [],
+  "packages": [
+   {
+    "type": "box",
+    "kg": 25
+   }
+  ],
+  "description_ru": "Дисперсный краситель для полиэфира и его смесей.\nОттенок: тёмно-красный.\nУпаковка: коробка 25 кг.",
+  "description_uz": "Poliester va uning aralashmalari uchun dispers bo‘yoq.\nRangi: to‘q qizil.\nQadoq: quti 25 kg.",
+  "description_tr": "Polyester ve karışımları için dispers boya.\nRenk: koyu kırmızı.\nAmbalaj: koli 25 kg."
  }
 ]
