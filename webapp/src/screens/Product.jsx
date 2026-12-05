@@ -116,7 +116,8 @@ export default function Product({ id }) {
   )
 }
 
-// Фото товара с разных сторон: листаются пальцем, точки внизу
+// Фото товара с разных сторон: листаются пальцем, мышью (перетаскивание),
+// стрелками и точками внизу
 function Gallery({ photos }) {
   const ref = useRef(null)
   const [idx, setIdx] = useState(0)
@@ -124,18 +125,52 @@ function Gallery({ photos }) {
     const el = ref.current
     setIdx(Math.round(el.scrollLeft / el.clientWidth))
   }
+  const go = (i) => {
+    const el = ref.current
+    const n = Math.max(0, Math.min(photos.length - 1, i))
+    el.scrollTo({ left: n * el.clientWidth, behavior: 'smooth' })
+  }
+  // перетаскивание мышью на компьютере
+  const drag = useRef(null)
+  const onPointerDown = (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || photos.length < 2) return
+    drag.current = { x: e.clientX, left: ref.current.scrollLeft, start: idx }
+    ref.current.style.scrollSnapType = 'none'
+    const move = (ev) => { ref.current.scrollLeft = drag.current.left - (ev.clientX - drag.current.x) }
+    const up = (ev) => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      const dx = ev.clientX - drag.current.x
+      const target = Math.abs(dx) > 40 ? drag.current.start + (dx < 0 ? 1 : -1) : drag.current.start
+      ref.current.style.scrollSnapType = ''
+      go(target)
+      drag.current = null
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+  }
   return (
     <>
-      <div className="gallery" ref={ref} onScroll={onScroll}>
+      <div className="gallery" ref={ref} onScroll={onScroll} onPointerDown={onPointerDown}>
         {photos.map((u) => (
           <img key={u} src={u} alt="" draggable="false" />
         ))}
       </div>
-      <div className="gallery-dots" aria-hidden="true">
-        {photos.map((u, i) => (
-          <span key={u} className={i === idx ? 'on' : ''} />
-        ))}
-      </div>
+      {photos.length > 1 && (
+        <>
+          {idx > 0 && (
+            <button className="gallery-arrow left" onClick={() => go(idx - 1)} aria-label="‹">‹</button>
+          )}
+          {idx < photos.length - 1 && (
+            <button className="gallery-arrow right" onClick={() => go(idx + 1)} aria-label="›">›</button>
+          )}
+          <div className="gallery-dots">
+            {photos.map((u, i) => (
+              <button key={u} className={i === idx ? 'on' : ''} onClick={() => go(i)} aria-label={String(i + 1)} />
+            ))}
+          </div>
+        </>
+      )}
     </>
   )
 }

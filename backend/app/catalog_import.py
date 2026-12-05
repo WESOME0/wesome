@@ -151,7 +151,10 @@ async def import_chem(force: bool = False) -> int:
 
 
 # Товары, у которых после первой загрузки поменялись фасовки: обновляем разово по метке.
-PACKAGE_SYNC = {"pk_v1": ("SPANDEX D20 CREORA", "SPANDEX D30 CREORA", "SPANDEX D40 CREORA")}
+PACKAGE_SYNC = {
+    "pk_v1": ("SPANDEX D20 CREORA", "SPANDEX D30 CREORA", "SPANDEX D40 CREORA"),
+    "pk_v2": ("HS-912",),  # + бочка 120 кг
+}
 
 
 async def sync_packages(force: bool = False) -> int:

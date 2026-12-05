@@ -992,13 +992,17 @@
   ],
   "packages": [
    {
+    "type": "drum",
+    "kg": 120
+   },
+   {
     "type": "ibc",
     "kg": 1000
    }
   ],
-  "description_ru": "Гидрофильное силиконовое масло.\nУпаковка: куб (IBC) 1000 кг.",
-  "description_uz": "Gidrofil silikon moyi.\nQadoq: kub (IBC) 1000 kg.",
-  "description_tr": "Hidrofil silikon yağı.\nAmbalaj: IBC tank 1000 kg."
+  "description_ru": "Гидрофильное силиконовое масло.\nУпаковка: бочка 120 кг, куб (IBC) 1000 кг.",
+  "description_uz": "Gidrofil silikon moyi.\nQadoq: bochka 120 kg, kub (IBC) 1000 kg.",
+  "description_tr": "Hidrofil silikon yağı.\nAmbalaj: varil 120 kg, IBC tank 1000 kg."
  },
  {
   "batch": "ibc1",
