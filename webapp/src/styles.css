@@ -67,7 +67,7 @@ p { margin: 0; }
 /* Верх каталога */
 .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .top-logo { height: 80px; width: auto; max-width: 48%; object-fit: contain; margin: -8px 0 -8px -6px; }
-.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0; }
 .icon-btn {
   width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--surface);
   display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); flex-shrink: 0;
@@ -81,7 +81,7 @@ p { margin: 0; }
 .hello-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .hello { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hello-name { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.partner-logo { height: 30px; width: auto; flex-shrink: 0; }
+.partner-logo { height: 40px; width: auto; max-width: 30vw; object-fit: contain; flex-shrink: 1; margin-right: 10px; }
 
 .search {
   display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 14px;

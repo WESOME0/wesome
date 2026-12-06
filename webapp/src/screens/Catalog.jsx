@@ -25,9 +25,12 @@ export default function Catalog() {
     <div className="page">
       <div className="top-row">
         <img className="top-logo" src="/yildiz-logo.webp" alt="Yildiz Chemicals" />
-        <button className="menu-btn" onClick={() => go('menu')} aria-label={t.menu}>
-          <Icon name="menu" size={22} />
-        </button>
+        <div className="top-actions">
+          <img className="partner-logo" src="/raicon-logo.png" alt="Raicon Dyes | Chemicals" />
+          <button className="menu-btn" onClick={() => go('menu')} aria-label={t.menu}>
+            <Icon name="menu" size={22} />
+          </button>
+        </div>
       </div>
 
       <div className="hello-row">
@@ -35,7 +38,6 @@ export default function Catalog() {
           <span className="muted small strong">{t.welcome}</span>
           <span className="hello-name">{me.client?.company}</span>
         </div>
-        <img className="partner-logo" src="/raicon-logo.png" alt="Raicon Dyes | Chemicals" />
       </div>
 
       <BannerCarousel />
