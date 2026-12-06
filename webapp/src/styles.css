@@ -222,30 +222,30 @@ p { margin: 0; }
 .contact-card { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 /* Готово */
-.done-page { min-height: 100vh; padding-top: 48px; }
+.done-page { min-height: 100vh; padding-top: 48px; overflow-x: hidden; overflow-x: clip; }
 .done-head { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.done-circle { position: relative; width: 88px; height: 88px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; animation: done-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both; box-shadow: 0 0 0 0 rgba(51, 70, 211, 0.35); }
-.done-circle::after { content: ''; position: absolute; inset: 0; border-radius: 50%; animation: done-ring 1.2s 0.35s ease-out both; }
-.done-circle svg { stroke-dasharray: 40; stroke-dashoffset: 40; animation: done-check 0.45s 0.35s ease-out forwards; }
+.done-circle { position: relative; width: 88px; height: 88px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; animation: done-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both; isolation: isolate; }
+.done-circle::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgba(51, 70, 211, 0.35); z-index: -1; animation: done-ring 1.2s 0.35s ease-out both; will-change: transform, opacity; }
+.done-circle svg { stroke-dasharray: 20; stroke-dashoffset: 20; animation: done-check 0.45s 0.35s ease-out forwards; }
 .done-burst { position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
 .confetti { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
-.confetti i { position: absolute; width: 8px; height: 12px; margin: -6px -4px; opacity: 0; animation: done-confetti 1.3s calc(0.3s + var(--d)) cubic-bezier(0.15, 0.7, 0.3, 1) forwards; }
+.confetti i { position: absolute; width: 8px; height: 12px; margin: -6px -4px; opacity: 0; animation: done-confetti 1.3s calc(0.3s + var(--d)) cubic-bezier(0.15, 0.7, 0.3, 1) forwards; will-change: transform, opacity; }
 .done-thanks { font-size: 26px; line-height: 1.2; font-weight: 800; margin: 0; padding: 0 12px; animation: done-up 0.6s 0.55s ease-out both; }
 .done-sub { margin: 0; font-weight: 600; color: var(--accent); animation: done-up 0.6s 0.75s ease-out both; }
 .done-fade { animation: done-up 0.6s 0.95s ease-out both; }
 @keyframes done-pop { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes done-check { to { stroke-dashoffset: 0; } }
-@keyframes done-ring { from { box-shadow: 0 0 0 0 rgba(51, 70, 211, 0.45); } to { box-shadow: 0 0 0 28px rgba(51, 70, 211, 0); } }
+@keyframes done-ring { from { transform: scale(1); opacity: 1; } to { transform: scale(1.64); opacity: 0; } }
 @keyframes done-confetti {
   0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.6); }
   70% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 60px)) rotate(var(--rot)) scale(1); }
+  100% { opacity: 0; visibility: hidden; transform: translate(var(--x), calc(var(--y) + 60px)) rotate(var(--rot)) scale(1); }
 }
 @keyframes done-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .done-circle, .done-circle::after, .done-thanks, .done-sub, .done-fade { animation: none; }
   .done-circle svg { animation: none; stroke-dashoffset: 0; }
-  .confetti { display: none; }
+  .confetti, .done-circle::after { display: none; }
 }
 .done-actions { margin-top: auto; padding-bottom: env(safe-area-inset-bottom); }
 

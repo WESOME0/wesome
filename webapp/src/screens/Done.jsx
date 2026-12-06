@@ -10,7 +10,7 @@ function Confetti() {
     () =>
       Array.from({ length: 28 }, (_, i) => {
         const a = (i / 28) * Math.PI * 2 + Math.random() * 0.3
-        const r = 90 + Math.random() * 80
+        const r = 70 + Math.random() * 60
         return {
           '--x': `${Math.cos(a) * r}px`,
           '--y': `${Math.sin(a) * r - 30}px`,
