@@ -142,14 +142,19 @@ export function CartBar() {
   )
 }
 
-// Лента баннеров: листается сама, можно пролистать пальцем, нажатие открывает привязанный товар
+// Лента баннеров: листается сама по кругу всегда вправо (1 2 3 1 2 3 …), можно пролистать пальцем,
+// нажатие открывает привязанный товар. Для бесконечной ленты баннеры идут дважды: дойдя до копии,
+// лента незаметно перескакивает на тот же баннер в первой половине.
 function BannerCarousel() {
   const { banners, products, go, lang } = useApp()
   const ref = useRef(null)
   const [idx, setIdx] = useState(0)
   const idxRef = useRef(0)
   const pausedUntil = useRef(0)
+  const settle = useRef(null)
   const n = banners.length
+  const loop = n > 1
+  const items = loop ? [...banners, ...banners] : banners
 
   const step = () => {
     const el = ref.current
@@ -158,21 +163,36 @@ function BannerCarousel() {
   }
 
   useEffect(() => {
-    if (n < 2) return undefined
+    if (!loop) return undefined
     const id = setInterval(() => {
       if (Date.now() < pausedUntil.current || !ref.current) return
-      const next = (idxRef.current + 1) % n
-      ref.current.scrollTo({ left: next * step(), behavior: 'smooth' })
+      ref.current.scrollTo({ left: (idxRef.current + 1) * step(), behavior: 'smooth' })
     }, 3500)
     return () => clearInterval(id)
-  }, [n])
+  }, [loop])
+
+  useEffect(() => () => clearTimeout(settle.current), [])
 
   if (!n) return null
 
   const onScroll = () => {
-    const i = Math.round(ref.current.scrollLeft / step())
+    const el = ref.current
+    const i = Math.round(el.scrollLeft / step())
     idxRef.current = i
-    setIdx(i)
+    setIdx(loop ? i % n : i)
+    if (!loop) return
+    // когда лента остановилась на копии — без анимации переносим на оригинал
+    clearTimeout(settle.current)
+    settle.current = setTimeout(() => {
+      const s = step()
+      const j = Math.round(el.scrollLeft / s)
+      if (j >= n && Math.abs(el.scrollLeft - j * s) < 2) {
+        el.style.scrollSnapType = 'none'
+        el.scrollLeft = (j - n) * s
+        el.style.scrollSnapType = ''
+        idxRef.current = j - n
+      }
+    }, 150)
   }
   const pause = () => {
     pausedUntil.current = Date.now() + 6000
@@ -181,15 +201,16 @@ function BannerCarousel() {
   return (
     <div className="banners">
       <div className="banner-track hscroll" ref={ref} onScroll={onScroll} onTouchStart={pause} onMouseDown={pause}>
-        {banners.map((b) => {
+        {items.map((b, k) => {
           const linked = b.product_id && products.some((p) => p.id === b.product_id)
           return (
             <button
-              key={b.id}
+              key={`${b.id}-${k}`}
               className="banner"
               onClick={() => linked && go('product', { id: b.product_id })}
               style={{ cursor: linked ? 'pointer' : 'default' }}
-              tabIndex={linked ? 0 : -1}
+              tabIndex={linked && k < n ? 0 : -1}
+              aria-hidden={k >= n || undefined}
             >
               <img src={b.images?.[lang] || b.image_url} alt="" draggable="false" />
             </button>
