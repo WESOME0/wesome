@@ -11,8 +11,9 @@ export const PACK_TYPES = ['bag', 'can', 'box', 'drum', 'bigbag', 'ibc']
 // Вес как на сервере: 25 -> "25", 22.5 -> "22.5"
 export const fmtKg = (kg) => String(Number(kg))
 // Ключ фасовки: "drum:220"
-export const packKey = (p) => `${p.type}:${fmtKg(p.kg)}`
-export const packLabel = (t, p) => `${t.packType[p.type] || p.type} ${fmtKg(p.kg)} ${t.kg}`
+export const packKey = (p) => `${p.type}:${fmtKg(p.kg)}` + (p.variant ? `:${p.variant}` : '')
+export const packLabel = (t, p) =>
+  `${t.packType[p.type] || p.type} ${fmtKg(p.kg)} ${t.kg}` + (p.variant ? ` · ${t.variant[p.variant] || p.variant}` : '')
 
 const uz = {
   menu: 'Menyu',
@@ -34,6 +35,7 @@ const uz = {
   all: 'Barchasi',
   cat: { reactive: 'Tekstil bo‘yoqlari', disperse: 'Poliester bo‘yoqlari', acid: 'Kislotali bo‘yoqlar', auxiliary: 'Yordamchi kimyoviy moddalar', printing: 'Bosma uchun kimyo', basic: 'Asosiy kimyoviy moddalar', lycra: 'SPANDEX', chem: 'Kimyoviy moddalar' },
   kind: { reactive: 'Tekstil bo‘yog‘i', disperse: 'Poliester bo‘yog‘i', acid: 'Kislotali bo‘yoq', auxiliary: 'Yordamchi modda', printing: 'Bosma kimyosi', basic: 'Asosiy kimyoviy modda', lycra: 'Spandex', chem: 'Kimyoviy modda' },
+  variant: { korea: 'Koreya', china: 'Xitoy', turkey: 'Turkiya' },
   packType: { bag: 'qop', can: 'kanistr', box: 'quti', drum: 'bochka', bigbag: 'big-beg', ibc: 'IBC' },
   nothingFound: 'Hech narsa topilmadi',
 
@@ -111,6 +113,7 @@ const ru = {
   all: 'Все',
   cat: { reactive: 'Текстильные красители', disperse: 'Краски для полиэстера', acid: 'Кислотные', auxiliary: 'Текстильная вспомогательная химия', printing: 'Химия для печати', basic: 'Базовая химия', lycra: 'SPANDEX', chem: 'Химикаты' },
   kind: { reactive: 'Текстильный краситель', disperse: 'Краска для полиэстера', acid: 'Кислотный краситель', auxiliary: 'Вспомогательная химия', printing: 'Химия для печати', basic: 'Базовая химия', lycra: 'Spandex', chem: 'Химикат' },
+  variant: { korea: 'Корея', china: 'Китай', turkey: 'Турция' },
   packType: { bag: 'мешок', can: 'канистра', box: 'коробка', drum: 'бочка', bigbag: 'биг-бэг', ibc: 'IBC' },
   nothingFound: 'Ничего не найдено',
 
@@ -188,6 +191,7 @@ const tr = {
   all: 'Tümü',
   cat: { reactive: 'Tekstil boyaları', disperse: 'Polyester boyaları', acid: 'Asit boyalar', auxiliary: 'Tekstil yardımcı kimyasalları', printing: 'Baskı kimyasalları', basic: 'Temel kimyasallar', lycra: 'SPANDEX', chem: 'Kimyasallar' },
   kind: { reactive: 'Tekstil boyası', disperse: 'Polyester boyası', acid: 'Asit boya', auxiliary: 'Yardımcı kimyasal', printing: 'Baskı kimyasalı', basic: 'Temel kimyasal', lycra: 'Spandex', chem: 'Kimyasal' },
+  variant: { korea: 'Kore', china: 'Çin', turkey: 'Türkiye' },
   packType: { bag: 'çuval', can: 'bidon', box: 'koli', drum: 'varil', bigbag: 'big bag', ibc: 'IBC' },
   nothingFound: 'Sonuç bulunamadı',
 

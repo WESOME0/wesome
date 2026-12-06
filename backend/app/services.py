@@ -11,6 +11,9 @@ from .models import Client, Order, OrderItem, Product, Setting, fmt_kg, normaliz
 from .schemas import ContactsIO, OrderIn
 from .texts import STATUS_RU, pack_label_ru
 
+# Как вариант фасовки (производитель) пишется в заявке для менеджеров
+VARIANT_RU = {"korea": "Корея", "china": "Китай", "turkey": "Турция"}
+
 DELIVERY_RU = {"yandex": "доставка через Яндекс", "own": "заберёт на своей машине"}
 LANG_NAME = {"uz": "узбекский", "ru": "русский", "tr": "турецкий"}
 
@@ -36,14 +39,15 @@ async def create_order(session: AsyncSession, client: Client, data: OrderIn) -> 
         product = products.get(item.product_id)
         if product is None:
             raise HTTPException(422, f"Товар {item.product_id} недоступен")
-        packs = {pack_key(p["type"], p["kg"]): p for p in normalize_packages(product.packages)}
+        packs = {pack_key(p["type"], p["kg"], p.get("variant")): p for p in normalize_packages(product.packages)}
         pack = packs.get(item.package)
         if pack is None:
             raise HTTPException(422, f"Фасовка {item.package} недоступна для {product.name}")
         order.items.append(
             OrderItem(
                 product_id=product.id,
-                product_name=product.name,
+                # вариант (страна) пишем в название, чтобы менеджер видел его в заявке
+                product_name=f"{product.name} ({VARIANT_RU.get(pack['variant'], pack['variant'])})" if pack.get("variant") else product.name,
                 package=pack["type"],
                 package_kg=pack["kg"],
                 qty=item.qty,

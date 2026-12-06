@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-from .models import CATEGORIES, LANGS, pack_key
+from .models import CATEGORIES, LANGS, clean_variant, pack_key
 
 Lang = Literal["uz", "ru", "tr"]
 
@@ -36,6 +36,9 @@ class MeOut(BaseModel):
 class PackageIn(BaseModel):
     type: Literal["bag", "can", "box", "drum", "bigbag", "ibc"]
     kg: float = Field(gt=0, le=100000)
+    # Вариант той же фасовки (например, производитель: korea / china) и его фото
+    variant: str | None = Field(default=None, max_length=30)
+    photo: str | None = Field(default=None, max_length=300)
 
 
 class ProductOut(BaseModel):
@@ -86,7 +89,7 @@ class ProductIn(BaseModel):
     def _packs(cls, v: list[PackageIn]) -> list[PackageIn]:
         unique: dict[str, PackageIn] = {}
         for p in v:
-            unique.setdefault(pack_key(p.type, p.kg), p)
+            unique.setdefault(pack_key(p.type, p.kg, clean_variant(p.variant)), p)
         return list(unique.values())
 
     @field_validator("swatch")

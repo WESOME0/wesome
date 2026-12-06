@@ -184,7 +184,7 @@ def apply_product(p: Product, data: ProductIn) -> None:
     p.photo_url = photos[0] if photos else None
     p.tds_url = data.tds_url
     p.msds_url = data.msds_url
-    p.packages = [pk.model_dump() for pk in data.packages]
+    p.packages = normalize_packages([pk.model_dump() for pk in data.packages])
     p.is_new = data.is_new
     p.sale_percent = data.sale_percent
     p.is_active = data.is_active

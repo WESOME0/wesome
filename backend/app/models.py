@@ -25,9 +25,17 @@ def fmt_kg(kg: float) -> str:
     return f"{float(kg):g}"
 
 
-def pack_key(type_: str, kg: float) -> str:
-    """Идентификатор фасовки в заявке: "drum:220"."""
-    return f"{type_}:{fmt_kg(kg)}"
+def pack_key(type_: str, kg: float, variant: str | None = None) -> str:
+    """Идентификатор фасовки в заявке: "drum:220", с вариантом (страна и т.п.): "bag:25:korea"."""
+    return f"{type_}:{fmt_kg(kg)}" + (f":{variant}" if variant else "")
+
+
+def clean_variant(v) -> str | None:
+    """Вариант одной и той же фасовки (например, производитель: korea / china)."""
+    if not isinstance(v, str):
+        return None
+    v = v.strip().replace(":", " ")[:30]
+    return v or None
 
 
 def normalize_packages(raw) -> list[dict]:
@@ -40,10 +48,16 @@ def normalize_packages(raw) -> list[dict]:
             t, kg = p["type"], p["kg"]
         else:
             continue
-        key = pack_key(t, kg)
+        variant = clean_variant(p.get("variant")) if isinstance(p, dict) else None
+        key = pack_key(t, kg, variant)
         if key not in seen:
             seen.add(key)
-            out.append({"type": t, "kg": float(kg)})
+            item = {"type": t, "kg": float(kg)}
+            if variant:
+                item["variant"] = variant
+                if isinstance(p.get("photo"), str) and p["photo"].startswith("/media/"):
+                    item["photo"] = p["photo"]  # фото этого варианта в галерее
+            out.append(item)
     return out
 
 

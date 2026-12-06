@@ -434,3 +434,4 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .sale-pick { display: flex; gap: 6px; align-items: center; }
 .sale-pick .flag-btn { flex: 1 1 0; padding: 8px 2px; }
 .sale-input { width: 52px; flex: 0 0 52px; padding: 8px; text-align: center; }
+.pack-var { flex: 0 0 92px; width: 92px; padding-left: 8px; padding-right: 4px; }

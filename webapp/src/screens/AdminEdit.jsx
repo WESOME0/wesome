@@ -68,7 +68,7 @@ export default function AdminEdit({ product }) {
   const save = async () => {
     if (!form.name.trim()) return setError('Введите название')
     if (!form.packages.length) return setError('Добавьте хотя бы одну фасовку')
-    const packages = form.packages.map((p) => ({ type: p.type, kg: parseKg(p.kg) }))
+    const packages = form.packages.map((p) => ({ type: p.type, kg: parseKg(p.kg), variant: p.variant?.trim() || null, photo: p.variant?.trim() ? p.photo || null : null }))
     if (packages.some((p) => !(p.kg > 0))) return setError('Укажите вес каждой фасовки в кг')
     setBusy(true)
     setError('')
@@ -192,7 +192,7 @@ export default function AdminEdit({ product }) {
 
       <div className="field">
         Фасовки
-        <span className="muted normal">Выберите тару и впишите вес одной упаковки</span>
+        <span className="muted normal">Выберите тару и впишите вес одной упаковки. Если одна фасовка бывает из разных стран — выберите страну.</span>
         <div className="stack-8">
           {form.packages.map((pk, i) => (
             <div key={i} className="pack-row">
@@ -210,6 +210,12 @@ export default function AdminEdit({ product }) {
                 aria-label="Вес, кг"
               />
               <span className="pack-unit">кг</span>
+              <select className="input pack-var" value={pk.variant || ''} onChange={(e) => setPack(i, { variant: e.target.value || null })} aria-label="Вариант">
+                <option value="">—</option>
+                {Object.entries(ru.variant).map(([k, v]) => (
+                  <option key={k} value={k}>{v}</option>
+                ))}
+              </select>
               <button className="icon-btn" onClick={() => removePack(i)} aria-label="Убрать фасовку">
                 <Icon name="trash" size={18} />
               </button>

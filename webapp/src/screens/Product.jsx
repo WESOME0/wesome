@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useApp } from '../App.jsx'
 import { fmtKg, packKey, packLabel } from '../i18n.js'
 import { Badge, BottomBar, Icon } from '../ui.jsx'
@@ -32,7 +32,7 @@ export default function Product({ id }) {
     <div className="page page-flush">
       <div className="hero" style={{ background: photos.length ? '#E6EAFB' : p.swatch || '#E6EAFB' }}>
         {photos.length > 1 ? (
-          <Gallery photos={photos} />
+          <Gallery photos={photos} focus={pack?.photo} />
         ) : photos.length ? (
           <img src={photos[0]} alt="" />
         ) : (
@@ -118,9 +118,15 @@ export default function Product({ id }) {
 
 // Фото товара с разных сторон: листаются пальцем, мышью (перетаскивание),
 // стрелками и точками внизу
-function Gallery({ photos }) {
+function Gallery({ photos, focus }) {
   const ref = useRef(null)
   const [idx, setIdx] = useState(0)
+  // выбран вариант с собственным фото (например, мешок Корея / Китай) — листаем к нему
+  useEffect(() => {
+    const i = focus ? photos.indexOf(focus) : -1
+    const el = ref.current
+    if (i >= 0 && el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' })
+  }, [focus, photos])
   const onScroll = () => {
     const el = ref.current
     setIdx(Math.round(el.scrollLeft / el.clientWidth))
