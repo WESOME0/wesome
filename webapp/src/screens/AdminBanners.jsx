@@ -3,6 +3,8 @@ import { useApp } from '../App.jsx'
 import { api } from '../api.js'
 import { Header, Icon } from '../ui.jsx'
 
+const LANG_TABS = [['uz', 'UZ'], ['ru', 'RU'], ['tr', 'TR']]
+
 // Владелец решает, какие баннеры крутятся в каталоге и в каком порядке
 export default function AdminBanners() {
   const { me, products, reload } = useApp()
@@ -39,7 +41,25 @@ export default function AdminBanners() {
     if (fileRef.current) fileRef.current.value = ''
   }
 
-  const update = (b, patch) => run(() => api.updateBanner(b.id, { image_url: b.image_url, product_id: b.product_id, is_active: b.is_active, ...patch }))
+  const update = (b, patch) =>
+    run(() => api.updateBanner(b.id, { image_url: b.image_url, images: b.images || {}, product_id: b.product_id, is_active: b.is_active, ...patch }))
+
+  // версия баннера на языке клиента: узбекский / русский / турецкий
+  const setLangImage = async (b, lng, file) => {
+    if (!file) return
+    setBusy(true)
+    await run(async () => {
+      const { url } = await api.upload(file)
+      const images = { ...(b.images || {}), [lng]: url }
+      await api.updateBanner(b.id, { image_url: b.image_url, images, product_id: b.product_id, is_active: b.is_active })
+    })
+    setBusy(false)
+  }
+  const dropLangImage = (b, lng) => {
+    const images = { ...(b.images || {}) }
+    delete images[lng]
+    update(b, { images })
+  }
 
   if (!me.is_owner) return null
   const active = items?.filter((b) => b.is_active).length || 0
@@ -48,7 +68,7 @@ export default function AdminBanners() {
     <div className="page">
       <Header title="Баннеры" />
       <p className="muted body-text">
-        Картинки крутятся наверху каталога. Включите те, что нужны сейчас. Лучший размер: 1200 × 600 (2:1).
+        Картинки крутятся наверху каталога. Включите те, что нужны сейчас. Лучший размер: 1200 × 600 (2:1). Можно загрузить версии на узбекском, русском и турецком — клиент увидит баннер на своём языке. Анимированный WebP тоже работает.
       </p>
 
       <button className="dashed-btn" onClick={() => fileRef.current?.click()} disabled={busy}>
@@ -67,6 +87,21 @@ export default function AdminBanners() {
       {items?.map((b, i) => (
         <div key={b.id} className={`card banner-admin ${b.is_active ? '' : 'inactive'}`}>
           <img className="banner-admin-img" src={b.image_url} alt="" />
+          <div className="banner-langs">
+            <span className="muted small">На языке клиента:</span>
+            {LANG_TABS.map(([lng, label]) => (
+              <span key={lng} className={`lang-slot ${b.images?.[lng] ? 'lang-slot-on' : ''}`}>
+                <label className="lang-pick">
+                  {b.images?.[lng] ? <img src={b.images[lng]} alt="" /> : <Icon name="upload" size={14} />}
+                  {label}
+                  <input type="file" accept="image/*" hidden disabled={busy} onChange={(e) => setLangImage(b, lng, e.target.files?.[0])} />
+                </label>
+                {b.images?.[lng] && (
+                  <button className="lang-x" onClick={() => dropLangImage(b, lng)} aria-label={`Убрать ${label}`}>×</button>
+                )}
+              </span>
+            ))}
+          </div>
           <div className="toggle-row">
             <span className="stack-2 grow">
               <span className="row-name">Показывать</span>

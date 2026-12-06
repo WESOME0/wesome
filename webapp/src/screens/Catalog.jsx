@@ -144,7 +144,7 @@ export function CartBar() {
 
 // Лента баннеров: листается сама, можно пролистать пальцем, нажатие открывает привязанный товар
 function BannerCarousel() {
-  const { banners, products, go } = useApp()
+  const { banners, products, go, lang } = useApp()
   const ref = useRef(null)
   const [idx, setIdx] = useState(0)
   const idxRef = useRef(0)
@@ -191,7 +191,7 @@ function BannerCarousel() {
               style={{ cursor: linked ? 'pointer' : 'default' }}
               tabIndex={linked ? 0 : -1}
             >
-              <img src={b.image_url} alt="" draggable="false" />
+              <img src={b.images?.[lang] || b.image_url} alt="" draggable="false" />
             </button>
           )
         })}

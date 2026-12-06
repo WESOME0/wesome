@@ -32,7 +32,7 @@ async def init_db() -> None:
 
 
 # Новые колонки, которых нет в базе, созданной старой версией (таблица, колонка, тип)
-_NEW_COLUMNS = [("products", "photos", "JSON")]
+_NEW_COLUMNS = [("products", "photos", "JSON"), ("banners", "images", "JSON")]
 
 
 def _add_missing_columns(sync_conn) -> None:

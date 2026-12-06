@@ -258,7 +258,9 @@ async def upload(file: UploadFile = File(...), _: TgUser = Depends(owner_user)):
 
 
 def banner_out(b: Banner) -> BannerOut:
-    return BannerOut(id=b.id, image_url=b.image_url, product_id=b.product_id, is_active=b.is_active, sort=b.sort)
+    return BannerOut(
+        id=b.id, image_url=b.image_url, images=b.images or {}, product_id=b.product_id, is_active=b.is_active, sort=b.sort
+    )
 
 
 @router.get("/banners", response_model=list[BannerOut])
@@ -282,7 +284,10 @@ async def _check_product(session: AsyncSession, product_id: int | None) -> None:
 async def create_banner(data: BannerIn, _: TgUser = Depends(owner_user), session: AsyncSession = Depends(get_session)):
     await _check_product(session, data.product_id)
     last = await session.scalar(select(func.max(Banner.sort)))
-    b = Banner(image_url=data.image_url, product_id=data.product_id, is_active=data.is_active, sort=(last or 0) + 1)
+    b = Banner(
+        image_url=data.image_url, images=data.images or None, product_id=data.product_id, is_active=data.is_active,
+        sort=(last or 0) + 1,
+    )
     session.add(b)
     await session.commit()
     return banner_out(b)
@@ -297,6 +302,7 @@ async def update_banner(
         raise HTTPException(404, "Баннер не найден")
     await _check_product(session, data.product_id)
     b.image_url, b.product_id, b.is_active = data.image_url, data.product_id, data.is_active
+    b.images = data.images or None
     await session.commit()
     return banner_out(b)
 

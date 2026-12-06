@@ -163,6 +163,8 @@ class Banner(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     image_url: Mapped[str] = mapped_column(String(300))
+    # Версии баннера на языках клиента {"uz": url, "ru": url, "tr": url}; если нет — показываем image_url
+    images: Mapped[dict | None] = mapped_column(JSON, default=None)
     # Если задан, нажатие на баннер открывает этот товар
     product_id: Mapped[int | None] = mapped_column(ForeignKey("products.id", ondelete="SET NULL"))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)

@@ -435,3 +435,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .sale-pick .flag-btn { flex: 1 1 0; padding: 8px 2px; }
 .sale-input { width: 52px; flex: 0 0 52px; padding: 8px; text-align: center; }
 .pack-var { flex: 0 0 92px; width: 92px; padding-left: 8px; padding-right: 4px; }
+.banner-langs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 0 12px 10px; }
+.lang-slot { position: relative; display: inline-flex; }
+.lang-pick { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 6px; border: 1px dashed var(--line); border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; background: var(--surface); }
+.lang-pick img { width: 36px; height: 18px; object-fit: cover; border-radius: 4px; }
+.lang-slot-on .lang-pick { border-style: solid; border-color: var(--accent); color: var(--accent); }
+.lang-x { position: absolute; top: -7px; right: -7px; width: 18px; height: 18px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font-size: 12px; line-height: 18px; padding: 0; cursor: pointer; }

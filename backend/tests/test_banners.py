@@ -23,3 +23,16 @@ def test_banners_owner_controls_what_rotates(client):
 
     client.delete(f"/api/admin/banners/{a['id']}", headers=OWNER)
     assert [x["id"] for x in client.get("/api/banners", headers=CLIENT).json()] == [b["id"], c["id"]]
+
+
+def test_banner_language_versions(client):
+    """Баннер на языке клиента: images[lang], иначе image_url."""
+    b = client.post(
+        "/api/admin/banners",
+        json={"image_url": "/media/x.webp", "images": {"uz": "/media/x-uz.webp", "ru": "/media/x-ru.webp", "de": "/media/no.webp"}},
+        headers=OWNER,
+    ).json()
+    assert b["images"] == {"uz": "/media/x-uz.webp", "ru": "/media/x-ru.webp"}
+    b = client.put(f"/api/admin/banners/{b['id']}", json={"image_url": "/media/x.webp", "images": {"tr": "/media/x-tr.webp"}}, headers=OWNER).json()
+    assert b["images"] == {"tr": "/media/x-tr.webp"}
+    client.delete(f"/api/admin/banners/{b['id']}", headers=OWNER)

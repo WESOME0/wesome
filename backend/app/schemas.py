@@ -145,13 +145,21 @@ class OrderOut(BaseModel):
 
 class BannerIn(BaseModel):
     image_url: str = Field(min_length=1, max_length=300)
+    # Версии на языках клиента: {"uz": url, "ru": url, "tr": url}
+    images: dict[str, str] = Field(default_factory=dict)
     product_id: int | None = None
     is_active: bool = True
+
+    @field_validator("images")
+    @classmethod
+    def _images(cls, v: dict[str, str]) -> dict[str, str]:
+        return {k: u for k, u in v.items() if k in LANGS and isinstance(u, str) and 0 < len(u) <= 300}
 
 
 class BannerOut(BaseModel):
     id: int
     image_url: str
+    images: dict[str, str] = {}
     product_id: int | None
     is_active: bool
     sort: int
