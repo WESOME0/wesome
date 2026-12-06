@@ -230,7 +230,7 @@ const tr = {
   sending: 'Gönderiliyor…',
   remove: 'Sil',
 
-  thanks: 'Bizi tercih ettiğiniz için teşekkürler!',
+  thanks: 'Bizi tercih ettiğiniz için teşekkür ederiz!',
   sentTitle: (id) => `${id} numaralı sipariş gönderildi`,
   sentText: 'Temsilcimiz mesai saatlerinde sizinle iletişime geçip fiyat, stok ve sevkiyat süresini bildirecek.',
   myOrders: 'Siparişlerim',
