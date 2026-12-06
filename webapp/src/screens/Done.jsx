@@ -42,6 +42,7 @@ export default function Done({ orderId }) {
           <span className="done-circle"><Icon name="check" size={44} stroke={2.6} /></span>
         </span>
         <h1 className="done-thanks center">{t.thanks}</h1>
+        <p className="done-soon center">{t.soon}</p>
         <p className="done-sub center">{t.sentTitle(orderId)}</p>
         <p className="body-text muted center done-fade">{t.sentText}</p>
       </div>
