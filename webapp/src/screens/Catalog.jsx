@@ -156,43 +156,53 @@ function BannerCarousel() {
   const loop = n > 1
   const items = loop ? [...banners, ...banners] : banners
 
-  const step = () => {
+  // позиция i-го баннера в ленте (по настоящему положению на экране, без округлений)
+  const posOf = (i) => {
     const el = ref.current
-    const first = el?.children[0]
-    return first ? first.offsetWidth + 10 : 1
+    const c = el?.children
+    return c && c[i] ? c[i].offsetLeft - c[0].offsetLeft : 0
+  }
+  const nearest = () => {
+    const el = ref.current
+    let best = 0
+    for (let i = 1; i < el.children.length; i++) {
+      if (Math.abs(posOf(i) - el.scrollLeft) < Math.abs(posOf(best) - el.scrollLeft)) best = i
+    }
+    return best
+  }
+  // стоим на копии — без анимации переносим на тот же баннер в первой половине
+  const wrap = () => {
+    const el = ref.current
+    const j = nearest()
+    if (loop && j >= n) {
+      el.style.scrollSnapType = 'none'
+      el.scrollLeft -= posOf(n)
+      el.style.scrollSnapType = ''
+      idxRef.current = j - n
+    }
   }
 
   useEffect(() => {
     if (!loop) return undefined
     const id = setInterval(() => {
       if (Date.now() < pausedUntil.current || !ref.current) return
-      ref.current.scrollTo({ left: (idxRef.current + 1) * step(), behavior: 'smooth' })
+      wrap()
+      ref.current.scrollTo({ left: posOf(idxRef.current + 1), behavior: 'smooth' })
     }, 3500)
     return () => clearInterval(id)
-  }, [loop])
+  }, [loop, n])
 
   useEffect(() => () => clearTimeout(settle.current), [])
 
   if (!n) return null
 
   const onScroll = () => {
-    const el = ref.current
-    const i = Math.round(el.scrollLeft / step())
+    const i = nearest()
     idxRef.current = i
     setIdx(loop ? i % n : i)
     if (!loop) return
-    // когда лента остановилась на копии — без анимации переносим на оригинал
     clearTimeout(settle.current)
-    settle.current = setTimeout(() => {
-      const s = step()
-      const j = Math.round(el.scrollLeft / s)
-      if (j >= n && Math.abs(el.scrollLeft - j * s) < 2) {
-        el.style.scrollSnapType = 'none'
-        el.scrollLeft = (j - n) * s
-        el.style.scrollSnapType = ''
-        idxRef.current = j - n
-      }
-    }, 150)
+    settle.current = setTimeout(wrap, 200)
   }
   const pause = () => {
     pausedUntil.current = Date.now() + 6000
