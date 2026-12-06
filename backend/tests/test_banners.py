@@ -36,3 +36,18 @@ def test_banner_language_versions(client):
     b = client.put(f"/api/admin/banners/{b['id']}", json={"image_url": "/media/x.webp", "images": {"tr": "/media/x-tr.webp"}}, headers=OWNER).json()
     assert b["images"] == {"tr": "/media/x-tr.webp"}
     client.delete(f"/api/admin/banners/{b['id']}", headers=OWNER)
+
+
+def test_replace_banners_set(client):
+    import asyncio
+
+    from app import catalog_import
+
+    client.post("/api/admin/banners", json={"image_url": "/media/old.webp"}, headers=OWNER)
+    assert asyncio.run(catalog_import.replace_banners()) == 3
+    rows = client.get("/api/banners", headers=CLIENT).json()
+    assert [r["images"]["uz"] for r in rows] == [
+        "/media/banner-03-ottenki-uz.webp", "/media/banner-06-krashenie-uz.webp", "/media/banner-10-menedzher-uz.webp"]
+    assert all(r["image_url"] == r["images"]["ru"] for r in rows)
+    assert asyncio.run(catalog_import.replace_banners()) == 0  # разово, по метке
+    assert len(client.get("/api/banners", headers=CLIENT).json()) == 3

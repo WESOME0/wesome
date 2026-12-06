@@ -11,11 +11,11 @@ import logging
 import shutil
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from .config import settings
 from .db import SessionLocal, init_db
-from .models import Product
+from .models import Banner, Product
 
 log = logging.getLogger(__name__)
 
@@ -227,12 +227,40 @@ async def attach_docs(force: bool = False) -> int:
     return n
 
 
+# Набор баннеров, одобренный владельцем: старые баннеры убираются, эти ставятся по порядку.
+# Каждый баннер — на трёх языках клиента. Новая версия набора = новая метка.
+BANNER_SET = ("banners_v1", ("03-ottenki", "06-krashenie", "10-menedzher"))
+
+
+async def replace_banners(force: bool = False) -> int:
+    tag, names = BANNER_SET
+    marker = settings.media_dir.parent / f"{tag}.replaced"
+    src_dir = CATALOG / "banners"
+    if not src_dir.exists() or (marker.exists() and not force):
+        return 0
+    settings.media_dir.mkdir(parents=True, exist_ok=True)
+    async with SessionLocal() as session:
+        await session.execute(delete(Banner))
+        for sort, name in enumerate(names):
+            images = {}
+            for lang in ("uz", "ru", "tr"):
+                src = src_dir / f"banner-{name}-{lang}.webp"
+                shutil.copyfile(src, settings.media_dir / src.name)
+                images[lang] = f"/media/{src.name}"
+            session.add(Banner(image_url=images["ru"], images=images, sort=sort, is_active=True))
+        await session.commit()
+    marker.write_text(f"banners {len(names)}\n")
+    log.info("Баннеры %s: поставлено %s", tag, len(names))
+    return len(names)
+
+
 async def import_all() -> None:
     await import_raizol()
     await import_raipers()
     await import_chem()
     await sync_packages()
     await attach_docs()
+    await replace_banners()
 
 
 async def _import(dyes, photos_dir: Path, marker_name: str, category: str, describe, force: bool) -> int:
