@@ -1,5 +1,5 @@
 # Скачивает готовые этикетки и фото упаковок с GitHub и раскладывает их по папкам в текущей папке (ALL STUFF).
-$ErrorActionPreference='Stop'; $z="$env:TEMP\yildiz.zip"; $t="$env:TEMP\yildiz_x"
+$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'; Write-Host 'Skachivayu (1-3 min)...'; $z="$env:TEMP\yildiz.zip"; $t="$env:TEMP\yildiz_x"
 Invoke-WebRequest 'https://github.com/wesome0/wesome/archive/refs/heads/claude/clever-meitner-z6d9fb.zip' -OutFile $z
 if (Test-Path $t) { Remove-Item $t -Recurse -Force }; Expand-Archive $z $t
 $a=(Get-ChildItem $t)[0].FullName + '\deploy\assets'
