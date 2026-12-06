@@ -6,6 +6,7 @@
 - `renders/drum120/` — рендеры бочек 120 кг.
 - `labels/dye/`, `renders/dye/` — этикетки и фото коробок красителей 25 кг.
 - `labels/original/`, `renders/original/` — оригинальные этикетки и фото: CAUSTIC SODA, SPANDEX CREORA.
+- `labels/bags/`, `renders/bags/` — печать и фото мешков (POWERCON P CONZ: Корея и Китай).
 - `blender/` — скрипты Blender: `blender_ibc2.py` (куб), `containers.py` (бочка, канистра, мешок, коробка), `labels.py` (этикетки).
 
 В каталоге бота используются сжатые копии (webp) из `backend/app/catalog/chem/`.

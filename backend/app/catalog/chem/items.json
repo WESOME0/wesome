@@ -1333,5 +1333,32 @@
   "description_ru": "Дисперсный краситель для полиэфира и его смесей.\nОттенок: тёмно-красный.\nУпаковка: коробка 25 кг.",
   "description_uz": "Poliester va uning aralashmalari uchun dispers bo‘yoq.\nRangi: to‘q qizil.\nQadoq: quti 25 kg.",
   "description_tr": "Polyester ve karışımları için dispers boya.\nRenk: koyu kırmızı.\nAmbalaj: koli 25 kg."
+ },
+ {
+  "batch": "bag1",
+  "name": "POWERCON P CONZ",
+  "category": "auxiliary",
+  "swatch": null,
+  "photo": "powercon-p-conz-korea",
+  "extra": [
+   "powercon-p-conz-china"
+  ],
+  "packages": [
+   {
+    "type": "bag",
+    "kg": 25,
+    "variant": "korea",
+    "photo": "/media/powercon-p-conz-korea.webp"
+   },
+   {
+    "type": "bag",
+    "kg": 25,
+    "variant": "china",
+    "photo": "/media/powercon-p-conz-china.webp"
+   }
+  ],
+  "description_ru": "Выравнивающий агент (эгализатор).\nУпаковка: мешок 25 кг — Корея (POWERCON 100) или Китай.",
+  "description_uz": "Tekislovchi (egalizator).\nQadoq: qop 25 kg — Koreya (POWERCON 100) yoki Xitoy.",
+  "description_tr": "Egalize maddesi.\nAmbalaj: çuval 25 kg — Kore (POWERCON 100) veya Çin."
  }
 ]
