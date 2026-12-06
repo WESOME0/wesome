@@ -78,6 +78,7 @@ const uz = {
   sending: 'Yuborilmoqda…',
   remove: 'O‘chirish',
 
+  thanks: 'Bizni tanlaganingiz uchun rahmat!',
   sentTitle: (id) => `Buyurtma №${id} yuborildi`,
   sentText: 'Menejer ish vaqtida siz bilan bog‘lanadi va narx, mavjudlik hamda jo‘natish muddatini aniqlaydi.',
   myOrders: 'Buyurtmalarim',
@@ -153,6 +154,7 @@ const ru = {
   sending: 'Отправляем…',
   remove: 'Удалить',
 
+  thanks: 'Спасибо, что выбрали нас!',
   sentTitle: (id) => `Заявка №${id} отправлена`,
   sentText: 'Менеджер свяжется с вами в рабочее время, уточнит цены, наличие и сроки отгрузки.',
   myOrders: 'Мои заявки',
@@ -228,6 +230,7 @@ const tr = {
   sending: 'Gönderiliyor…',
   remove: 'Sil',
 
+  thanks: 'Bizi tercih ettiğiniz için teşekkürler!',
   sentTitle: (id) => `${id} numaralı sipariş gönderildi`,
   sentText: 'Temsilcimiz mesai saatlerinde sizinle iletişime geçip fiyat, stok ve sevkiyat süresini bildirecek.',
   myOrders: 'Siparişlerim',
